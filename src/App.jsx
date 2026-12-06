@@ -56,10 +56,12 @@ function ExamCountdownTimer({ startsAt, durationMinutes, onTimeUp }) {
   return <span className={cls}>⏱ বাকি সময়: {hrs > 0 ? `${hrs}:` : ""}{String(mins).padStart(2, "0")}:{String(secs).padStart(2, "0")}</span>;
 }
 
-/* ── 12-Hour Assignment Window Countdown ───────────────────────── */
+/* ── Assignment Window Countdown ────────────────────────────────── */
 function DeadlineCountdown({ assignedAt, startsAt, durationHours = 12 }) {
-  const baseTime = assignedAt || startsAt || new Date().toISOString();
-  const deadline = new Date(baseTime).getTime() + (durationHours * 60 * 60 * 1000);
+  const assignedMs = assignedAt ? new Date(assignedAt).getTime() : 0;
+  const startsMs = startsAt ? new Date(startsAt).getTime() : 0;
+  const baseMs = Math.max(assignedMs, startsMs) || Date.now();
+  const deadline = baseMs + (Number(durationHours || 12) * 60 * 60 * 1000);
   const [remaining, setRemaining] = useState(() => Math.max(0, Math.floor((deadline - Date.now()) / 1000)));
 
   useEffect(() => {
@@ -198,7 +200,7 @@ function App() {
   const [templateFileUrls, setTemplateFileUrls] = useState({});
 
   // Exam Scheduling States
-  const [schedule, setSchedule] = useState({ template_id: "", starts_at: "", duration: 30, student_ids: [] });
+  const [schedule, setSchedule] = useState({ template_id: "", starts_at: "", duration: 30, window_hours: 12, student_ids: [] });
   const [scheduleStudentSearch, setScheduleStudentSearch] = useState("");
   const [scheduleClassFilter, setScheduleClassFilter] = useState("");
 
@@ -769,15 +771,35 @@ function App() {
     e.preventDefault();
     try {
       if (!schedule.student_ids.length) throw Error("কমপক্ষে একজন শিক্ষার্থী নির্বাচন করো।");
-      const d = await rpc("admin_schedule_template", {
-        p_template_id: schedule.template_id,
-        p_starts_at: new Date(schedule.starts_at).toISOString(),
-        p_duration_minutes: Number(schedule.duration),
-        p_student_ids: schedule.student_ids
-      });
+      const windowHours = Math.max(1, Number(schedule.window_hours || 12));
+      let d;
+      try {
+        d = await rpc("admin_schedule_template", {
+          p_template_id: schedule.template_id,
+          p_starts_at: new Date(schedule.starts_at).toISOString(),
+          p_duration_minutes: Number(schedule.duration),
+          p_student_ids: schedule.student_ids,
+          p_window_hours: windowHours
+        });
+      } catch (rpcErr) {
+        if (rpcErr?.message && rpcErr.message.includes("does not exist")) {
+          d = await rpc("admin_schedule_template", {
+            p_template_id: schedule.template_id,
+            p_starts_at: new Date(schedule.starts_at).toISOString(),
+            p_duration_minutes: Number(schedule.duration),
+            p_student_ids: schedule.student_ids
+          });
+          notify(`পরীক্ষা Schedule হয়েছে (${d.assigned_count} জন)। Custom ${windowHours}h উইন্ডো চালু করতে Supabase-এ v2.0-migration.sql রান করুন।`);
+          await loadAdmin();
+          setSchedule({ template_id: "", starts_at: "", duration: 30, window_hours: 12, student_ids: [] });
+          setPage("scheduled");
+          return;
+        }
+        throw rpcErr;
+      }
       await loadAdmin();
-      setSchedule({ template_id: "", starts_at: "", duration: 30, student_ids: [] });
-      notify(`পরীক্ষা Schedule হয়েছে। ${d.assigned_count} জন শিক্ষার্থী বরাদ্দ পেয়েছে।`);
+      setSchedule({ template_id: "", starts_at: "", duration: 30, window_hours: 12, student_ids: [] });
+      notify(`পরীক্ষা Schedule হয়েছে (${windowHours} ঘণ্টা উইন্ডো)। ${d.assigned_count} জন শিক্ষার্থী বরাদ্দ পেয়েছে।`);
       setPage("scheduled");
     } catch (x) {
       setError(x.message);
@@ -1234,7 +1256,7 @@ function App() {
                         <h3 style={{ margin: "0 0 6px", fontSize: "18px", color: "#1b3256" }}>{e.title}</h3>
                         <p style={{ margin: "0 0 10px", color: "#687a93", fontSize: "13px" }}>{e.subject}</p>
                         
-                        <DeadlineCountdown assignedAt={e.assigned_at} startsAt={e.starts_at} />
+                        <DeadlineCountdown assignedAt={e.assigned_at} startsAt={e.starts_at} durationHours={Number(e.window_hours || 12)} />
 
                         <div className="exam-meta-pills">
                           <span className="meta-pill">⏱ {e.duration_minutes} মিনিট</span>
@@ -2888,6 +2910,37 @@ function App() {
                     ))}
                   </div>
 
+                  {/* Custom Availability Window (Hours) */}
+                  <div style={{ marginTop: "14px" }}>
+                    <label>পরীক্ষায় বসার মেয়াদ / উইন্ডো (ঘণ্টা) *</label>
+                    <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+                      <input
+                        type="number"
+                        min="1"
+                        max="720"
+                        required
+                        style={{ width: "130px" }}
+                        value={schedule.window_hours}
+                        onChange={e => setSchedule({ ...schedule, window_hours: e.target.value })}
+                      />
+                      <div className="quick-duration-chips" style={{ margin: 0 }}>
+                        {[6, 12, 24, 48, 72].map(hrs => (
+                          <button
+                            key={hrs}
+                            type="button"
+                            className={`chip-btn ${Number(schedule.window_hours) === hrs ? "active" : ""}`}
+                            onClick={() => setSchedule({ ...schedule, window_hours: hrs })}
+                          >
+                            {hrs} ঘণ্টা
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <small className="muted" style={{ display: "block", marginTop: "4px" }}>
+                      শিক্ষার্থীরা পরীক্ষা শুরুর সময় থেকে কত ঘণ্টা পর্যন্ত পরীক্ষায় অংশ নিতে পারবে।
+                    </small>
+                  </div>
+
                   {/* Step 3: Assign Students */}
                   <div className="step-title">
                     <span>03</span>
@@ -2965,7 +3018,7 @@ function App() {
                         মোট {schedule.student_ids.length} জন শিক্ষার্থী নির্বাচন করা হয়েছে
                       </b>
                       <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#7a8a9e" }}>
-                        Publish করলে শিক্ষার্থীদের ড্যাশবোর্ডে ১২ ঘণ্টার কাউন্টডাউনসহ পরীক্ষা দৃশ্যমান হবে।
+                        Publish করলে শিক্ষার্থীদের ড্যাশবোর্ডে {Number(schedule.window_hours || 12)} ঘণ্টার কাউন্টডাউনসহ পরীক্ষা দৃশ্যমান হবে।
                       </p>
                     </div>
                     <button className="btn primary" style={{ padding: "12px 24px" }}>
@@ -3029,7 +3082,10 @@ function App() {
                             <span className="subject-tag">{e.subject}</span>
                           </td>
                           <td>{new Date(e.starts_at).toLocaleString("bn-BD")}</td>
-                          <td>{e.duration_minutes} মিনিট</td>
+                          <td>
+                            {e.duration_minutes} মিনিট
+                            <small style={{ display: "block", color: "#718096" }}>⏳ {e.window_hours || 12}h উইন্ডো</small>
+                          </td>
                           <td><b>{e.total_marks}</b> নম্বর</td>
                           <td>
                             <div style={{ display: "flex", gap: "6px" }}>
