@@ -766,6 +766,49 @@ function App() {
     }
   }
 
+  // ── Admin: Backup Question Bank Handler ──
+  async function downloadQuestionBankBackup() {
+    setBusy(true);
+    setError("");
+    try {
+      const fullBackup = await Promise.all(
+        templates.map(async t => {
+          const qs = await rpc("admin_list_template_questions", { p_template_id: t.id }).catch(() => []);
+          return {
+            title: t.title,
+            subject: t.subject,
+            chapter_name: t.chapter_name,
+            total_marks: t.total_marks,
+            description: t.description,
+            is_archived: t.is_archived,
+            questions: (qs || []).map(q => ({
+              question_text: q.question_text,
+              question_type: q.question_type,
+              options: q.options,
+              correct_answer: q.correct_answer,
+              marks: q.marks,
+              explanation: q.explanation
+            }))
+          };
+        })
+      );
+      const blob = new Blob([JSON.stringify(fullBackup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mr-simple-academy-question-bank-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      notify(`মোট ${fullBackup.length}টি সেটের ব্যাকআপ ডাউনলোড হয়েছে!`);
+    } catch (x) {
+      setError(x.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   // ── Admin: Schedule Exam Handlers ──
   async function scheduleTemplate(e) {
     e.preventDefault();
@@ -2447,6 +2490,14 @@ function App() {
                   <h1>Chapter-wise Question Bank (প্রশ্ন ব্যাংক)</h1>
                   <p>বিষয় ও অধ্যায় অনুযায়ী প্রশ্নের সেট তৈরি, এডিট ও ভবিষ্যতে বারবার শিডিউলের সুবিধা।</p>
                 </div>
+                <button
+                  type="button"
+                  className="btn outline small"
+                  disabled={busy || templates.length === 0}
+                  onClick={downloadQuestionBankBackup}
+                >
+                  {busy ? "ডাউনলোড হচ্ছে..." : "📥 ব্যাকআপ ডাউনলোড (JSON)"}
+                </button>
               </div>
 
               <div className="question-bank-layout">
