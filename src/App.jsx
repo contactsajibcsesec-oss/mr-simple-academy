@@ -782,7 +782,8 @@ function App() {
           p_window_hours: windowHours
         });
       } catch (rpcErr) {
-        if (rpcErr?.message && rpcErr.message.includes("does not exist")) {
+        const msg = rpcErr?.message || "";
+        if (msg.includes("does not exist") || msg.includes("Could not find the function") || rpcErr?.code === "PGRST202") {
           d = await rpc("admin_schedule_template", {
             p_template_id: schedule.template_id,
             p_starts_at: new Date(schedule.starts_at).toISOString(),

@@ -154,7 +154,9 @@ BEGIN
   );
 END $$;
 
--- 5. Permissions
+-- 5. Permissions & Reload PostgREST schema cache
 GRANT EXECUTE ON FUNCTION public.admin_schedule_template(uuid, timestamptz, integer, uuid[], integer) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_list_exams() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.student_portal_login(text) TO anon, authenticated;
+
+NOTIFY pgrst, 'reload schema';
