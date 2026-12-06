@@ -505,3 +505,71 @@
   .student-quick-stats{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px}
   .quick-stat-box{min-width:0}
 }
+
+/* ── A4 Question Paper & Print PDF Styles ──────────────────────── */
+.paper-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:850px){.paper-select-grid{grid-template-columns:1fr}}
+
+.paper-toggles-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #edf2f7}
+.paper-toggle-check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#1e3a63;cursor:pointer;margin:0}
+.paper-toggle-check input{width:16px;height:16px;accent-color:#2b6cb0;margin:0}
+
+.paper-preview-scroll{overflow-x:auto;padding:8px 0 24px}
+.paper-a4-sheet{
+  width:210mm;
+  min-height:297mm;
+  margin:0 auto;
+  background:#ffffff;
+  color:#111827;
+  padding:12mm 13mm;
+  box-shadow:0 10px 30px rgba(15,23,42,.1);
+  border:1px solid #e2e8f0;
+  border-radius:4px;
+  font-family:'Tiro Bangla','Hind Siliguri',serif;
+  font-size:13.5px;
+  line-height:1.48;
+}
+
+.paper-header{text-align:center;border-bottom:2px solid #111827;padding-bottom:8px;margin-bottom:12px}
+.paper-header h1{margin:0 0 2px;font-size:21px;font-weight:700;letter-spacing:.4px;color:#000}
+.paper-sub{margin:0 0 3px;font-size:14.5px;font-weight:600;color:#1f2937}
+.paper-topic-line{margin:0 0 6px;font-size:13px;color:#374151}
+.paper-meta-bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;padding:4px 8px;border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;margin-bottom:5px}
+.paper-instruction{margin:4px 0 0;font-size:12px;font-style:italic;color:#374151}
+
+.paper-questions-body.two-col{column-count:2;column-gap:18px;column-rule:1px solid #cbd5e1}
+.paper-questions-body.one-col{column-count:1}
+
+.paper-q-item{break-inside:avoid;page-break-inside:avoid;margin-bottom:10px;padding-bottom:6px}
+.paper-q-title{display:flex;align-items:flex-start;gap:5px;font-weight:600;margin-bottom:4px}
+.paper-q-num{flex-shrink:0;font-weight:700}
+.paper-q-text{flex:1;min-width:0}
+.paper-q-text .math-text,.paper-opt .math-text,.paper-explanation .math-text{display:inline}
+
+.paper-options-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;padding-left:18px}
+.paper-opt{display:flex;align-items:baseline;gap:4px;font-size:12.8px;line-height:1.4}
+.paper-opt-label{font-weight:600;flex-shrink:0}
+.paper-opt.correct-ans{background:#dcfce7;border-radius:4px;padding:1px 4px;font-weight:700;color:#166534}
+
+.paper-explanation{margin-top:4px;margin-left:18px;padding:4px 8px;background:#f8fafc;border-left:2.5px solid #2b6cb0;font-size:12px;color:#334155}
+
+@page{size:A4 portrait;margin:10mm 11mm}
+@media print{
+  html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+  .sidebar,.mobile-topbar,.no-print,.notice,.error,.mobile-overlay{display:none !important}
+  .admin-shell{display:block !important;min-height:auto !important;background:#fff !important}
+  .main,.content{display:block !important;padding:0 !important;margin:0 !important;max-width:none !important;width:100% !important}
+  .paper-preview-scroll{overflow:visible !important;padding:0 !important}
+  .paper-a4-sheet{
+    width:100% !important;
+    min-height:auto !important;
+    margin:0 !important;
+    padding:0 !important;
+    box-shadow:none !important;
+    border:none !important;
+    font-size:10.5pt !important;
+    line-height:1.42 !important;
+  }
+  .paper-questions-body.two-col{column-count:2 !important;column-gap:16px !important;column-rule:1px solid #94a3b8 !important}
+  .paper-opt.correct-ans{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

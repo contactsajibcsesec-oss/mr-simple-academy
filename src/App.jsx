@@ -199,6 +199,19 @@ function App() {
   const [showArchivedTemplates, setShowArchivedTemplates] = useState(false);
   const [templateFileUrls, setTemplateFileUrls] = useState({});
 
+  // Question Paper PDF States
+  const [paperHeading, setPaperHeading] = useState("MR. SIMPLE ACADEMY");
+  const [paperSubHeading, setPaperSubHeading] = useState("অফলাইন মডেল টেস্ট");
+  const [paperDuration, setPaperDuration] = useState("৫০ মিনিট");
+  const [paperDate, setPaperDate] = useState(() => new Date().toLocaleDateString("bn-BD"));
+  const [paperSubject, setPaperSubject] = useState("");
+  const [paperChapter, setPaperChapter] = useState("");
+  const [paperTemplateId, setPaperTemplateId] = useState("");
+  const [paperQuestions, setPaperQuestions] = useState([]);
+  const [paperLoading, setPaperLoading] = useState(false);
+  const [paperShowAnswers, setPaperShowAnswers] = useState(false);
+  const [paperColumns, setPaperColumns] = useState(2);
+
   // Exam Scheduling States
   const [schedule, setSchedule] = useState({ template_id: "", starts_at: "", duration: 30, window_hours: 12, student_ids: [] });
   const [scheduleStudentSearch, setScheduleStudentSearch] = useState("");
@@ -809,6 +822,24 @@ function App() {
     }
   }
 
+  async function loadPaperTemplate(tid) {
+    setPaperTemplateId(tid);
+    if (!tid) {
+      setPaperQuestions([]);
+      return;
+    }
+    setPaperLoading(true);
+    setError("");
+    try {
+      const qs = await rpc("admin_list_template_questions", { p_template_id: tid });
+      setPaperQuestions(qs || []);
+    } catch (x) {
+      setError(x.message);
+    } finally {
+      setPaperLoading(false);
+    }
+  }
+
   // ── Admin: Schedule Exam Handlers ──
   async function scheduleTemplate(e) {
     e.preventDefault();
@@ -962,6 +993,7 @@ function App() {
     { id: "students", icon: "👨‍🎓", label: "Students", bangla: "শিক্ষার্থী তালিকা", badge: students.length },
     { id: "tuition", icon: "📅", label: "Tuition Tracker", bangla: "টিউশন হাজিরা" },
     { id: "question-bank", icon: "📚", label: "Question Bank", bangla: "প্রশ্ন ব্যাংক", badge: templates.filter(t => !t.is_archived).length },
+    { id: "paper-pdf", icon: "🖨️", label: "Question Paper PDF", bangla: "প্রশ্নপত্র ও PDF" },
     { id: "schedule", icon: "⏰", label: "Schedule Exam", bangla: "পরীক্ষা শিডিউল" },
     { id: "scheduled", icon: "📋", label: "Scheduled Exams", bangla: "নির্ধারিত পরীক্ষা", badge: scheduled.length },
     { id: "submissions", icon: "📝", label: "Submissions & Grading", bangla: "খাতা মূল্যায়ন", badge: pendingAttemptsCount, badgeUrgent: pendingAttemptsCount > 0 }
@@ -2876,6 +2908,218 @@ function App() {
               )}
             </>
           )}
+
+          {/* ── QUESTION PAPER PDF GENERATOR PAGE ── */}
+          {page === "paper-pdf" && (() => {
+            const toBn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+            const optBn = ["ক", "খ", "গ", "ঘ"];
+            const activeTemplates = templates.filter(t => !t.is_archived);
+            const paperSubjects = [...new Set(activeTemplates.map(t => t.subject).filter(Boolean))];
+            const paperChapters = [...new Set(
+              activeTemplates
+                .filter(t => !paperSubject || t.subject === paperSubject)
+                .map(t => t.chapter_name)
+                .filter(Boolean)
+            )];
+            const paperSets = activeTemplates.filter(
+              t => (!paperSubject || t.subject === paperSubject) && (!paperChapter || t.chapter_name === paperChapter)
+            );
+            const selectedPaperTpl = activeTemplates.find(t => t.id === paperTemplateId);
+
+            return (
+              <>
+                <div className="page-heading no-print">
+                  <div>
+                    <h1>Question Paper PDF (অফলাইন প্রশ্নপত্র)</h1>
+                    <p>হেডিং লিখে বিষয়, অধ্যায় ও সেট সিলেক্ট করলেই A4 সাইজে ২ কলামের প্রিন্ট-রেডি PDF তৈরি হবে।</p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn primary"
+                    disabled={!selectedPaperTpl || paperQuestions.length === 0 || paperLoading}
+                    onClick={() => window.print()}
+                  >
+                    🖨️ Print / Save as PDF (A4)
+                  </button>
+                </div>
+
+                {/* Controls Card */}
+                <section className="card no-print" style={{ marginBottom: "20px" }}>
+                  <div className="two-cols">
+                    <div>
+                      <label>প্রতিষ্ঠানের নাম / প্রধান হেডিং *</label>
+                      <input
+                        value={paperHeading}
+                        onChange={e => setPaperHeading(e.target.value)}
+                        placeholder="যেমন: MR. SIMPLE ACADEMY"
+                      />
+                    </div>
+                    <div>
+                      <label>পরীক্ষার উপ-শিরোনাম (Sub-heading)</label>
+                      <input
+                        value={paperSubHeading}
+                        onChange={e => setPaperSubHeading(e.target.value)}
+                        placeholder="যেমন: সাপ্তাহিক মডেল টেস্ট / অফলাইন পরীক্ষা"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="two-cols" style={{ marginTop: "12px" }}>
+                    <div>
+                      <label>সময়</label>
+                      <input
+                        value={paperDuration}
+                        onChange={e => setPaperDuration(e.target.value)}
+                        placeholder="যেমন: ৫০ মিনিট"
+                      />
+                    </div>
+                    <div>
+                      <label>তারিখ</label>
+                      <input
+                        value={paperDate}
+                        onChange={e => setPaperDate(e.target.value)}
+                        placeholder="যেমন: ০৬/১২/২০২৬"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="paper-select-grid" style={{ marginTop: "14px" }}>
+                    <div>
+                      <label>১. বিষয় (Subject)</label>
+                      <select
+                        value={paperSubject}
+                        onChange={e => {
+                          setPaperSubject(e.target.value);
+                          setPaperChapter("");
+                          loadPaperTemplate("");
+                        }}
+                      >
+                        <option value="">সকল বিষয়...</option>
+                        {paperSubjects.map(sub => (
+                          <option key={sub} value={sub}>{sub}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label>২. অধ্যায় (Chapter)</label>
+                      <select
+                        value={paperChapter}
+                        onChange={e => {
+                          setPaperChapter(e.target.value);
+                          loadPaperTemplate("");
+                        }}
+                      >
+                        <option value="">সকল অধ্যায়...</option>
+                        {paperChapters.map(ch => (
+                          <option key={ch} value={ch}>{ch}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label>৩. প্রশ্ন সেট (Set) *</label>
+                      <select
+                        value={paperTemplateId}
+                        onChange={e => loadPaperTemplate(e.target.value)}
+                      >
+                        <option value="">সেট নির্বাচন করুন...</option>
+                        {paperSets.map(t => (
+                          <option key={t.id} value={t.id}>
+                            {t.title} ({t.question_count ?? 0}টি প্রশ্ন)
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="paper-toggles-row">
+                    <label className="paper-toggle-check">
+                      <input
+                        type="checkbox"
+                        checked={paperColumns === 2}
+                        onChange={e => setPaperColumns(e.target.checked ? 2 : 1)}
+                      />
+                      <span>২ কলাম লেআউট (A4 Board Standard)</span>
+                    </label>
+                    <label className="paper-toggle-check">
+                      <input
+                        type="checkbox"
+                        checked={paperShowAnswers}
+                        onChange={e => setPaperShowAnswers(e.target.checked)}
+                      />
+                      <span>সঠিক উত্তর ও ব্যাখ্যা দেখান (Teacher Answer Key)</span>
+                    </label>
+                  </div>
+                </section>
+
+                {/* Live A4 Printable Paper */}
+                {paperLoading ? (
+                  <div className="card empty-state">প্রশ্নপত্র লোড হচ্ছে...</div>
+                ) : !selectedPaperTpl ? (
+                  <div className="card empty-state no-print">
+                    উপরে থেকে <b>বিষয়</b>, <b>অধ্যায়</b> ও <b>প্রশ্ন সেট</b> সিলেক্ট করলে এখানে A4 ২-কলাম প্রশ্নপত্র তৈরি হয়ে যাবে।
+                  </div>
+                ) : (
+                  <div className="paper-preview-scroll">
+                    <article className="paper-a4-sheet">
+                      <header className="paper-header">
+                        <h1>{paperHeading || "MR. SIMPLE ACADEMY"}</h1>
+                        {paperSubHeading && <p className="paper-sub">{paperSubHeading}</p>}
+                        <p className="paper-topic-line">
+                          বিষয়: <b>{selectedPaperTpl.subject}</b> &nbsp;|&nbsp; অধ্যায়: <b>{selectedPaperTpl.chapter_name}</b> &nbsp;|&nbsp; সেট: <b>{selectedPaperTpl.title}</b>
+                        </p>
+                        <div className="paper-meta-bar">
+                          <span>সময়: {paperDuration}</span>
+                          <span>পূর্ণমান: {toBn(selectedPaperTpl.total_marks || paperQuestions.length)}</span>
+                          <span>তারিখ: {paperDate}</span>
+                        </div>
+                        <p className="paper-instruction">
+                          [দ্রষ্টব্য: প্রতিটি প্রশ্নের মান সমান। সঠিক উত্তরটি বেছে নিয়ে উত্তরপত্রে চিহ্নিত করো।]
+                        </p>
+                      </header>
+
+                      <div className={`paper-questions-body ${paperColumns === 2 ? "two-col" : "one-col"}`}>
+                        {paperQuestions.map((q, idx) => (
+                          <div className="paper-q-item" key={q.id || idx}>
+                            <div className="paper-q-title">
+                              <span className="paper-q-num">{toBn(idx + 1)}.</span>
+                              <div className="paper-q-text">
+                                <MathText text={q.question_text} />
+                              </div>
+                            </div>
+
+                            {q.question_type === "mcq" && Array.isArray(q.options) && (
+                              <div className="paper-options-grid">
+                                {q.options.map((opt, oIdx) => {
+                                  const isCorrect = paperShowAnswers && q.correct_answer === opt;
+                                  return (
+                                    <div
+                                      key={oIdx}
+                                      className={`paper-opt ${isCorrect ? "correct-ans" : ""}`}
+                                    >
+                                      <span className="paper-opt-label">({optBn[oIdx] || oIdx + 1})</span>
+                                      <MathText text={opt} />
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+
+                            {paperShowAnswers && q.explanation && (
+                              <div className="paper-explanation">
+                                <b>ব্যাখ্যা:</b> <MathText text={q.explanation} />
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </article>
+                  </div>
+                )}
+              </>
+            );
+          })()}
 
           {/* ── SCHEDULE EXAM WIZARD PAGE ── */}
           {page === "schedule" && (
