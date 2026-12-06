@@ -245,19 +245,16 @@
 .home-logo b{display:block;font-size:16px;color:#19365f;letter-spacing:.5px}
 .home-logo small{display:block;font-size:11px;color:#718096;margin-top:1px}
 
-.home-hero{padding:60px 24px 70px;background:linear-gradient(180deg,#f8faff 0%,#edf2fb 100%);border-bottom:1px solid #e2e8f0}
-.hero-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
-@media(max-width:960px){.hero-container{grid-template-columns:1fr;gap:36px}}
+.home-hero{flex:1;display:flex;align-items:center;padding:56px 24px 64px;background:linear-gradient(180deg,#f8faff 0%,#edf2fb 100%);border-bottom:1px solid #e2e8f0}
+.hero-container{width:100%;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+@media(max-width:960px){.hero-container{grid-template-columns:1fr;gap:32px}}
 
 .hero-badge{display:inline-flex;padding:6px 14px;border-radius:20px;background:#e9f0fc;color:#285292;font-size:12px;font-weight:700;margin-bottom:16px}
-.hero-content h1{font-size:36px;line-height:1.25;color:#122847;margin:0 0 16px}
-.hero-subtext{font-size:16px;line-height:1.65;color:#4a5568;margin:0 0 28px;max-width:540px}
+.hero-content h1{font-size:36px;line-height:1.25;color:#122847;margin:0 0 14px}
+.hero-subtext{font-size:16px;line-height:1.65;color:#4a5568;margin:0 0 24px;max-width:480px}
 
-.hero-features{display:grid;gap:14px;max-width:520px}
-.feature-item{display:flex;align-items:flex-start;gap:14px;background:#ffffff;border:1px solid #e2e8f0;padding:14px 18px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.02)}
-.feature-icon{font-size:22px;height:38px;width:38px;border-radius:10px;background:#f0f5fc;display:grid;place-items:center;flex-shrink:0}
-.feature-item b{display:block;font-size:14px;color:#1e3a63}
-.feature-item small{display:block;font-size:12px;color:#718096;margin-top:3px;line-height:1.4}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#ffffff;border:1px solid #dce4f0;color:#1e3a63;font-size:13px;font-weight:600;box-shadow:0 2px 6px rgba(22,46,85,.04)}
 
 .portal-card{background:#ffffff;border:1px solid #dce4f0;border-radius:24px;padding:34px;box-shadow:0 18px 45px rgba(22,46,85,.08);position:relative}
 .portal-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#294a82,#4299e1);border-radius:24px 24px 0 0}
@@ -470,6 +467,16 @@
 .tuition-day-badge{height:32px;width:32px;border-radius:9px;background:#ebf4ff;color:#2b6cb0;display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0}
 
 .tuition-admin-student-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;flex-wrap:wrap}
+
+.tuition-check-header{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.tuition-check-list{display:grid;gap:8px;max-height:310px;overflow-y:auto;padding-right:2px}
+.tuition-check-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:11px;background:#f8fafc;cursor:pointer;transition:all .15s;margin:0}
+.tuition-check-item:hover{border-color:#90cdf4;background:#f0f7ff}
+.tuition-check-item.checked{border-color:#3182ce;background:#ebf4ff}
+.tuition-check-item input[type="checkbox"]{width:18px;height:18px;accent-color:#2b6cb0;cursor:pointer;flex-shrink:0;margin:0}
+.tuition-check-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.tuition-check-info b{font-size:14px;color:#1e3a63}
+.tuition-check-info small{font-size:12px;color:#64748b}
 
 
 /* ── Enhanced Student Dashboard Design ────────────────────────── */

@@ -99,9 +99,6 @@ function AcademyFooter() {
                 <small>Online Examination & Assessment Portal</small>
               </div>
             </div>
-            <p className="footer-bio">
-              সহজ, নির্ভরযোগ্য ও আধুনিক পরীক্ষা পদ্ধতি। এখানে শিক্ষার্থীরা তাদের প্রস্তুতি যাচাই এবং শিক্ষকের সরাসরি পয়েন্টভিত্তিক মতামত পেতে পারে।
-            </p>
           </div>
 
           {/* Teacher Info */}
@@ -113,7 +110,7 @@ function AcademyFooter() {
                   <span className="teacher-tag">👨‍🏫 Instructor</span>
                   <h3 className="teacher-title">Hasnat Sajib</h3>
                   <p className="teacher-degree">Computer Science & Engineering</p>
-                  <p className="teacher-institute">Sylhet Engineering College (SUST)</p>
+                  <p className="teacher-institute">Sylhet Engineering College</p>
                 </div>
               </div>
               <div className="teacher-contact-row">
@@ -149,7 +146,7 @@ function App() {
   const [student, setStudent] = useState(null);
   const [admin, setAdmin] = useState(false);
   const [adminMode, setAdminMode] = useState(false);
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(() => localStorage.getItem("msa_admin_email") || "");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -176,7 +173,10 @@ function App() {
   const [scheduled, setScheduled] = useState([]);
   const [attempts, setAttempts] = useState([]);
   const [adminTuitionSessions, setAdminTuitionSessions] = useState([]);
-  const [tuitionForm, setTuitionForm] = useState({ student_id: "", session_date: new Date().toISOString().slice(0, 10), topic: "" });
+  const [tuitionAttendanceDate, setTuitionAttendanceDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [tuitionAttendanceTopic, setTuitionAttendanceTopic] = useState("");
+  const [tuitionSelectedIds, setTuitionSelectedIds] = useState([]);
+  const [tuitionSaving, setTuitionSaving] = useState(false);
   const [tuitionMonthFilter, setTuitionMonthFilter] = useState(() => new Date().toISOString().slice(0, 7));
   const [tuitionStudentFilter, setTuitionStudentFilter] = useState("");
 
@@ -262,6 +262,33 @@ function App() {
     return `${prefix}-${rand}`;
   };
 
+  // ── Restore Admin Session on Page Load ──
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    (async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session && active) {
+          const isAdm = await rpc("is_academy_admin").catch(() => false);
+          if (isAdm && active) {
+            setAdmin(true);
+            await loadAdmin();
+          }
+        }
+      } catch {}
+    })();
+    return () => { active = false; };
+  }, []);
+
+  // Sync checked students when selected attendance date or sessions change
+  useEffect(() => {
+    const markedForDate = adminTuitionSessions
+      .filter(ts => ts.session_date === tuitionAttendanceDate)
+      .map(ts => ts.student_id);
+    setTuitionSelectedIds(markedForDate);
+  }, [tuitionAttendanceDate, adminTuitionSessions]);
+
   // ── Authentication Handlers ──
   async function studentLogin(e) {
     e.preventDefault();
@@ -301,6 +328,7 @@ function App() {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       if (!(await rpc("is_academy_admin"))) throw Error("Admin অনুমতি নেই");
+      localStorage.setItem("msa_admin_email", email.trim());
       setAdmin(true);
       await loadAdmin();
     } catch (x) {
@@ -358,20 +386,48 @@ function App() {
   }
 
   // ── Admin: Tuition Tracker Handlers ──
-  async function addTuitionSession(e) {
+  function toggleTuitionStudent(studentId) {
+    setTuitionSelectedIds(prev =>
+      prev.includes(studentId) ? prev.filter(id => id !== studentId) : [...prev, studentId]
+    );
+  }
+
+  async function saveDateAttendance(e) {
     e.preventDefault();
+    if (!tuitionAttendanceDate) {
+      setError("তারিখ নির্বাচন করুন।");
+      return;
+    }
+    setTuitionSaving(true);
+    setError("");
     try {
-      if (!tuitionForm.student_id || !tuitionForm.session_date) throw Error("শিক্ষার্থী ও তারিখ নির্বাচন করুন।");
-      await rpc("admin_add_tuition_session", {
-        p_student_id: tuitionForm.student_id,
-        p_session_date: tuitionForm.session_date,
-        p_topic: tuitionForm.topic
-      });
-      setTuitionForm({ ...tuitionForm, topic: "" });
+      const existingForDate = adminTuitionSessions.filter(ts => ts.session_date === tuitionAttendanceDate);
+      const existingMap = new Map(existingForDate.map(ts => [ts.student_id, ts]));
+      const topicClean = tuitionAttendanceTopic.trim();
+
+      const toAdd = tuitionSelectedIds.filter(id => !existingMap.has(id) || topicClean !== "");
+      const toRemove = existingForDate.filter(ts => !tuitionSelectedIds.includes(ts.student_id));
+
+      await Promise.all([
+        ...toAdd.map(studentId =>
+          rpc("admin_add_tuition_session", {
+            p_student_id: studentId,
+            p_session_date: tuitionAttendanceDate,
+            p_topic: topicClean || existingMap.get(studentId)?.topic || ""
+          })
+        ),
+        ...toRemove.map(ts =>
+          rpc("admin_delete_tuition_session", { p_session_id: ts.id })
+        )
+      ]);
+
+      setTuitionAttendanceTopic("");
       await loadAdmin();
-      notify("টিউশন ক্লাস সফলভাবে রেকর্ড হয়েছে!");
+      notify(`${tuitionAttendanceDate} তারিখের হাজিরা সেভ হয়েছে (${tuitionSelectedIds.length} জন শিক্ষার্থী)।`);
     } catch (x) {
       setError(x.message);
+    } finally {
+      setTuitionSaving(false);
     }
   }
 
@@ -882,37 +938,18 @@ function App() {
         {/* Hero Section */}
         <section className="home-hero">
           <div className="hero-container">
-            {/* Left Column: Academy Presentation */}
+            {/* Left Column: Clean Academy Presentation */}
             <div className="hero-content">
-              <div className="hero-badge">✨ সহজ ও আধুনিক একাডেমি পোর্টাল</div>
-              <h1>সহজ ও সুন্দর অনলাইন পরীক্ষা প্ল্যাটফর্ম</h1>
+              <div className="hero-badge">🎓 Mr. Simple Academy</div>
+              <h1>সহজ ও সুন্দর অনলাইন পরীক্ষা পোর্টাল</h1>
               <p className="hero-subtext">
-                Mr. Simple Academy-তে তোমার পড়াশোনার প্রস্তুতি নিয়মিত যাচাই করো। শিক্ষক কর্তৃক নির্ধারিত পরীক্ষায় অংশ নাও, তাৎক্ষণিক MCQ ফলাফল এবং সরাসরি সৃজনশীল খাতা মূল্যায়ন পাও।
+                অ্যাক্সেস কোড দিয়ে প্রবেশ করো, পরীক্ষা দাও এবং ফলাফল ও টিউশন হিসাব দেখো।
               </p>
 
-              {/* 3 Quick Features */}
-              <div className="hero-features">
-                <div className="feature-item">
-                  <div className="feature-icon">⚡</div>
-                  <div>
-                    <b>সহজ অ্যাক্সেস</b>
-                    <small>কোনো জটিল পাসওয়ার্ডের ঝামেলা নেই, শিক্ষকের দেওয়া Access Code দিয়ে এক ক্লিকে প্রবেশ।</small>
-                  </div>
-                </div>
-                <div className="feature-item">
-                  <div className="feature-icon">⏱️</div>
-                  <div>
-                    <b>লাইভ কাউন্টডাউন ও সময়সীমা</b>
-                    <small>১২ ঘণ্টার সুবিধাজনক উইন্ডো এবং পরীক্ষার জন্য লাইভ টাইমার।</small>
-                  </div>
-                </div>
-                <div className="feature-item">
-                  <div className="feature-icon">✍️</div>
-                  <div>
-                    <b>সরাসরি খাতা মূল্যায়ন</b>
-                    <small>মোবাইল দিয়ে উত্তরের ছবি বা PDF আপলোড এবং শিক্ষকের পয়েন্টভিত্তিক ফিডব্যাক।</small>
-                  </div>
-                </div>
+              <div className="hero-pills">
+                <span className="hero-pill">⚡ সহজ লগইন</span>
+                <span className="hero-pill">⏱️ লাইভ টাইমার</span>
+                <span className="hero-pill">✍️ খাতা মূল্যায়ন</span>
               </div>
             </div>
 
@@ -922,8 +959,8 @@ function App() {
                 <div className="portal-card-header">
                   <div className="portal-icon">{adminMode ? "🔐" : "👨‍🎓"}</div>
                   <div>
-                    <h2>{adminMode ? "Admin Portal (শিক্ষক)" : "Student Login (শিক্ষার্থী)"}</h2>
-                    <p>{adminMode ? "শিক্ষক অ্যাকাউন্টে প্রবেশ করতে তথ্য দিন" : "তোমার অ্যাক্সেস কোড দিয়ে পরীক্ষায় বসো"}</p>
+                    <h2>{adminMode ? "Admin Portal" : "Student Login"}</h2>
+                    <p>{adminMode ? "শিক্ষক অ্যাকাউন্টে প্রবেশ করুন" : "তোমার অ্যাক্সেস কোড দাও"}</p>
                   </div>
                 </div>
 
@@ -932,7 +969,9 @@ function App() {
                     <>
                       <label>Admin Email</label>
                       <input 
-                        type="email" 
+                        type="email"
+                        name="email"
+                        autoComplete="email"
                         placeholder="admin@mrsimple.com" 
                         value={email} 
                         onChange={e => setEmail(e.target.value)} 
@@ -940,7 +979,9 @@ function App() {
                       />
                       <label>Password</label>
                       <input 
-                        type="password" 
+                        type="password"
+                        name="password"
+                        autoComplete="current-password"
                         placeholder="••••••••" 
                         value={password} 
                         onChange={e => setPassword(e.target.value)} 
@@ -950,7 +991,7 @@ function App() {
                   ) : (
                     <>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <label style={{ margin: 0 }}>Student Access Code (শিক্ষার্থীর কোড)</label>
+                        <label style={{ margin: 0 }}>Access Code</label>
                         {code && (
                           <button 
                             type="button" 
@@ -958,7 +999,7 @@ function App() {
                             style={{ padding: "2px 4px", fontSize: "11px", color: "#8b97a9" }}
                             onClick={() => { setCode(""); localStorage.removeItem("msa_saved_code"); }}
                           >
-                            ✕ কোড মুছুন
+                            ✕ মুছুন
                           </button>
                         )}
                       </div>
@@ -977,13 +1018,13 @@ function App() {
                             if (!e.target.checked) localStorage.removeItem("msa_saved_code");
                           }} 
                         />
-                        <span>আমার Access Code মনে রাখো (Remember my code)</span>
+                        <span>Access Code মনে রাখো</span>
                       </label>
                     </>
                   )}
 
                   <button className="btn primary full portal-submit-btn" disabled={busy}>
-                    {busy ? "যাচাই করা হচ্ছে..." : (adminMode ? "Sign In to Admin Portal" : "পরীক্ষায় প্রবেশ করো (Enter Portal) →")}
+                    {busy ? "যাচাই করা হচ্ছে..." : (adminMode ? "Sign In" : "প্রবেশ করো →")}
                   </button>
                 </form>
 
@@ -995,38 +1036,9 @@ function App() {
                     className="text-btn" 
                     onClick={() => { setAdminMode(!adminMode); setError(""); }}
                   >
-                    {adminMode ? "← শিক্ষার্থী প্রবেশদ্বার (Student Login)" : "শিক্ষক হিসেবে প্রবেশ করতে চাও? Admin Login →"}
+                    {adminMode ? "← Student Login" : "শিক্ষক লগইন (Admin) →"}
                   </button>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 3 Steps Guide Section */}
-        <section className="steps-section">
-          <div className="steps-container">
-            <div className="section-title-center">
-              <small>HOW IT WORKS</small>
-              <h2>কীভাবে পরীক্ষায় অংশ নেবে?</h2>
-              <p>মাত্র ৩টি সহজ ধাপে পরীক্ষা দেওয়া ও ফলাফল পাওয়া</p>
-            </div>
-
-            <div className="steps-grid">
-              <div className="step-card">
-                <div className="step-num">১</div>
-                <h3>কোড দিয়ে প্রবেশ</h3>
-                <p>শিক্ষকের কাছ থেকে পাওয়া ইউনিক অ্যাক্সেস কোড দিয়ে তোমার অ্যাকাউন্টে লগইন করো।</p>
-              </div>
-              <div className="step-card">
-                <div className="step-num">২</div>
-                <h3>পরীক্ষা সম্পন্ন করো</h3>
-                <p>নির্ধারিত সময়ের মধ্যে পরীক্ষা শুরু করে MCQ দাগাও এবং লিখিত উত্তরের ছবি বা PDF জমা দাও।</p>
-              </div>
-              <div className="step-card">
-                <div className="step-num">৩</div>
-                <h3>ফলাফল ও পরামর্শ</h3>
-                <p>শিক্ষক খাতা মূল্যায়ন করলে তোমার ড্যাশবোর্ডে প্রাপ্ত নম্বর ও বিস্তারিত ফিডব্যাক দেখো।</p>
               </div>
             </div>
           </div>
@@ -2154,48 +2166,102 @@ function App() {
               </div>
 
               <div className="dashboard-columns">
-                {/* Add Tuition Session Form */}
+                {/* Date-wise Checkbox Attendance Form */}
                 <section className="card">
                   <div className="card-title-row">
                     <div className="section-icon">📅</div>
                     <div>
-                      <h2>ক্লাস রেকর্ড করুন (Mark Class)</h2>
-                      <p>যেকোনো তারিখ ও পড়ানোর টপিক লিখে সংরক্ষণ করুন।</p>
+                      <h2>তারিখ অনুযায়ী হাজিরা (Attendance)</h2>
+                      <p>তারিখ বেছে নিয়ে আজ কোন কোন শিক্ষার্থীকে পড়িয়েছেন তা টিক দিন।</p>
                     </div>
                   </div>
-                  <form className="form-stack" onSubmit={addTuitionSession}>
-                    <label>শিক্ষার্থী নির্বাচন করুন *</label>
-                    <select 
-                      required 
-                      value={tuitionForm.student_id} 
-                      onChange={e => setTuitionForm({ ...tuitionForm, student_id: e.target.value })}
-                    >
-                      <option value="">শিক্ষার্থী বাছাই করুন...</option>
-                      {students.map(s => (
-                        <option key={s.id} value={s.id}>
-                          {s.name} {s.class_name ? `(${s.class_name})` : ""}
-                        </option>
-                      ))}
-                    </select>
-
-                    <label>ক্লাসের তারিখ *</label>
-                    <input 
-                      type="date" 
-                      required 
-                      value={tuitionForm.session_date} 
-                      onChange={e => setTuitionForm({ ...tuitionForm, session_date: e.target.value })} 
-                    />
+                  <form className="form-stack" onSubmit={saveDateAttendance}>
+                    <div style={{ display: "flex", gap: "10px", alignItems: "flex-end", flexWrap: "wrap" }}>
+                      <div style={{ flex: 1, minWidth: "170px" }}>
+                        <label>তারিখ নির্বাচন করুন *</label>
+                        <input 
+                          type="date" 
+                          required 
+                          value={tuitionAttendanceDate} 
+                          onChange={e => setTuitionAttendanceDate(e.target.value)} 
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        className="btn outline small"
+                        onClick={() => setTuitionAttendanceDate(new Date().toISOString().slice(0, 10))}
+                      >
+                        আজকের তারিখ
+                      </button>
+                    </div>
 
                     <label>কী পড়ানো হয়েছে / টপিক (ঐচ্ছিক)</label>
                     <input 
                       type="text" 
-                      value={tuitionForm.topic} 
-                      onChange={e => setTuitionForm({ ...tuitionForm, topic: e.target.value })} 
+                      value={tuitionAttendanceTopic} 
+                      onChange={e => setTuitionAttendanceTopic(e.target.value)} 
                       placeholder="যেমন: Physics Chapter 2 - Vector" 
                     />
 
+                    <div className="tuition-check-header">
+                      <span style={{ fontSize: "13px", fontWeight: 700, color: "#1e3a63" }}>
+                        শিক্ষার্থী তালিকা ({tuitionSelectedIds.length} / {students.length} জন সিলেক্টেড)
+                      </span>
+                      {students.length > 0 && (
+                        <button
+                          type="button"
+                          className="text-btn"
+                          style={{ fontSize: "12px", padding: "2px 6px" }}
+                          onClick={() => {
+                            if (tuitionSelectedIds.length === students.length) {
+                              setTuitionSelectedIds([]);
+                            } else {
+                              setTuitionSelectedIds(students.map(s => s.id));
+                            }
+                          }}
+                        >
+                          {tuitionSelectedIds.length === students.length ? "সব বাদ দিন" : "সবাই সিলেক্ট করুন"}
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="tuition-check-list">
+                      {students.map(s => {
+                        const checked = tuitionSelectedIds.includes(s.id);
+                        const alreadySaved = adminTuitionSessions.some(
+                          ts => ts.student_id === s.id && ts.session_date === tuitionAttendanceDate
+                        );
+                        return (
+                          <label
+                            key={s.id}
+                            className={`tuition-check-item ${checked ? "checked" : ""}`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleTuitionStudent(s.id)}
+                            />
+                            <div className="tuition-check-info">
+                              <b>{s.name}</b>
+                              {s.class_name && <small>{s.class_name}</small>}
+                            </div>
+                            {alreadySaved && (
+                              <span className="badge-pill-success" style={{ fontSize: "11px" }}>✓ সেভড</span>
+                            )}
+                          </label>
+                        );
+                      })}
+                      {students.length === 0 && (
+                        <div className="empty-state">কোনো শিক্ষার্থী নেই।</div>
+                      )}
+                    </div>
+
                     <div style={{ marginTop: "10px" }}>
-                      <button className="btn primary full">✓ ক্লাস সেভ করুন (Save Class)</button>
+                      <button className="btn primary full" disabled={tuitionSaving || students.length === 0}>
+                        {tuitionSaving
+                          ? "সেভ হচ্ছে..."
+                          : `✓ হাজিরা সেভ করুন (${tuitionSelectedIds.length} জন)`}
+                      </button>
                     </div>
                   </form>
                 </section>
