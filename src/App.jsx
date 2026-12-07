@@ -56,33 +56,96 @@ function ExamCountdownTimer({ startsAt, durationMinutes, onTimeUp }) {
   return <span className={cls}>⏱ বাকি সময়: {hrs > 0 ? `${hrs}:` : ""}{String(mins).padStart(2, "0")}:{String(secs).padStart(2, "0")}</span>;
 }
 
-/* ── Assignment Window Countdown ────────────────────────────────── */
-function DeadlineCountdown({ assignedAt, startsAt, durationHours = 12 }) {
-  const assignedMs = assignedAt ? new Date(assignedAt).getTime() : 0;
-  const startsMs = startsAt ? new Date(startsAt).getTime() : 0;
-  const baseMs = Math.max(assignedMs, startsMs) || Date.now();
-  const deadline = baseMs + (Number(durationHours || 12) * 60 * 60 * 1000);
-  const [remaining, setRemaining] = useState(() => Math.max(0, Math.floor((deadline - Date.now()) / 1000)));
+/* ── Format seconds into readable countdown ────────────────────── */
+function formatDurationSec(totalSec) {
+  const sec = Math.max(0, Math.floor(totalSec));
+  const days = Math.floor(sec / 86400);
+  const hrs = Math.floor((sec % 86400) / 3600);
+  const mins = Math.floor((sec % 3600) / 60);
+  const secs = sec % 60;
+  const parts = [];
+  if (days > 0) parts.push(`${days}d`);
+  if (hrs > 0 || days > 0) parts.push(`${hrs}h`);
+  parts.push(`${mins}m`, `${secs}s`);
+  return parts.join(" ");
+}
+
+/* ── Assigned Exam Card with Live Start & Window Countdowns ─────── */
+function AssignedExamCard({ exam, onStart }) {
+  const startsMs = exam.starts_at ? new Date(exam.starts_at).getTime() : Date.now();
+  const windowHrs = Math.max(1, Number(exam.window_hours || 12));
+  const endsMs = startsMs + windowHrs * 60 * 60 * 1000;
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
-    const t = setInterval(() => {
-      const left = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
-      setRemaining(left);
-      if (left <= 0) clearInterval(t);
-    }, 1000);
+    const t = setInterval(() => setNowMs(Date.now()), 1000);
     return () => clearInterval(t);
-  }, [deadline]);
+  }, []);
 
-  if (remaining <= 0) return <span className="exam-deadline-badge urgent">⏰ সময় শেষ (Expired)</span>;
-  const hrs = Math.floor(remaining / 3600);
-  const mins = Math.floor((remaining % 3600) / 60);
-  const secs = remaining % 60;
-  const isUrgent = hrs < 2;
+  const isUpcoming = nowMs < startsMs;
+  const isExpired = nowMs >= endsMs;
+  const inProgress = exam.attempt_status === "in_progress";
+  const canStart = (!isUpcoming && !isExpired) || (!isUpcoming && inProgress);
+
+  let badgeEl;
+  if (isUpcoming) {
+    const waitSec = Math.ceil((startsMs - nowMs) / 1000);
+    badgeEl = (
+      <span className="exam-deadline-badge" style={{ background: "#ebf4ff", color: "#1e40af", borderColor: "#bfdbfe" }}>
+        ⏳ পরীক্ষা শুরু হতে বাকি: {formatDurationSec(waitSec)}
+      </span>
+    );
+  } else if (isExpired) {
+    badgeEl = <span className="exam-deadline-badge urgent">⏰ সময় শেষ (Expired)</span>;
+  } else {
+    const remSec = Math.max(0, Math.floor((endsMs - nowMs) / 1000));
+    const isUrgent = remSec < 7200;
+    badgeEl = (
+      <span className={`exam-deadline-badge ${isUrgent ? "urgent" : ""}`}>
+        ⏳ পরীক্ষায় বসার বাকি: {formatDurationSec(remSec)}
+      </span>
+    );
+  }
 
   return (
-    <span className={`exam-deadline-badge ${isUrgent ? "urgent" : ""}`}>
-      ⏳ পরীক্ষায় বসার বাকি: {hrs > 0 ? `${hrs}h ` : ""}{mins}m {secs}s
-    </span>
+    <article className="modern-exam-card">
+      <div>
+        <div className="exam-card-header">
+          <span className="exam-tag assigned">
+            {isUpcoming ? "Upcoming Exam" : isExpired ? "Expired" : "Assigned Exam"}
+          </span>
+          <span style={{ fontSize: "11px", color: "#64748b" }}>
+            শুরু: {new Date(startsMs).toLocaleString("bn-BD", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+          </span>
+        </div>
+        <h3 style={{ margin: "0 0 6px", fontSize: "18px", color: "#1b3256" }}>{exam.title}</h3>
+        <p style={{ margin: "0 0 10px", color: "#687a93", fontSize: "13px" }}>{exam.subject}</p>
+
+        {badgeEl}
+
+        <div className="exam-meta-pills">
+          <span className="meta-pill">⏱ {exam.duration_minutes} মিনিট</span>
+          <span className="meta-pill">🎯 {exam.total_marks} নম্বর</span>
+          <span className="meta-pill">🗓 {windowHrs}h উইন্ডো</span>
+        </div>
+      </div>
+
+      <div style={{ marginTop: "14px" }}>
+        <button
+          className={`btn full ${canStart ? "primary" : "ghost"}`}
+          disabled={!canStart}
+          onClick={() => canStart && onStart(exam)}
+        >
+          {isUpcoming
+            ? "⏳ এখনো শুরু হয়নি"
+            : isExpired && !inProgress
+              ? "⏰ সময় শেষ"
+              : inProgress
+                ? "পরীক্ষা চালিয়ে যান (Resume) →"
+                : "Start Exam →"}
+        </button>
+      </div>
+    </article>
   );
 }
 
@@ -1321,31 +1384,7 @@ function App() {
               ) : (
                 <div className="card-grid">
                   {(student.exams || []).map(e => (
-                    <article className="modern-exam-card" key={e.id}>
-                      <div>
-                        <div className="exam-card-header">
-                          <span className="exam-tag assigned">Assigned Exam</span>
-                          <span style={{ fontSize: "11px", color: "#8998ab" }}>
-                            {new Date(e.starts_at).toLocaleDateString("bn-BD")}
-                          </span>
-                        </div>
-                        <h3 style={{ margin: "0 0 6px", fontSize: "18px", color: "#1b3256" }}>{e.title}</h3>
-                        <p style={{ margin: "0 0 10px", color: "#687a93", fontSize: "13px" }}>{e.subject}</p>
-                        
-                        <DeadlineCountdown assignedAt={e.assigned_at} startsAt={e.starts_at} durationHours={Number(e.window_hours || 12)} />
-
-                        <div className="exam-meta-pills">
-                          <span className="meta-pill">⏱ {e.duration_minutes} মিনিট</span>
-                          <span className="meta-pill">🎯 {e.total_marks} নম্বর</span>
-                        </div>
-                      </div>
-
-                      <div style={{ marginTop: "14px" }}>
-                        <button className="btn primary full" onClick={() => startExam(e)}>
-                          Start Exam →
-                        </button>
-                      </div>
-                    </article>
+                    <AssignedExamCard key={e.id} exam={e} onStart={startExam} />
                   ))}
                 </div>
               )}
