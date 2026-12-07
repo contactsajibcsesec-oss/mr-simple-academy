@@ -277,6 +277,8 @@ function App() {
 
   // Exam Scheduling States
   const [schedule, setSchedule] = useState({ template_id: "", starts_at: "", duration: 30, window_hours: 12, student_ids: [] });
+  const [scheduleSubjectFilter, setScheduleSubjectFilter] = useState("");
+  const [scheduleChapterFilter, setScheduleChapterFilter] = useState("");
   const [scheduleStudentSearch, setScheduleStudentSearch] = useState("");
   const [scheduleClassFilter, setScheduleClassFilter] = useState("");
 
@@ -1890,7 +1892,9 @@ function App() {
           <div className="admin-top-left">
             <button className="mobile-menu-toggle" aria-label="Open menu" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>☰</button>
             <span className="mobile-brand">MSA</span>
-            <small>MR. SIMPLE ACADEMY / CONTROL PANEL</small>
+            <small>
+              {adminNav.find(n => n.id === page)?.bangla || "CONTROL PANEL"} · MR. SIMPLE ACADEMY
+            </small>
           </div>
           <div className="top-actions">
             <span className="online-dot" /> 
@@ -1909,12 +1913,47 @@ function App() {
               <div className="page-heading">
                 <div>
                   <h1>Dashboard Overview (এক নজরে ড্যাশবোর্ড)</h1>
-                  <p>স্বাগতম! আপনার একাডেমির শিক্ষার্থী, প্রশ্নব্যাংক ও পরীক্ষার সার্বিক চিত্র।</p>
+                  <p>স্বাগতম! আপনার একাডেমির শিক্ষার্থী, প্রশ্নব্যাংক, টিউশন ও পরীক্ষার সার্বিক চিত্র।</p>
                 </div>
-                <div style={{ display: "flex", gap: "8px" }}>
-                  <button className="btn outline" onClick={() => setPage("students")}>＋ শিক্ষার্থী যোগ</button>
+                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                  <button className="btn outline" onClick={() => setPage("tuition")}>📅 টিউশন হাজিরা</button>
+                  <button className="btn outline" onClick={() => setPage("paper-pdf")}>🖨️ প্রশ্নপত্র PDF</button>
                   <button className="btn primary" onClick={() => setPage("schedule")}>🗓️ পরীক্ষা শিডিউল</button>
                 </div>
+              </div>
+
+              {/* Quick Actions Bar */}
+              <div className="admin-quick-actions">
+                <button className="quick-action-pill" onClick={() => setPage("tuition")}>
+                  <span>📅</span>
+                  <div>
+                    <b>আজকের টিউশন</b>
+                    <small>
+                      {adminTuitionSessions.filter(ts => ts.session_date === new Date().toISOString().slice(0, 10)).length} / {students.length} জন মার্কড
+                    </small>
+                  </div>
+                </button>
+                <button className="quick-action-pill" onClick={() => setPage("students")}>
+                  <span>👨‍🎓</span>
+                  <div>
+                    <b>শিক্ষার্থী যোগ/তালিকা</b>
+                    <small>{students.length} জন সক্রিয়</small>
+                  </div>
+                </button>
+                <button className="quick-action-pill" onClick={() => setPage("question-bank")}>
+                  <span>📚</span>
+                  <div>
+                    <b>প্রশ্ন ব্যাংক</b>
+                    <small>{templates.filter(t => !t.is_archived).length} টি সেট</small>
+                  </div>
+                </button>
+                <button className="quick-action-pill" onClick={() => setPage("paper-pdf")}>
+                  <span>🖨️</span>
+                  <div>
+                    <b>অফলাইন PDF</b>
+                    <small>A4 ২-কলাম প্রশ্নপত্র</small>
+                  </div>
+                </button>
               </div>
 
               {/* Pending Grading Alert Banner */}
@@ -2692,6 +2731,18 @@ function App() {
                               ✏️ প্রশ্ন যোগ/এডিট
                             </button>
                             <button 
+                              className="btn outline small" 
+                              title="Generate A4 PDF"
+                              onClick={() => {
+                                setPaperSubject(t.subject || "");
+                                setPaperChapter(t.chapter_name || "");
+                                loadPaperTemplate(t.id);
+                                setPage("paper-pdf");
+                              }}
+                            >
+                              🖨️ PDF
+                            </button>
+                            <button 
                               className="btn primary small" 
                               disabled={t.is_archived} 
                               onClick={() => { setSchedule({ ...schedule, template_id: t.id }); setPage("schedule"); }}
@@ -3178,17 +3229,50 @@ function App() {
                     <span>01</span>
                     <div>
                       <b>Select Question Set (প্রশ্ন সেট নির্বাচন)</b>
-                      <small>প্রশ্নব্যাংক থেকে কোন পরীক্ষার সেটটি শিক্ষার্থীদের দেবেন তা বেছে নিন</small>
+                      <small>বিষয় ও অধ্যায় ফিল্টার করে সহজেই আপনার সেট বেছে নিন</small>
                     </div>
+                  </div>
+
+                  <div className="two-cols" style={{ marginBottom: "8px" }}>
+                    <select
+                      value={scheduleSubjectFilter}
+                      onChange={e => {
+                        setScheduleSubjectFilter(e.target.value);
+                        setScheduleChapterFilter("");
+                      }}
+                    >
+                      <option value="">সকল বিষয় (All Subjects)</option>
+                      {[...new Set(templates.filter(t => !t.is_archived).map(t => t.subject).filter(Boolean))].sort().map(s => (
+                        <option key={s} value={s}>{s}</option>
+                      ))}
+                    </select>
+                    <select
+                      value={scheduleChapterFilter}
+                      onChange={e => setScheduleChapterFilter(e.target.value)}
+                    >
+                      <option value="">সকল অধ্যায় (All Chapters)</option>
+                      {[...new Set(
+                        templates
+                          .filter(t => !t.is_archived && (!scheduleSubjectFilter || t.subject === scheduleSubjectFilter))
+                          .map(t => t.chapter_name)
+                          .filter(Boolean)
+                      )].sort().map(c => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
                   </div>
 
                   <select required value={schedule.template_id} onChange={e => setSchedule({ ...schedule, template_id: e.target.value })}>
                     <option value="">পরীক্ষা নির্বাচন করুন...</option>
-                    {templates.filter(t => !t.is_archived).map(t => (
-                      <option value={t.id} key={t.id}>
-                        {t.subject} · {t.chapter_name || "অন্যান্য"} · {t.title} ({t.question_count || 0}টি প্রশ্ন, {t.total_marks} নম্বর)
-                      </option>
-                    ))}
+                    {templates
+                      .filter(t => !t.is_archived)
+                      .filter(t => !scheduleSubjectFilter || t.subject === scheduleSubjectFilter)
+                      .filter(t => !scheduleChapterFilter || t.chapter_name === scheduleChapterFilter)
+                      .map(t => (
+                        <option value={t.id} key={t.id}>
+                          {t.subject} · {t.chapter_name || "অন্যান্য"} · {t.title} ({t.question_count || 0}টি প্রশ্ন, {t.total_marks} নম্বর)
+                        </option>
+                      ))}
                   </select>
 
                   {schedule.template_id && templates.find(t => t.id === schedule.template_id) && (
@@ -3218,6 +3302,44 @@ function App() {
                         value={schedule.starts_at} 
                         onChange={e => setSchedule({ ...schedule, starts_at: e.target.value })} 
                       />
+                      <div className="quick-duration-chips">
+                        <button
+                          type="button"
+                          className="chip-btn"
+                          onClick={() => {
+                            const d = new Date();
+                            d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+                            setSchedule({ ...schedule, starts_at: d.toISOString().slice(0, 16) });
+                          }}
+                        >
+                          ⚡ এখনই
+                        </button>
+                        <button
+                          type="button"
+                          className="chip-btn"
+                          onClick={() => {
+                            const d = new Date();
+                            d.setHours(19, 0, 0, 0);
+                            d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+                            setSchedule({ ...schedule, starts_at: d.toISOString().slice(0, 16) });
+                          }}
+                        >
+                          🌆 আজ সন্ধ্যা ৭টা
+                        </button>
+                        <button
+                          type="button"
+                          className="chip-btn"
+                          onClick={() => {
+                            const d = new Date();
+                            d.setDate(d.getDate() + 1);
+                            d.setHours(11, 0, 0, 0);
+                            d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+                            setSchedule({ ...schedule, starts_at: d.toISOString().slice(0, 16) });
+                          }}
+                        >
+                          🌅 কাল সকাল ১১টা
+                        </button>
+                      </div>
                     </div>
                     <div>
                       <label>পরীক্ষার সময়সীমা (মিনিট) *</label>
