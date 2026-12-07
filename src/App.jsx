@@ -174,7 +174,8 @@ function AcademyFooter() {
                 <div className="teacher-meta">
                   <span className="teacher-tag">👨‍🏫 Instructor</span>
                   <h3 className="teacher-title">Hasnat Sajib</h3>
-                  <p className="teacher-degree">Computer Science & Engineering</p>
+                  <p className="teacher-degree">Undergraduate Student</p>
+                  <p className="teacher-degree">Dept. of Computer Science & Engineering</p>
                   <p className="teacher-institute">Sylhet Engineering College</p>
                 </div>
               </div>
