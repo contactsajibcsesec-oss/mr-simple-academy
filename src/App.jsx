@@ -246,6 +246,19 @@ function App() {
   const [tuitionMonthFilter, setTuitionMonthFilter] = useState(() => new Date().toISOString().slice(0, 7));
   const [tuitionStudentFilter, setTuitionStudentFilter] = useState("");
 
+  // Tuition Payments (Fee Tracker) States
+  const [adminPayments, setAdminPayments] = useState([]);
+  const [paymentForm, setPaymentForm] = useState({
+    student_id: "",
+    amount: "",
+    payment_month: new Date().toISOString().slice(0, 7),
+    paid_date: new Date().toISOString().slice(0, 10),
+    payment_method: "Cash",
+    note: ""
+  });
+  const [paymentMonthFilter, setPaymentMonthFilter] = useState(() => new Date().toISOString().slice(0, 7));
+  const [paymentStudentFilter, setPaymentStudentFilter] = useState("");
+
   // Question Bank States
   const [template, setTemplate] = useState({ title: "", subject: "", chapter_name: "", description: "", total_marks: 10 });
   const [activeTemplate, setActiveTemplate] = useState(null);
@@ -422,18 +435,20 @@ function App() {
 
   async function loadAdmin() {
     try {
-      const [s, t, e, a, ts] = await Promise.all([
+      const [s, t, e, a, ts, tp] = await Promise.all([
         rpc("admin_list_students"),
         rpc("admin_list_templates"),
         rpc("admin_list_exams"),
         rpc("admin_list_attempts"),
-        rpc("admin_list_tuition_sessions").catch(() => [])
+        rpc("admin_list_tuition_sessions").catch(() => []),
+        rpc("admin_list_tuition_payments").catch(() => [])
       ]);
       setStudents(s || []);
       setTemplates(t || []);
       setScheduled(e || []);
       setAttempts(a || []);
       setAdminTuitionSessions(ts || []);
+      setAdminPayments(tp || []);
     } catch (x) {
       setError(x.message);
     }
@@ -545,6 +560,43 @@ function App() {
       await rpc("admin_set_student_tuition_target", { p_student_id: studentId, p_monthly_target: val });
       await loadAdmin();
       notify(`মাসিক ক্লাস টার্গেট ${val} দিন সেভ হয়েছে!`);
+    } catch (x) {
+      setError(x.message);
+    }
+  }
+
+  // ── Admin: Tuition Fee / Payment Handlers ──
+  async function addTuitionPayment(e) {
+    e.preventDefault();
+    setError("");
+    try {
+      const amt = Number(paymentForm.amount);
+      if (!paymentForm.student_id || !amt || amt <= 0 || !paymentForm.payment_month) {
+        throw Error("শিক্ষার্থী, সঠিক টাকার পরিমাণ ও মাস নির্বাচন করুন।");
+      }
+      await rpc("admin_add_tuition_payment", {
+        p_student_id: paymentForm.student_id,
+        p_amount: amt,
+        p_payment_month: paymentForm.payment_month,
+        p_paid_date: paymentForm.paid_date || new Date().toISOString().slice(0, 10),
+        p_payment_method: paymentForm.payment_method || "Cash",
+        p_note: paymentForm.note || ""
+      });
+      setPaymentForm(prev => ({ ...prev, amount: "", note: "" }));
+      await loadAdmin();
+      notify(`৳${amt.toLocaleString("en-US")} বেতন সফলভাবে রেকর্ড হয়েছে!`);
+    } catch (x) {
+      setError(x.message);
+    }
+  }
+
+  async function deleteTuitionPayment(paymentId) {
+    if (!confirm("এই পেমেন্ট রেকর্ডটি মুছে ফেলতে চান?")) return;
+    try {
+      const { error: delErr } = await supabase.from("tuition_payments").delete().eq("id", paymentId);
+      if (delErr) throw delErr;
+      await loadAdmin();
+      notify("পেমেন্ট রেকর্ড মুছে ফেলা হয়েছে।");
     } catch (x) {
       setError(x.message);
     }
@@ -1058,6 +1110,7 @@ function App() {
     { id: "overview", icon: "📊", label: "Dashboard", bangla: "ওভারভিউ" },
     { id: "students", icon: "👨‍🎓", label: "Students", bangla: "শিক্ষার্থী তালিকা", badge: students.length },
     { id: "tuition", icon: "📅", label: "Tuition Tracker", bangla: "টিউশন হাজিরা" },
+    { id: "payments", icon: "💰", label: "Tuition Fees", bangla: "বেতন ও আয়" },
     { id: "question-bank", icon: "📚", label: "Question Bank", bangla: "প্রশ্ন ব্যাংক", badge: templates.filter(t => !t.is_archived).length },
     { id: "paper-pdf", icon: "🖨️", label: "Question Paper PDF", bangla: "প্রশ্নপত্র ও PDF" },
     { id: "schedule", icon: "⏰", label: "Schedule Exam", bangla: "পরীক্ষা শিডিউল" },
@@ -2592,6 +2645,269 @@ function App() {
               </section>
             </>
           )}
+
+          {/* ── TUITION FEES / PAYMENTS PAGE ── */}
+          {page === "payments" && (() => {
+            const monthPayments = adminPayments.filter(p => p.payment_month === paymentMonthFilter);
+            const monthTotal = monthPayments.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+            const allTimeTotal = adminPayments.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+            const paidStudentsCount = new Set(monthPayments.map(p => p.student_id)).size;
+
+            return (
+              <>
+                <div className="page-heading">
+                  <div>
+                    <h1>Tuition Fees & Income (বেতন ও আয় হিসাব)</h1>
+                    <p>কার কাছ থেকে কোন মাসে কত টাকা টিউশন বেতন পেলেন তা সহজেই ট্র্যাক করুন।</p>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <label style={{ margin: 0, fontSize: "12px" }}>মাস:</label>
+                    <input
+                      type="month"
+                      value={paymentMonthFilter}
+                      onChange={e => setPaymentMonthFilter(e.target.value)}
+                      style={{ width: "auto", padding: "8px 12px" }}
+                    />
+                  </div>
+                </div>
+
+                {/* Summary Stat Cards */}
+                <div className="stats-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", marginBottom: "20px" }}>
+                  <div className="stat-card">
+                    <div className="stat-top"><span>💵</span><span className="badge-pill-success">{paymentMonthFilter}</span></div>
+                    <small>এই মাসের মোট প্রাপ্ত বেতন</small>
+                    <strong>৳ {monthTotal.toLocaleString("en-US")}</strong>
+                  </div>
+                  <div className="stat-card">
+                    <div className="stat-top"><span>👨‍🎓</span><span className="stat-jump-link">{paidStudentsCount} / {students.length} জন</span></div>
+                    <small>বেতন পরিশোধ করেছেন</small>
+                    <strong>{paidStudentsCount} জন</strong>
+                  </div>
+                  <div className="stat-card">
+                    <div className="stat-top"><span>🏦</span><span className="stat-jump-link">All Time</span></div>
+                    <small>সর্বমোট সংগৃহীত আয়</small>
+                    <strong>৳ {allTimeTotal.toLocaleString("en-US")}</strong>
+                  </div>
+                </div>
+
+                <div className="dashboard-columns">
+                  {/* Add Payment Form */}
+                  <section className="card">
+                    <div className="card-title-row">
+                      <div className="section-icon">💰</div>
+                      <div>
+                        <h2>বেতন গ্রহণ করুন (Record Fee)</h2>
+                        <p>শিক্ষার্থী, টাকার পরিমাণ ও মাস লিখে সেভ করুন।</p>
+                      </div>
+                    </div>
+                    <form className="form-stack" onSubmit={addTuitionPayment}>
+                      <label>শিক্ষার্থী নির্বাচন করুন *</label>
+                      <select
+                        required
+                        value={paymentForm.student_id}
+                        onChange={e => setPaymentForm({ ...paymentForm, student_id: e.target.value })}
+                      >
+                        <option value="">শিক্ষার্থী বাছাই করুন...</option>
+                        {students.map(s => (
+                          <option key={s.id} value={s.id}>
+                            {s.name} {s.class_name ? `(${s.class_name})` : ""}
+                          </option>
+                        ))}
+                      </select>
+
+                      <label>টাকার পরিমাণ (৳) *</label>
+                      <input
+                        type="number"
+                        min="1"
+                        step="any"
+                        required
+                        value={paymentForm.amount}
+                        onChange={e => setPaymentForm({ ...paymentForm, amount: e.target.value })}
+                        placeholder="যেমন: 3000"
+                      />
+                      <div className="quick-duration-chips">
+                        {[1500, 2000, 2500, 3000, 4000, 5000].map(amt => (
+                          <button
+                            key={amt}
+                            type="button"
+                            className={`chip-btn ${Number(paymentForm.amount) === amt ? "active" : ""}`}
+                            onClick={() => setPaymentForm({ ...paymentForm, amount: String(amt) })}
+                          >
+                            ৳{amt}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="two-cols" style={{ marginTop: "6px" }}>
+                        <div>
+                          <label>কোন মাসের বেতন *</label>
+                          <input
+                            type="month"
+                            required
+                            value={paymentForm.payment_month}
+                            onChange={e => setPaymentForm({ ...paymentForm, payment_month: e.target.value })}
+                          />
+                        </div>
+                        <div>
+                          <label>পরিশোধের তারিখ *</label>
+                          <input
+                            type="date"
+                            required
+                            value={paymentForm.paid_date}
+                            onChange={e => setPaymentForm({ ...paymentForm, paid_date: e.target.value })}
+                          />
+                        </div>
+                      </div>
+
+                      <label>পেমেন্ট মাধ্যম</label>
+                      <select
+                        value={paymentForm.payment_method}
+                        onChange={e => setPaymentForm({ ...paymentForm, payment_method: e.target.value })}
+                      >
+                        <option value="Cash">💵 Cash (নগদ)</option>
+                        <option value="bKash">📱 bKash</option>
+                        <option value="Nagad">📱 Nagad</option>
+                        <option value="Rocket">📱 Rocket</option>
+                        <option value="Bank">🏦 Bank Transfer</option>
+                      </select>
+
+                      <label>নোট / মন্তব্য (ঐচ্ছিক)</label>
+                      <input
+                        type="text"
+                        value={paymentForm.note}
+                        onChange={e => setPaymentForm({ ...paymentForm, note: e.target.value })}
+                        placeholder="যেমন: আংশিক / সম্পূর্ণ পরিশোধ"
+                      />
+
+                      <div style={{ marginTop: "10px" }}>
+                        <button className="btn primary full">✓ বেতন সেভ করুন (Save Payment)</button>
+                      </div>
+                    </form>
+                  </section>
+
+                  {/* Student-wise Monthly Fee Status */}
+                  <section className="card">
+                    <div className="section-head">
+                      <div>
+                        <h2>শিক্ষার্থীভিত্তিক হিসাব ({paymentMonthFilter})</h2>
+                        <p>কে কত টাকা দিয়েছেন ও কার বাকি আছে</p>
+                      </div>
+                      <span className="count-pill">{students.length} জন</span>
+                    </div>
+
+                    <div className="student-scroll-list" style={{ marginTop: "14px" }}>
+                      {students.map(s => {
+                        const sMonthPaid = monthPayments
+                          .filter(p => p.student_id === s.id)
+                          .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+                        const sTotalPaid = adminPayments
+                          .filter(p => p.student_id === s.id)
+                          .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+
+                        return (
+                          <div className="tuition-admin-student-card" key={s.id}>
+                            <div style={{ flex: 1, minWidth: "180px" }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                                <b>{s.name}</b>
+                                {sMonthPaid > 0 ? (
+                                  <span className="badge-pill-success">✓ ৳{sMonthPaid.toLocaleString("en-US")}</span>
+                                ) : (
+                                  <span className="badge-pill-warning">পরিশোধ হয়নি</span>
+                                )}
+                              </div>
+                              <small style={{ color: "#64748b", fontSize: "11px" }}>
+                                {s.class_name || "Student"} · সর্বমোট প্রাপ্ত: ৳{sTotalPaid.toLocaleString("en-US")}
+                              </small>
+                            </div>
+                            <div style={{ display: "flex", gap: "6px" }}>
+                              <button
+                                type="button"
+                                className="btn outline small"
+                                onClick={() => setPaymentForm(prev => ({
+                                  ...prev,
+                                  student_id: s.id,
+                                  payment_month: paymentMonthFilter
+                                }))}
+                              >
+                                ＋ বেতন লিখুন
+                              </button>
+                              <button
+                                type="button"
+                                className="btn ghost small"
+                                onClick={() => setPaymentStudentFilter(paymentStudentFilter === s.id ? "" : s.id)}
+                              >
+                                {paymentStudentFilter === s.id ? "সব দেখুন" : "ইতিহাস"}
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                      {students.length === 0 && <div className="empty-state">কোনো শিক্ষার্থী নেই।</div>}
+                    </div>
+                  </section>
+                </div>
+
+                {/* Payment History Table */}
+                <section className="card" style={{ marginTop: "18px" }}>
+                  <div className="section-head">
+                    <div>
+                      <h2>পেমেন্ট ইতিহাস (Payment History)</h2>
+                      <p>সকল প্রাপ্ত বেতনের বিস্তারিত তালিকা</p>
+                    </div>
+                    <select
+                      value={paymentStudentFilter}
+                      onChange={e => setPaymentStudentFilter(e.target.value)}
+                      style={{ width: "auto", minWidth: "200px", padding: "8px 12px" }}
+                    >
+                      <option value="">সকল শিক্ষার্থী</option>
+                      {students.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+                    </select>
+                  </div>
+
+                  <div className="table-scroll" style={{ marginTop: "12px" }}>
+                    <table className="admin-table">
+                      <thead>
+                        <tr>
+                          <th>PAID DATE</th>
+                          <th>STUDENT</th>
+                          <th>MONTH</th>
+                          <th>METHOD</th>
+                          <th>AMOUNT</th>
+                          <th>NOTE</th>
+                          <th>ACTION</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {adminPayments
+                          .filter(p => !paymentStudentFilter || p.student_id === paymentStudentFilter)
+                          .map(p => (
+                            <tr key={p.id}>
+                              <td><b>{new Date(p.paid_date + "T00:00:00").toLocaleDateString("bn-BD")}</b></td>
+                              <td>
+                                <b>{p.student_name}</b>
+                                <small>{p.class_name || ""}</small>
+                              </td>
+                              <td><span className="meta-pill">{p.payment_month}</span></td>
+                              <td>{p.payment_method}</td>
+                              <td><b style={{ color: "#15803d" }}>৳ {Number(p.amount).toLocaleString("en-US")}</b></td>
+                              <td>{p.note || <span className="muted">—</span>}</td>
+                              <td>
+                                <button className="btn danger-outline small" onClick={() => deleteTuitionPayment(p.id)}>
+                                  🗑️ মুছুন
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {adminPayments.filter(p => !paymentStudentFilter || p.student_id === paymentStudentFilter).length === 0 && (
+                    <div className="empty-state" style={{ marginTop: "12px" }}>এখনো কোনো বেতন রেকর্ড করা হয়নি।</div>
+                  )}
+                </section>
+              </>
+            );
+          })()}
 
           {/* ── QUESTION BANK PAGE ── */}
           {page === "question-bank" && (
