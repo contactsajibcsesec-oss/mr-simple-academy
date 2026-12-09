@@ -1,5 +1,53 @@
 [
   {
+    "id": "290cdac8-71b5-425a-b941-df6b137fac36",
+    "title": "Vector class test-01",
+    "subject": "Physics",
+    "chapter_name": "অন্যান্য",
+    "total_marks": 20,
+    "description": "",
+    "is_archived": false,
+    "created_at": "2026-11-10T18:16:23.00786+00:00",
+    "questions": [
+      {
+        "id": "ffa1e91b-99ed-4520-960e-304224e44db4",
+        "question_text": "What the name of bangladesh?",
+        "question_type": "mcq",
+        "options": [
+          "PM",
+          "DM",
+          "RM",
+          "CM"
+        ],
+        "correct_answer": "RM",
+        "marks": 0.5,
+        "explanation": null,
+        "created_at": "2026-11-09T18:23:14.772419+00:00"
+      },
+      {
+        "id": "e9e9bfab-5cb0-4fb5-8e57-e8e2982d6eb4",
+        "question_text": "Tumar somporke 5ti question likho",
+        "question_type": "written",
+        "options": [],
+        "correct_answer": null,
+        "marks": 1,
+        "explanation": null,
+        "created_at": "2026-11-09T18:36:47.831481+00:00"
+      }
+    ]
+  },
+  {
+    "id": "d7520c24-ddcb-4feb-b262-dbda38c8073c",
+    "title": "Vector CQ exam part-01",
+    "subject": "Physics",
+    "chapter_name": "অন্যান্য",
+    "total_marks": 20,
+    "description": "",
+    "is_archived": false,
+    "created_at": "2026-11-10T18:16:23.00786+00:00",
+    "questions": null
+  },
+  {
     "id": "3fbba910-3478-487c-848f-ab91b3061031",
     "title": "HSC PHYSICS MCQ",
     "subject": "PHYSICS_VECTOR",
@@ -158,81 +206,6 @@
         "marks": 1,
         "explanation": null,
         "created_at": "2026-11-10T18:03:45.235003+00:00"
-      }
-    ]
-  },
-  {
-    "id": "2c43faab-53bf-47db-a1d3-988813aea5fa",
-    "title": "Demon Exam",
-    "subject": "Physics",
-    "chapter_name": "অন্যান্য",
-    "total_marks": 20,
-    "description": "",
-    "is_archived": false,
-    "created_at": "2026-11-10T18:16:23.00786+00:00",
-    "questions": [
-      {
-        "id": "b8e065e0-a2be-4f2d-92e2-16969e0d7257",
-        "question_text": "hello",
-        "question_type": "mcq",
-        "options": [
-          "hi",
-          "hello",
-          "hemon",
-          "hi"
-        ],
-        "correct_answer": "hemon",
-        "marks": 1,
-        "explanation": null,
-        "created_at": "2026-11-09T18:25:00.444244+00:00"
-      }
-    ]
-  },
-  {
-    "id": "d7520c24-ddcb-4feb-b262-dbda38c8073c",
-    "title": "Vector CQ exam part-01",
-    "subject": "Physics",
-    "chapter_name": "অন্যান্য",
-    "total_marks": 20,
-    "description": "",
-    "is_archived": false,
-    "created_at": "2026-11-10T18:16:23.00786+00:00",
-    "questions": null
-  },
-  {
-    "id": "290cdac8-71b5-425a-b941-df6b137fac36",
-    "title": "Vector class test-01",
-    "subject": "Physics",
-    "chapter_name": "অন্যান্য",
-    "total_marks": 20,
-    "description": "",
-    "is_archived": false,
-    "created_at": "2026-11-10T18:16:23.00786+00:00",
-    "questions": [
-      {
-        "id": "ffa1e91b-99ed-4520-960e-304224e44db4",
-        "question_text": "What the name of bangladesh?",
-        "question_type": "mcq",
-        "options": [
-          "PM",
-          "DM",
-          "RM",
-          "CM"
-        ],
-        "correct_answer": "RM",
-        "marks": 0.5,
-        "explanation": null,
-        "created_at": "2026-11-09T18:23:14.772419+00:00"
-      },
-      {
-        "id": "e9e9bfab-5cb0-4fb5-8e57-e8e2982d6eb4",
-        "question_text": "Tumar somporke 5ti question likho",
-        "question_type": "written",
-        "options": [],
-        "correct_answer": null,
-        "marks": 1,
-        "explanation": null,
-        "created_at": "2026-11-09T18:36:47.831481+00:00"
       }
     ]
   },
@@ -1071,17 +1044,6 @@
         "created_at": "2026-11-22T07:02:38.668883+00:00"
       }
     ]
-  },
-  {
-    "id": "20e88d1b-bdf8-46f8-b183-7083d19b8f1f",
-    "title": "Demo Question",
-    "subject": "Physics",
-    "chapter_name": "Work",
-    "total_marks": 10,
-    "description": null,
-    "is_archived": false,
-    "created_at": "2026-11-22T07:20:16.372789+00:00",
-    "questions": null
   },
   {
     "id": "7ce590af-3c67-4fcb-896c-df2fd6db0508",
@@ -43914,6 +43876,2292 @@
         "marks": 1,
         "explanation": "ব্যাখ্যা: $F_x = 10\\cos 150^\\circ = -5\\sqrt{3}\\text{ N}$ এবং $F_y = 10\\sin 150^\\circ = 5\\text{ N}$।",
         "created_at": "2026-12-07T16:15:01.511421+00:00"
+      }
+    ]
+  },
+  {
+    "id": "bd3f2d24-87b2-4c2b-bd97-69ac16b2795e",
+    "title": "সমতলে বস্তুকণার গতি সেট ০১ - পূর্ণাঙ্গ অধ্যায় (মডেল টেস্ট ০১)",
+    "subject": "উচ্চতর গণিত ২য় পত্র",
+    "chapter_name": "সমতলে বস্তুকণার গতি",
+    "total_marks": 50,
+    "description": "পরীক্ষার্থীদের প্রতি নির্দেশনা: ১. সকল প্রশ্নের মান সমান। প্রতিটি প্রশ্নের জন্য চারটি করে সম্ভাব্য উত্তর দেওয়া আছে। সঠিক উত্তরটি বেছে নিয়ে OMR শিটের নির্দিষ্ট বৃত্তটি ভরাট করতে হবে।",
+    "is_archived": false,
+    "created_at": "2026-12-09T13:02:13.258805+00:00",
+    "questions": [
+      {
+        "id": "0025f65f-4efb-41c2-a0c2-3e699d7d9c10",
+        "question_text": "একটি প্রাসের সর্বাধিক আনুভূমিক পাল্লা $100\\text{ m}$ হলে ঐ বেগে নিক্ষিপ্ত প্রাসটি সর্বাধিক কত উচ্চতায় উঠতে পারবে? (যখন $\\alpha = 45^\\circ$)",
+        "question_type": "mcq",
+        "options": [
+          "$25\\text{ m}$",
+          "$50\\text{ m}$",
+          "$100\\text{ m}$",
+          "$12.5\\text{ m}$"
+        ],
+        "correct_answer": "$25\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সর্বাধিক পাল্লার অবস্থায় ($\\alpha = 45^\\circ$) উচ্চতা $H = \\frac{R_{max}}{4} = \\frac{100}{4} = 25\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "07dad144-cd13-4045-8b55-ee32599ec69f",
+        "question_text": "একটি প্রাসের সর্বাধিক উচ্চতায় বেগ কত? (নিক্ষেপণ বেগ $u$ ও কোণ $\\alpha$)",
+        "question_type": "mcq",
+        "options": [
+          "$0$",
+          "$u\\sin\\alpha$",
+          "$u\\cos\\alpha$",
+          "$u$"
+        ],
+        "correct_answer": "$u\\cos\\alpha$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সর্বাধিক উচ্চতায় উল্লম্ব বেগ শূন্য হয়ে যায় এবং শুধু অনুভূমিক বেগ $u\\cos\\alpha$ বজায় থাকে।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "177be958-fbca-4004-9799-3ad15a8c4a3d",
+        "question_text": "একটি প্রাসকে $u$ বেগে $\\alpha$ কোণে নিক্ষেপ করলে কোন রাশিটি সম্পূর্ণ গতিপথে ধ্রুব থাকে?",
+        "question_type": "mcq",
+        "options": [
+          "বেগের উল্লম্ব উপাংশ",
+          "বেগের অনুভূমিক উপাংশ",
+          "দ্রুতি",
+          "গতিশক্তি"
+        ],
+        "correct_answer": "বেগের অনুভূমিক উপাংশ",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: অনুভূমিক দিকে কোনো ত্বরণ না থাকায় বেগের অনুভূমিক উপাংশ $u\\cos\\alpha$ সর্বদা ধ্রুব থাকে।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "214f660c-37f8-4142-9c5a-93fc3d66f64d",
+        "question_text": "একটি বস্তুকে $40\\text{ m s}^{-1}$ বেগে খাড়া উপরের দিকে নিক্ষেপ করলে সর্বোচ্চ উচ্চতা কত হবে? ($g = 10\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$40\\text{ m}$",
+          "$80\\text{ m}$",
+          "$160\\text{ m}$",
+          "$20\\text{ m}$"
+        ],
+        "correct_answer": "$80\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $H = \\frac{u^2}{2g} = \\frac{40^2}{2 \\times 10} = \\frac{1600}{20} = 80\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "220ac1c2-f07f-46c5-bbf2-79425918c20d",
+        "question_text": "কোনো প্রাসের আনুভূমিক পাল্লা $R$ এবং সর্বাধিক উচ্চতা $H$ সমান হলে নিক্ষেপণ কোণ $\\alpha$ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\tan^{-1}(2)$",
+          "$\\tan^{-1}(4)$",
+          "$45^\\circ$",
+          "$\\tan^{-1}(\\frac{1}{4})$"
+        ],
+        "correct_answer": "$\\tan^{-1}(4)$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R = 4H\\cot\\alpha$। $R = H$ হলে $\\cot\\alpha = \\frac{1}{4} \\Rightarrow \\tan\\alpha = 4 \\Rightarrow \\alpha = \\tan^{-1}(4)$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "222fa6b0-56de-4534-84e9-7a3db18448eb",
+        "question_text": "একটি প্রাসকে $9.8\\text{ m s}^{-1}$ বেগে নিক্ষেপ করা হলে এর সর্বাধিক পাল্লা কত? ($g = 9.8\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$4.9\\text{ m}$",
+          "$9.8\\text{ m}$",
+          "$19.6\\text{ m}$",
+          "$1\\text{ m}$"
+        ],
+        "correct_answer": "$9.8\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R_{max} = \\frac{u^2}{g} = \\frac{9.8^2}{9.8} = 9.8\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "29ede388-a506-4287-9790-640e6dcc6da6",
+        "question_text": "একটি কণার বেগ $v = 4t^3 - 2t$ হলে $t = 1\\text{ s}$ সময়ে কণাটির ত্বরণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$2\\text{ m s}^{-2}$",
+          "$10\\text{ m s}^{-2}$",
+          "$12\\text{ m s}^{-2}$",
+          "$14\\text{ m s}^{-2}$"
+        ],
+        "correct_answer": "$10\\text{ m s}^{-2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $a = \\frac{dv}{dt} = 12t^2 - 2$। $t = 1\\text{ s}$-এ $a = 12(1) - 2 = 10\\text{ m s}^{-2}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "2d6572fb-397e-4674-9ef4-06594e73b9c8",
+        "question_text": "একই বিন্দু থেকে দুটি প্রাসকে একই বেগে যথাক্রমে $30^\\circ$ ও $60^\\circ$ কোণে নিক্ষেপ করলে এদের সর্বাধিক উচ্চতার অনুপাত কত?",
+        "question_type": "mcq",
+        "options": [
+          "$1 : 1$",
+          "$1 : 3$",
+          "$3 : 1$",
+          "$1 : \\sqrt{3}$"
+        ],
+        "correct_answer": "$1 : 3$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $H \\propto \\sin^2\\alpha \\Rightarrow \\frac{H_1}{H_2} = \\frac{\\sin^2 30^\\circ}{\\sin^2 60^\\circ} = \\frac{1/4}{3/4} = 1 : 3$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "33eb5f38-1862-4271-ac63-632c5296e353",
+        "question_text": "একটি বস্তু $10\\text{ m s}^{-1}$ বেগে পূর্ব দিকে এবং অপর একটি বস্তু $10\\text{ m s}^{-1}$ বেগে উত্তর দিকে চলছে। প্রথমটির সাপেক্ষে দ্বিতীয়টির আপেক্ষিক বেগের মান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$0\\text{ m s}^{-1}$",
+          "$10\\text{ m s}^{-1}$",
+          "$10\\sqrt{2}\\text{ m s}^{-1}$",
+          "$20\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$10\\sqrt{2}\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: পরস্পর লম্ব বেগ হওয়ায় আপেক্ষিক বেগ $\\sqrt{10^2 + 10^2} = 10\\sqrt{2}\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "42f65af0-506d-4799-82ac-2c88b0f14a67",
+        "question_text": "একটি প্রাসকে $20\\text{ m s}^{-1}$ বেগে আনুভূমিকের সাথে $30^\\circ$ কোণে নিক্ষেপ করলে এর অনুভূমিক পাল্লা কত? ($g = 10\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$20\\text{ m}$",
+          "$20\\sqrt{3}\\text{ m}$",
+          "$40\\text{ m}$",
+          "$40\\sqrt{3}\\text{ m}$"
+        ],
+        "correct_answer": "$20\\sqrt{3}\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R = \\frac{u^2\\sin 2\\alpha}{g} = \\frac{20^2 \\sin 60^\\circ}{10} = 40 \\times \\frac{\\sqrt{3}}{2} = 20\\sqrt{3}\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "486d25f4-ed51-40ab-9608-e5bb5e39cea5",
+        "question_text": "পূর্ববর্তী প্রশ্নে নদীর প্রস্থ $500\\text{ m}$ হলে সোজাসুজি নদী পার হতে কত সময় লাগবে? ($v = 10\\text{ m s}^{-1}, u = 5\\text{ m s}^{-1}$)",
+        "question_type": "mcq",
+        "options": [
+          "$50\\text{ s}$",
+          "$\\frac{100}{\\sqrt{3}}\\text{ s}$",
+          "$100\\text{ s}$",
+          "$50\\sqrt{3}\\text{ s}$"
+        ],
+        "correct_answer": "$\\frac{100}{\\sqrt{3}}\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: প্রস্থ বরাবর বেগ $v\\sin 120^\\circ = 10 \\times \\frac{\\sqrt{3}}{2} = 5\\sqrt{3}\\text{ m s}^{-1}$। সময় $= \\frac{500}{5\\sqrt{3}} = \\frac{100}{\\sqrt{3}}\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "48e295ca-bcc5-4fa7-8065-72042582a93d",
+        "question_text": "একটি বস্তু $u$ আদিবেগে যাত্রা শুরু করে সমত্বরণে $t$ সময়ে $v$ বেগ প্রাপ্ত হয়। অর্ধেক সময়ে বস্তুটির বেগ কত ছিল?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u + v}{2}$",
+          "$\\sqrt{\\frac{u^2 + v^2}{2}}$",
+          "$\\frac{v - u}{2}$",
+          "$\\frac{2uv}{u + v}$"
+        ],
+        "correct_answer": "$\\frac{u + v}{2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সমত্বরণে মধ্য-সময়ের বেগ আদি ও শেষ বেগের গাণিতিক গড় $\\frac{u + v}{2}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "4eb018be-1926-4ede-ab1f-c58e80e139a3",
+        "question_text": "একটি ট্রেন স্থিরাবস্থা থেকে $2\\text{ m s}^{-2}$ ত্বরণে যাত্রা শুরু করে। কত সময় পর ট্রেনটির বেগ $72\\text{ km h}^{-1}$ হবে?",
+        "question_type": "mcq",
+        "options": [
+          "$5\\text{ s}$",
+          "$10\\text{ s}$",
+          "$20\\text{ s}$",
+          "$36\\text{ s}$"
+        ],
+        "correct_answer": "$10\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v = 72\\text{ km h}^{-1} = 20\\text{ m s}^{-1}$। $t = \\frac{v - u}{a} = \\frac{20}{2} = 10\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "550e9add-a057-4469-9752-c11e2a57b934",
+        "question_text": "বেগ-সময় ($v-t$) লেখচিত্রের ঢাল কী নির্দেশ করে?",
+        "question_type": "mcq",
+        "options": [
+          "সরণ",
+          "ত্বরণ",
+          "কাজ",
+          "ভরবেগ"
+        ],
+        "correct_answer": "ত্বরণ",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $a = \\frac{dv}{dt}$ হওয়ায় $v-t$ লেখচিত্রের ঢাল ত্বরণ নির্দেশ করে।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "59b0753f-5d1a-4421-a17c-399ca5cd0a31",
+        "question_text": "একটি গুলি $100\\text{ m s}^{-1}$ বেগে কোনো দেয়ালের ভেতরে $2\\text{ cm}$ ঢুকে বেগের অর্ধেক হারায়। গুলিটি দেয়ালের ভেতর আরও কত দূর প্রবেশ করবে?",
+        "question_type": "mcq",
+        "options": [
+          "$2\\text{ cm}$",
+          "$\\frac{2}{3}\\text{ cm}$",
+          "$1\\text{ cm}$",
+          "$4\\text{ cm}$"
+        ],
+        "correct_answer": "$\\frac{2}{3}\\text{ cm}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v^2 = u^2 - 2as$ থেকে $\\frac{u^2}{4} = u^2 - 2a(2) \\Rightarrow 2a = \\frac{3u^2}{8}$। বাকি পথ $\\frac{u^2}{4} = 2a x \\Rightarrow x = \\frac{2}{3}\\text{ cm}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "5c6ade35-1d6e-4da0-a705-bf62eb6feb79",
+        "question_text": "প্রাসের সঞ্চারপথ (Trajectory)-এর আকৃতি কীরূপ?",
+        "question_type": "mcq",
+        "options": [
+          "বৃত্তাকার",
+          "পরাবৃত্তাকার (Parabolic)",
+          "উপবৃত্তাকার",
+          "সরলরৈখিক"
+        ],
+        "correct_answer": "পরাবৃত্তাকার (Parabolic)",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $y = x\\tan\\alpha - \\frac{gx^2}{2u^2\\cos^2\\alpha}$ সমীকরণটি একটি পরাবৃত্ত (parabola) নির্দেশ করে।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "659d63f4-b7ce-4541-bc10-cff0e6f63e77",
+        "question_text": "একটি প্রাসকে $u$ বেগে আনুভূমিকের সাথে $\\alpha$ কোণে নিক্ষেপ করলে এর বিচরণকাল $T$ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u\\sin\\alpha}{g}$",
+          "$\\frac{2u\\sin\\alpha}{g}$",
+          "$\\frac{2u\\cos\\alpha}{g}$",
+          "$\\frac{u^2\\sin^2\\alpha}{2g}$"
+        ],
+        "correct_answer": "$\\frac{2u\\sin\\alpha}{g}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: প্রাসের মোট বিচরণকাল $T = \\frac{2u\\sin\\alpha}{g}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "6a02c0a1-82e9-4678-aaa3-37c12bacaccc",
+        "question_text": "একটি প্রাসের নিক্ষেপণ বেগ $u$ এবং বিচরণকাল $T$ হলে প্রাসটির সর্বাধিক উচ্চতা $H$ কোনটি?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{1}{8}gT^2$",
+          "$\\frac{1}{4}gT^2$",
+          "$\\frac{1}{2}gT^2$",
+          "$gT^2$"
+        ],
+        "correct_answer": "$\\frac{1}{8}gT^2$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $T = \\frac{2u\\sin\\alpha}{g} \\Rightarrow u\\sin\\alpha = \\frac{gT}{2}$। অতএব $H = \\frac{(u\\sin\\alpha)^2}{2g} = \\frac{gT^2}{8}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "6ca1ca87-8631-4900-9e1c-3770a05e74f2",
+        "question_text": "দুটি ট্রেন সমান্তরাল লাইনে বিপরীত দিক থেকে যথাক্রমে $40\\text{ km h}^{-1}$ ও $50\\text{ km h}^{-1}$ বেগে আসছে। একটি ট্রেনের সাপেক্ষে অপরটির আপেক্ষিক বেগ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$10\\text{ km h}^{-1}$",
+          "$90\\text{ km h}^{-1}$",
+          "$45\\text{ km h}^{-1}$",
+          "$20\\text{ km h}^{-1}$"
+        ],
+        "correct_answer": "$90\\text{ km h}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: বিপরীত দিকে চললে আপেক্ষিক বেগ $= 40 + 50 = 90\\text{ km h}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "6d8fd8aa-d696-4136-961f-c8e18a891e6e",
+        "question_text": "স্থিরাবস্থা থেকে $2\\text{ m s}^{-2}$ সমত্বরণে চলমান একটি বস্তু $5\\text{ s}$-এ কত দূরত্ব অতিক্রম করবে?",
+        "question_type": "mcq",
+        "options": [
+          "$10\\text{ m}$",
+          "$25\\text{ m}$",
+          "$50\\text{ m}$",
+          "$20\\text{ m}$"
+        ],
+        "correct_answer": "$25\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $s = ut + \\frac{1}{2}at^2 = 0 + \\frac{1}{2} \\times 2 \\times 5^2 = 25\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "6ee9b86f-1965-48d2-8639-8bbc090b2d62",
+        "question_text": "একটি ট্রেন $10\\text{ m s}^{-1}$ বেগে একটি খুঁটি অতিক্রম করতে শুরু করে এবং ট্রেনের শেষ প্রান্ত খুঁটিটি $30\\text{ m s}^{-1}$ বেগে অতিক্রম করে। ট্রেনটির মধ্যবিন্দু খুঁটিটি কত বেগে অতিক্রম করবে?",
+        "question_type": "mcq",
+        "options": [
+          "$20\\text{ m s}^{-1}$",
+          "$10\\sqrt{5}\\text{ m s}^{-1}$",
+          "$15\\text{ m s}^{-1}$",
+          "$25\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$10\\sqrt{5}\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v_m = \\sqrt{\\frac{10^2 + 30^2}{2}} = \\sqrt{\\frac{1000}{2}} = \\sqrt{500} = 10\\sqrt{5}\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "75661912-1957-4757-a61f-b9d67061e9a8",
+        "question_text": "কোনো কণা $u$ আদিবেগ এবং $f$ সমত্বরণে $t$ সময়ে $s$ দূরত্ব অতিক্রম করলে কণাটির গড় বেগ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u + v}{2}$",
+          "$\\frac{u - v}{2}$",
+          "$u + ft$",
+          "$v - u$"
+        ],
+        "correct_answer": "$\\frac{u + v}{2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সমত্বরণের ক্ষেত্রে গড় বেগ $v_{avg} = \\frac{u + v}{2}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "7a574582-35de-41dc-9341-b9772451ff1b",
+        "question_text": "প্রাসের সর্বাধিক উচ্চতা $H$-এর সমীকরণ কোনটি?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u^2\\sin^2\\alpha}{g}$",
+          "$\\frac{u^2\\sin^2\\alpha}{2g}$",
+          "$\\frac{u^2\\sin 2\\alpha}{g}$",
+          "$\\frac{2u\\sin\\alpha}{g}$"
+        ],
+        "correct_answer": "$\\frac{u^2\\sin^2\\alpha}{2g}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: প্রাসের সর্বাধিক উচ্চতা $H = \\frac{u^2\\sin^2\\alpha}{2g}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "7eff6bd9-1c3e-43a7-ac49-aadc2cb43c6c",
+        "question_text": "পূর্ববর্তী প্রশ্নে প্রাস দুটির বিচরণকালের অনুপাত কত? ($\\alpha_1 = 30^\\circ, \\alpha_2 = 60^\\circ$)",
+        "question_type": "mcq",
+        "options": [
+          "$1 : \\sqrt{3}$",
+          "$\\sqrt{3} : 1$",
+          "$1 : 3$",
+          "$1 : 1$"
+        ],
+        "correct_answer": "$1 : \\sqrt{3}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $T \\propto \\sin\\alpha \\Rightarrow \\frac{T_1}{T_2} = \\frac{\\sin 30^\\circ}{\\sin 60^\\circ} = \\frac{1/2}{\\sqrt{3}/2} = 1 : \\sqrt{3}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "7f0850d7-94a3-4607-a29a-65956e9fa71d",
+        "question_text": "একটি বস্তুকে ভূমি থেকে খাড়া উপরের দিকে নিক্ষেপ করলে $6\\text{ s}$ পর এটি আবার ভূমিতে ফিরে আসে। নিক্ষেপণ বেগ কত ছিল? ($g = 9.8\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$29.4\\text{ m s}^{-1}$",
+          "$58.8\\text{ m s}^{-1}$",
+          "$19.6\\text{ m s}^{-1}$",
+          "$14.7\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$29.4\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $T = \\frac{2u}{g} \\Rightarrow u = \\frac{gT}{2} = \\frac{9.8 \\times 6}{2} = 29.4\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "801cd424-3681-462e-8e5a-1e6c7edef6da",
+        "question_text": "একটি নৌকা স্থির পানিতে $10\\text{ m s}^{-1}$ বেগে চলতে পারে এবং নদীর স্রোতের বেগ $5\\text{ m s}^{-1}$। স্রোতের সাথে কত কোণে নৌকা চালালে নৌকাটি ঠিক সোজাসুজি অপর পাড়ে পৌঁছাবে?",
+        "question_type": "mcq",
+        "options": [
+          "$90^\\circ$",
+          "$120^\\circ$",
+          "$135^\\circ$",
+          "$150^\\circ$"
+        ],
+        "correct_answer": "$120^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\cos\\alpha = -\\frac{u}{v} = -\\frac{5}{10} = -\\frac{1}{2} \\Rightarrow \\alpha = 120^\\circ$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "82df6574-973e-432e-8107-759b4397f579",
+        "question_text": "একটি পাথর স্থিরাবস্থা থেকে মুক্তভাবে পড়ছে। প্রথম $3$ সেকেন্ডে এবং পরবর্তী $3$ সেকেন্ডে অতিক্রান্ত দূরত্বের অনুপাত কত?",
+        "question_type": "mcq",
+        "options": [
+          "$1 : 2$",
+          "$1 : 3$",
+          "$1 : 4$",
+          "$1 : 9$"
+        ],
+        "correct_answer": "$1 : 3$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $3\\text{ s}$-এ দূরত্ব $h_1 = 4.5g$, $6\\text{ s}$-এ দূরত্ব $18g$, তাই পরবর্তী $3\\text{ s}$-এ $h_2 = 13.5g$। অনুপাত $4.5 : 13.5 = 1 : 3$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "89921563-5bb2-4ed3-aafd-4d22b4570c92",
+        "question_text": "পূর্ববর্তী প্রশ্নে বোমাটি নিক্ষেপ বিন্দুর ঠিক নিচের বিন্দু থেকে অনুভূমিকভাবে কত দূরে গিয়ে পড়বে?",
+        "question_type": "mcq",
+        "options": [
+          "$1000\\text{ m}$",
+          "$2000\\text{ m}$",
+          "$1960\\text{ m}$",
+          "$500\\text{ m}$"
+        ],
+        "correct_answer": "$2000\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: অনুভূমিক দূরত্ব $x = u t = 100 \\times 20 = 2000\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "89e30332-b2e1-4c79-af0f-482905e545aa",
+        "question_text": "একটি প্রাসের পাল্লা $R$ এবং বিচরণকাল $T$। যদি $\\alpha$ কোণে নিক্ষেপ করা হয়, তবে $\\tan\\alpha$ সমান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{gT^2}{2R}$",
+          "$\\frac{2R}{gT^2}$",
+          "$\\frac{gT}{2R}$",
+          "$\\frac{R}{gT^2}$"
+        ],
+        "correct_answer": "$\\frac{gT^2}{2R}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $H = \\frac{gT^2}{8}$ এবং $R = 4H\\cot\\alpha \\Rightarrow R = \\frac{gT^2}{2}\\cot\\alpha \\Rightarrow \\tan\\alpha = \\frac{gT^2}{2R}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "94cb9782-44b6-4e08-a0a5-3f6575125395",
+        "question_text": "বৃষ্টি খাড়া নিচের দিকে $10\\text{ m s}^{-1}$ বেগে পড়ছে। একজন লোক অনুভূমিক রাস্তায় $10\\text{ m s}^{-1}$ বেগে হাঁটলে বৃষ্টি থেকে বাঁচতে উল্লম্বের সাথে কত কোণে ছাতা ধরতে হবে?",
+        "question_type": "mcq",
+        "options": [
+          "$30^\\circ$",
+          "$45^\\circ$",
+          "$60^\\circ$",
+          "$90^\\circ$"
+        ],
+        "correct_answer": "$45^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\tan\\theta = \\frac{v_{man}}{v_{rain}} = \\frac{10}{10} = 1 \\Rightarrow \\theta = 45^\\circ$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "956a6aa0-e12a-4177-b3d3-e2f735d55438",
+        "question_text": "একটি বস্তুকে $19.6\\text{ m s}^{-1}$ বেগে খাড়া উপরের দিকে নিক্ষেপ করলে বস্তুটি কত সময় শূন্যে থাকবে? ($g = 9.8\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$2\\text{ s}$",
+          "$4\\text{ s}$",
+          "$1\\text{ s}$",
+          "$8\\text{ s}$"
+        ],
+        "correct_answer": "$4\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: বিচরণকাল $T = \\frac{2u}{g} = \\frac{2 \\times 19.6}{9.8} = 4\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "b441de15-30aa-428f-930a-32938ca6a86d",
+        "question_text": "একটি প্রাসের সর্বাধিক আনুভূমিক পাল্লা $R_{max}$-এর সমীকরণ কোনটি?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u^2}{2g}$",
+          "$\\frac{u^2}{g}$",
+          "$\\frac{2u^2}{g}$",
+          "$\\frac{u^2\\sin\\alpha}{g}$"
+        ],
+        "correct_answer": "$\\frac{u^2}{g}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\alpha = 45^\\circ$ হলে $\\sin 2\\alpha = 1$, তাই $R_{max} = \\frac{u^2}{g}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "b67777c6-549e-4f82-8e14-7ddefeabb87f",
+        "question_text": "একটি প্রাসের সর্বাধিক উচ্চতায় পৌঁছাতে সময় লাগে $2\\text{ s}$। প্রাসটির মোট বিচরণকাল কত?",
+        "question_type": "mcq",
+        "options": [
+          "$2\\text{ s}$",
+          "$4\\text{ s}$",
+          "$6\\text{ s}$",
+          "$8\\text{ s}$"
+        ],
+        "correct_answer": "$4\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: মোট বিচরণকাল $T = 2t_{max} = 2 \\times 2 = 4\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "ba9363f3-5a3f-4074-b249-5a600608dfab",
+        "question_text": "একটি প্রাসকে $40\\text{ m s}^{-1}$ বেগে আনুভূমিকের সাথে $30^\\circ$ কোণে নিক্ষেপ করলে প্রাসটির সর্বাধিক উচ্চতা কত? ($g = 10\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$10\\text{ m}$",
+          "$20\\text{ m}$",
+          "$40\\text{ m}$",
+          "$80\\text{ m}$"
+        ],
+        "correct_answer": "$20\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $H = \\frac{u^2\\sin^2\\alpha}{2g} = \\frac{40^2 \\times (0.5)^2}{2 \\times 10} = \\frac{1600 \\times 0.25}{20} = 20\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "bb1b2a2e-c029-44d5-b405-5903b5617dbd",
+        "question_text": "নূন্যতম সময়ে নদী পার হতে চাইলে নৌকাকে স্রোতের সাথে কত কোণে চালাতে হবে?",
+        "question_type": "mcq",
+        "options": [
+          "$60^\\circ$",
+          "$90^\\circ$",
+          "$120^\\circ$",
+          "$180^\\circ$"
+        ],
+        "correct_answer": "$90^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $t = \\frac{d}{v\\sin\\alpha}$; $\\sin\\alpha = 1$ অর্থাৎ $\\alpha = 90^\\circ$ হলে সময় ন্যূনতম হবে।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "bd9af39f-e992-43a2-af1a-045079a7cb3c",
+        "question_text": "একটি গাড়ি $u$ বেগে চলার সময় সমত্বরণে চলে $v$ বেগ প্রাপ্ত হয়। মোট দূরত্বের ঠিক মধ্যবিন্দুতে গাড়িটির বেগ কত ছিল?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u + v}{2}$",
+          "$\\sqrt{\\frac{u^2 + v^2}{2}}$",
+          "$\\sqrt{uv}$",
+          "$\\frac{2uv}{u + v}$"
+        ],
+        "correct_answer": "$\\sqrt{\\frac{u^2 + v^2}{2}}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: মধ্য-দূরত্বে বেগ $v_m = \\sqrt{\\frac{u^2 + v^2}{2}}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "cc6964cb-4bfe-4b72-a852-fdef007effc4",
+        "question_text": "একটি বিমান $1960\\text{ m}$ উচ্চতা থেকে অনুভূমিকভাবে $100\\text{ m s}^{-1}$ বেগে উড়ার সময় একটি বোমা ফেললে বোমাটি কত সময় পর ভূমিতে পড়বে? ($g = 9.8\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$10\\text{ s}$",
+          "$20\\text{ s}$",
+          "$30\\text{ s}$",
+          "$40\\text{ s}$"
+        ],
+        "correct_answer": "$20\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $h = \\frac{1}{2}gt^2 \\Rightarrow 1960 = 4.9t^2 \\Rightarrow t^2 = 400 \\Rightarrow t = 20\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "d0221f20-6777-411f-a222-66dbc9077878",
+        "question_text": "স্থিরাবস্থা থেকে সমত্বরণে চলমান কোনো কণার $t$-তম সেকেন্ডে অতিক্রান্ত দূরত্বের সূত্র কোনটি?",
+        "question_type": "mcq",
+        "options": [
+          "$u + at$",
+          "$u + \\frac{1}{2}a(2t - 1)$",
+          "$ut + \\frac{1}{2}at^2$",
+          "$\\frac{1}{2}a(2t + 1)$"
+        ],
+        "correct_answer": "$u + \\frac{1}{2}a(2t - 1)$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $t$-তম সেকেন্ডে অতিক্রান্ত দূরত্ব $s_t = u + \\frac{1}{2}a(2t - 1)$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "d07c1823-09ff-4321-a350-80af602286c7",
+        "question_text": "একটি প্রাসের সর্বাধিক উচ্চতায় বেগ ও ত্বরণের মধ্যবর্তী কোণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$0^\\circ$",
+          "$45^\\circ$",
+          "$90^\\circ$",
+          "$180^\\circ$"
+        ],
+        "correct_answer": "$90^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সর্বাধিক উচ্চতায় বেগ অনুভূমিক ($u\\cos\\alpha$) এবং অভিকর্ষজ ত্বরণ খাড়া নিচের দিকে, তাই মধ্যবর্তী কোণ $90^\\circ$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "d2e42ba0-a26f-49be-aaaf-a50d1ec402a4",
+        "question_text": "একটি প্রাসের সর্বাধিক আনুভূমিক পাল্লার জন্য নিক্ষেপণ কোণ কত হতে হবে?",
+        "question_type": "mcq",
+        "options": [
+          "$30^\\circ$",
+          "$45^\\circ$",
+          "$60^\\circ$",
+          "$90^\\circ$"
+        ],
+        "correct_answer": "$45^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: পাল্লা $R = \\frac{u^2\\sin 2\\alpha}{g}$; $\\sin 2\\alpha = 1$ বা $\\alpha = 45^\\circ$ হলে পাল্লা সর্বাধিক হয়।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "d4ce3d4c-ab17-4257-b174-d590a862fcb7",
+        "question_text": "সর্বাধিক পাল্লা $100\\text{ m}$ বিশিষ্ট একটি প্রাসকে খাড়া উপরের দিকে নিক্ষেপ করলে সর্বাধিক কত উচ্চতায় উঠবে?",
+        "question_type": "mcq",
+        "options": [
+          "$25\\text{ m}$",
+          "$50\\text{ m}$",
+          "$100\\text{ m}$",
+          "$200\\text{ m}$"
+        ],
+        "correct_answer": "$50\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: খাড়া উপরে নিক্ষেপ করলে ($\\alpha = 90^\\circ$) $H_{max} = \\frac{u^2}{2g} = \\frac{R_{max}}{2} = \\frac{100}{2} = 50\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "d9f71491-4551-47eb-8cad-5c890aae443e",
+        "question_text": "একটি পাথরকে $45\\text{ m}$ উঁচু দালানের ছাদ থেকে মুক্তভাবে ছেড়ে দিলে তা কত সময়ে ভূমিতে পৌঁছাবে? ($g = 10\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$2\\text{ s}$",
+          "$3\\text{ s}$",
+          "$4.5\\text{ s}$",
+          "$9\\text{ s}$"
+        ],
+        "correct_answer": "$3\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $h = \\frac{1}{2}gt^2 \\Rightarrow 45 = 5t^2 \\Rightarrow t^2 = 9 \\Rightarrow t = 3\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "da94903e-8df5-4ae7-8986-fb0018b41305",
+        "question_text": "একটি বস্তু $u$ বেগে চলতে শুরু করে $a$ সমত্বরণে $t$ সময় পর $v$ বেগ লাভ করে। কোন লেখচিত্রটি মূলবিন্দুগামী সরলরেখা হবে যদি $u = 0$ হয়?",
+        "question_type": "mcq",
+        "options": [
+          "$s$ বনাম $t$",
+          "$v$ বনাম $t$",
+          "$a$ বনাম $s$",
+          "$v$ বনাম $s$"
+        ],
+        "correct_answer": "$v$ বনাম $t$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $u = 0$ হলে $v = at$, যা $y = mx$ আকারের মূলবিন্দুগামী সরলরেখা।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "df040db7-d508-4525-b571-af63b54d4fc7",
+        "question_text": "একই বেগে এবং কোন দুটি ভিন্ন কোণে নিক্ষেপ করলে প্রাসের আনুভূমিক পাল্লা সমান হয়?",
+        "question_type": "mcq",
+        "options": [
+          "$\\alpha$ ও $2\\alpha$",
+          "$\\alpha$ ও $90^\\circ - \\alpha$",
+          "$\\alpha$ ও $180^\\circ - \\alpha$",
+          "$\\alpha$ ও $45^\\circ$"
+        ],
+        "correct_answer": "$\\alpha$ ও $90^\\circ - \\alpha$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: পূরক কোণ অর্থাৎ $\\alpha$ ও $(90^\\circ - \\alpha)$ কোণে নিক্ষেপ করলে আনুভূমিক পাল্লা সমান হয়।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "e3b06e3a-fb2e-490e-9953-7d01b5f62bef",
+        "question_text": "কোনো বস্তুর ত্বরণ শূন্য হলে বস্তুটির বেগ কীরূপ হবে?",
+        "question_type": "mcq",
+        "options": [
+          "শূন্য হবে",
+          "ধ্রুবক হবে (সমবেগ)",
+          "ক্রমশ বাড়বে",
+          "ক্রমশ কমবে"
+        ],
+        "correct_answer": "ধ্রুবক হবে (সমবেগ)",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $a = \\frac{dv}{dt} = 0$ হলে $v =$ ধ্রুবক অর্থাৎ বস্তুটি সমবেগে চলবে (বা স্থির থাকবে)।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "eb749a64-5181-4669-a5b4-765b8768cbaf",
+        "question_text": "একটি গাড়ি $20\\text{ m s}^{-1}$ বেগে চলার সময় ব্রেক কষায় $4\\text{ m s}^{-2}$ মন্দন সৃষ্টি হলো। গাড়িটি থামার পূর্বে কত দূরত্ব অতিক্রম করবে?",
+        "question_type": "mcq",
+        "options": [
+          "$40\\text{ m}$",
+          "$50\\text{ m}$",
+          "$80\\text{ m}$",
+          "$100\\text{ m}$"
+        ],
+        "correct_answer": "$50\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v^2 = u^2 - 2as \\Rightarrow 0 = 20^2 - 2(4)s \\Rightarrow s = \\frac{400}{8} = 50\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "ef0a22cb-cf04-4832-9132-c3e3beece663",
+        "question_text": "একটি বস্তুকে খাড়া উপরের দিকে নিক্ষেপ করা হলে সর্বোচ্চ উচ্চতায় বস্তুটির ত্বরণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "শূন্য",
+          "$g$ (নিম্নমুখী)",
+          "$g$ (ঊর্ধ্বমুখী)",
+          "$2g$"
+        ],
+        "correct_answer": "$g$ (নিম্নমুখী)",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সর্বোচ্চ উচ্চতায় বেগ শূন্য হলেও অভিকর্ষজ ত্বরণ $g$ সর্বদা নিচের দিকে ক্রিয়া করে।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "f111dd11-436b-4f40-8c5a-6f02ec34b34f",
+        "question_text": "বেগ-সময় ($v-t$) লেখচিত্র ও সময় অক্ষ দ্বারা আবদ্ধ ক্ষেত্রফল কী নির্দেশ করে?",
+        "question_type": "mcq",
+        "options": [
+          "ত্বরণ",
+          "সরণ",
+          "বেগ",
+          "বল"
+        ],
+        "correct_answer": "সরণ",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $s = \\int v\\,dt$ হওয়ায় $v-t$ লেখচিত্রের ক্ষেত্রফল সরণ নির্দেশ করে।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "f6649224-a5aa-48a2-9d3b-784a7cf75d50",
+        "question_text": "একটি কণার সরণ $s = 3t^2 + 2t + 5$ সমীকরণ মেনে চললে $t = 2\\text{ s}$ সময়ে কণাটির বেগ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$12\\text{ m s}^{-1}$",
+          "$14\\text{ m s}^{-1}$",
+          "$16\\text{ m s}^{-1}$",
+          "$6\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$14\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v = \\frac{ds}{dt} = 6t + 2$। $t = 2\\text{ s}$-এ $v = 6(2) + 2 = 14\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      },
+      {
+        "id": "fff1f6b1-0fd8-4dc9-8b35-977bb8333302",
+        "question_text": "একটি বস্তু স্থিরাবস্থা থেকে সমত্বরণে যাত্রা শুরু করে। প্রথম $3$ সেকেন্ডে অতিক্রান্ত দূরত্বের অনুপাত (১ম, ২য় ও ৩য় সেকেন্ডে) কত?",
+        "question_type": "mcq",
+        "options": [
+          "$1 : 2 : 3$",
+          "$1 : 3 : 5$",
+          "$1 : 4 : 9$",
+          "$1 : 8 : 27$"
+        ],
+        "correct_answer": "$1 : 3 : 5$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $s_t \\propto (2t - 1)$ হওয়ায় অনুপাত $1 : 3 : 5$।",
+        "created_at": "2026-12-09T13:02:13.258805+00:00"
+      }
+    ]
+  },
+  {
+    "id": "3223f16a-fcbf-42ee-90fc-dd15c4442c2b",
+    "title": "সমতলে বস্তুকণার গতি সেট ০২ - পূর্ণাঙ্গ অধ্যায় (মডেল টেস্ট ০২)",
+    "subject": "উচ্চতর গণিত ২য় পত্র",
+    "chapter_name": "সমতলে বস্তুকণার গতি",
+    "total_marks": 50,
+    "description": "পরীক্ষার্থীদের প্রতি নির্দেশনা: ১. সকল প্রশ্নের মান সমান। প্রতিটি প্রশ্নের জন্য চারটি করে সম্ভাব্য উত্তর দেওয়া আছে। সঠিক উত্তরটি বেছে নিয়ে OMR শিটের নির্দিষ্ট বৃত্তটি ভরাট করতে হবে।",
+    "is_archived": false,
+    "created_at": "2026-12-09T13:02:13.547227+00:00",
+    "questions": [
+      {
+        "id": "01d7c4bb-5001-469f-ad68-0651c1252a30",
+        "question_text": "একটি বস্তুকে $100\\text{ m}$ উঁচু থেকে ছেড়ে দেওয়া হলো। একই সময়ে অপর একটি বস্তুকে ভূমি থেকে $50\\text{ m s}^{-1}$ বেগে খাড়া উপরে নিক্ষেপ করা হলো। তারা কখন মিলিত হবে?",
+        "question_type": "mcq",
+        "options": [
+          "$1\\text{ s}$",
+          "$2\\text{ s}$",
+          "$3\\text{ s}$",
+          "$4\\text{ s}$"
+        ],
+        "correct_answer": "$2\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: মিলিত হওয়ার সময় $t = \\frac{h}{u} = \\frac{100}{50} = 2\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "01f319a9-b0c8-40d8-a37e-ca5f776cca1c",
+        "question_text": "একটি প্রাসের নিক্ষেপণ বেগ দ্বিগুণ করলে (কোণ অপরিবর্তিত রেখে) প্রাসটির আনুভূমিক পাল্লা কত গুণ হবে?",
+        "question_type": "mcq",
+        "options": [
+          "২ গুণ",
+          "৪ গুণ",
+          "৮ গুণ",
+          "অপরিবর্তিত"
+        ],
+        "correct_answer": "৪ গুণ",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R \\propto u^2$, তাই বেগ দ্বিগুণ করলে পাল্লা $2^2 = 4$ গুণ হবে।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "02bab329-947d-4c9a-8467-ac5ba9eccc14",
+        "question_text": "একটি কণা $t = 0$ সময়ে $x = 0$ থেকে $v = 6t + 4$ বেগে যাত্রা করলে $t = 2\\text{ s}$ সময়ে কণাটির সরণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$16\\text{ m}$",
+          "$20\\text{ m}$",
+          "$12\\text{ m}$",
+          "$24\\text{ m}$"
+        ],
+        "correct_answer": "$20\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $s = \\int_0^2 (6t + 4)\\,dt = [3t^2 + 4t]_0^2 = 12 + 8 = 20\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "0908a899-7092-4174-958b-3ac9a8855d78",
+        "question_text": "একটি বস্তুকে ভূপৃষ্ঠ থেকে $45^\\circ$ কোণে নিক্ষেপ করলে পাল্লা $R$ ও সর্বোচ্চ উচ্চতা $H$-এর মধ্যে সম্পর্ক কোনটি?",
+        "question_type": "mcq",
+        "options": [
+          "$R = H$",
+          "$R = 2H$",
+          "$R = 4H$",
+          "$R = \\frac{H}{4}$"
+        ],
+        "correct_answer": "$R = 4H$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R = 4H\\cot 45^\\circ = 4H$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "0a0d39fc-2563-4868-854f-69e73401afc0",
+        "question_text": "একটি বস্তু $u$ বেগে অনুভূমিকের সাথে $\\alpha$ কোণে নিক্ষিপ্ত হলে ভূমিতে আঘাত করার মুহূর্তে বেগের মান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u}{2}$",
+          "$u$",
+          "$2u$",
+          "$u\\cos\\alpha$"
+        ],
+        "correct_answer": "$u$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: বায়ুর বাধা না থাকলে ভূমিতে আঘাত করার মুহূর্তে দ্রুতি নিক্ষেপণ বেগের সমান ($u$) হয়।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "0a9c3c29-af6d-4cbf-8e0f-dfff158640c3",
+        "question_text": "একটি বেলুন $10\\text{ m s}^{-1}$ সমবেগে খাড়া উপরে উঠছে। ভূমি থেকে $40\\text{ m}$ উচ্চতায় থাকা অবস্থায় বেলুন থেকে একটি পাথর ছেড়ে দিলে তা কত সময়ে ভূমিতে পড়বে? ($g = 10\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$2\\text{ s}$",
+          "$4\\text{ s}$",
+          "$5\\text{ s}$",
+          "$3\\text{ s}$"
+        ],
+        "correct_answer": "$4\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $-40 = 10t - 5t^2 \\Rightarrow t^2 - 2t - 8 = 0 \\Rightarrow (t - 4)(t + 2) = 0 \\Rightarrow t = 4\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "0aeae77d-5148-4e98-bd52-c69666cc3f13",
+        "question_text": "একটি গাড়ি প্রথম অর্ধেক দূরত্ব $40\\text{ km h}^{-1}$ বেগে এবং বাকি অর্ধেক দূরত্ব $60\\text{ km h}^{-1}$ বেগে অতিক্রম করলে গাড়িটির গড় দ্রুতি কত?",
+        "question_type": "mcq",
+        "options": [
+          "$50\\text{ km h}^{-1}$",
+          "$48\\text{ km h}^{-1}$",
+          "$45\\text{ km h}^{-1}$",
+          "$52\\text{ km h}^{-1}$"
+        ],
+        "correct_answer": "$48\\text{ km h}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v_{avg} = \\frac{2v_1 v_2}{v_1 + v_2} = \\frac{2 \\times 40 \\times 60}{40 + 60} = \\frac{4800}{100} = 48\\text{ km h}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "0ba5b1cf-4c97-407b-b944-b494beb6ca88",
+        "question_text": "একটি প্রাসকে $10\\text{ m s}^{-1}$ বেগে অনুভূমিকের সাথে $60^\\circ$ কোণে নিক্ষেপ করা হলে $0.5\\text{ s}$ পর এর বেগের অনুভূমিক উপাংশ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$5\\text{ m s}^{-1}$",
+          "$5\\sqrt{3}\\text{ m s}^{-1}$",
+          "$10\\text{ m s}^{-1}$",
+          "$0\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$5\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: অনুভূমিক উপাংশ সর্বদা ধ্রুবক $= u\\cos 60^\\circ = 10 \\times 0.5 = 5\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "0baac562-f6c7-4296-a91b-8e46ab15dbe5",
+        "question_text": "একটি পাথরকে ভূমি থেকে খাড়া উপরের দিকে $u$ বেগে নিক্ষেপ করলে $H$ উচ্চতায় উঠতে সময় $t_1$ ও ভূমিতে ফিরতে মোট সময় $T$ হলে কোনটি সঠিক?",
+        "question_type": "mcq",
+        "options": [
+          "$T = t_1$",
+          "$T = 2t_1$",
+          "$T = 4t_1$",
+          "$T = \\frac{t_1}{2}$"
+        ],
+        "correct_answer": "$T = 2t_1$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: ওঠার সময় ও নামার সময় সমান হওয়ায় মোট বিচরণকাল $T = 2t_1$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "1623c52b-d749-4838-8c08-cad51ee09446",
+        "question_text": "একটি বস্তু $u$ বেগে চলতে শুরু করে $a$ সমত্বরণে চলে। $t$ সময়ে অতিক্রান্ত দূরত্ব $s$ হলে কোনটি সঠিক?",
+        "question_type": "mcq",
+        "options": [
+          "$s = vt - \\frac{1}{2}at^2$",
+          "$s = vt + \\frac{1}{2}at^2$",
+          "$s = ut - \\frac{1}{2}at^2$",
+          "$s = \\frac{v^2 + u^2}{2a}$"
+        ],
+        "correct_answer": "$s = vt - \\frac{1}{2}at^2$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $u = v - at$ বসালে $s = (v - at)t + \\frac{1}{2}at^2 = vt - \\frac{1}{2}at^2$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "17c84abf-5b05-4464-9343-27e2977a6875",
+        "question_text": "একটি বাঘ একটি হরিণের $16\\text{ m}$ পেছন থেকে $10\\text{ m s}^{-1}$ সমবেগে হরিণটিকে তাড়া করল। হরিণটি স্থিরাবস্থা থেকে $2\\text{ m s}^{-2}$ সমত্বরণে দৌড়াতে থাকলে বাঘটি কত সময় পর হরিণটিকে প্রথমবার ধরতে পারবে?",
+        "question_type": "mcq",
+        "options": [
+          "$2\\text{ s}$",
+          "$5\\text{ s}$",
+          "$8\\text{ s}$",
+          "$4\\text{ s}$"
+        ],
+        "correct_answer": "$2\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $10t = 16 + \\frac{1}{2}(2)t^2 \\Rightarrow t^2 - 10t + 16 = 0 \\Rightarrow (t - 2)(t - 8) = 0 \\Rightarrow t = 2\\text{ s}$ পর প্রথমবার ধরবে।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "1b074406-e715-469a-a888-82dfbfe4f0e2",
+        "question_text": "একটি মিনারের শীর্ষ থেকে একটি পাথর মুক্তভাবে ছাড়া হলো। পাথরটি পতনের শেষ সেকেন্ডে মিনারের মোট উচ্চতার $\\frac{9}{25}$ অংশ অতিক্রম করে। মিনারের উচ্চতা কত? ($g = 10\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$100\\text{ m}$",
+          "$125\\text{ m}$",
+          "$150\\text{ m}$",
+          "$80\\text{ m}$"
+        ],
+        "correct_answer": "$125\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\frac{h_n}{H} = \\frac{2n - 1}{n^2} = \\frac{9}{25} \\Rightarrow n = 5\\text{ s}$। উচ্চতা $H = \\frac{1}{2}(10)(5)^2 = 125\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "1d1adae4-2138-4adb-ad03-5fbd048f6489",
+        "question_text": "একটি নৌকা স্থির পানিতে $6\\text{ km h}^{-1}$ বেগে চলে। স্রোতের বেগ $3\\text{ km h}^{-1}$ হলে স্রোতের অনুকূলে ও প্রতিকূলে নৌকাটির বেগের অনুপাত কত?",
+        "question_type": "mcq",
+        "options": [
+          "$2 : 1$",
+          "$3 : 1$",
+          "$1 : 3$",
+          "$4 : 1$"
+        ],
+        "correct_answer": "$3 : 1$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: অনুকূলে $6+3=9$, প্রতিকূলে $6-3=3$, অনুপাত $9 : 3 = 3 : 1$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "264eb646-83e9-4b1b-adca-e0e6d8fedd7a",
+        "question_text": "একটি কণার বেগ ভেক্টর $\\vec{v} = (2t\\hat{i} + 3t^2\\hat{j})\\text{ m s}^{-1}$ হলে $t = 2\\text{ s}$ সময়ে কণাটির ত্বরণের মান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\sqrt{148}\\text{ m s}^{-2}$",
+          "$14\\text{ m s}^{-2}$",
+          "$12\\text{ m s}^{-2}$",
+          "$10\\text{ m s}^{-2}$"
+        ],
+        "correct_answer": "$\\sqrt{148}\\text{ m s}^{-2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\vec{a} = 2\\hat{i} + 6t\\hat{j}$। $t = 2$-এ $\\vec{a} = 2\\hat{i} + 12\\hat{j}$, মান $\\sqrt{4 + 144} = \\sqrt{148}\\text{ m s}^{-2}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "2cca03ae-2c73-4543-b48c-80cfa2fca573",
+        "question_text": "একটি প্রাসের আনুভূমিক পাল্লা $R$ তার সর্বাধিক উচ্চতা $H$-এর $4\\sqrt{3}$ গুণ হলে নিক্ষেপণ কোণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$30^\\circ$",
+          "$45^\\circ$",
+          "$60^\\circ$",
+          "$15^\\circ$"
+        ],
+        "correct_answer": "$30^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R = 4H\\cot\\alpha \\Rightarrow 4\\sqrt{3}H = 4H\\cot\\alpha \\Rightarrow \\cot\\alpha = \\sqrt{3} \\Rightarrow \\alpha = 30^\\circ$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "35f129bb-5922-4ff8-b203-802b78e5e229",
+        "question_text": "একটি $100\\text{ m}$ দীর্ঘ ট্রেন $20\\text{ m s}^{-1}$ সমবেগে চলে $200\\text{ m}$ দীর্ঘ একটি সেতু কত সময়ে অতিক্রম করবে?",
+        "question_type": "mcq",
+        "options": [
+          "$5\\text{ s}$",
+          "$10\\text{ s}$",
+          "$15\\text{ s}$",
+          "$20\\text{ s}$"
+        ],
+        "correct_answer": "$15\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: মোট দূরত্ব $= 100 + 200 = 300\\text{ m}$। সময় $t = \\frac{300}{20} = 15\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "3c6aeac9-af07-4006-bcdb-52bef1b3bafe",
+        "question_text": "দুটি প্রাসকে একই বিন্দু থেকে একই বেগে $15^\\circ$ ও $75^\\circ$ কোণে নিক্ষেপ করা হলে এদের আনুভূমিক পাল্লার অনুপাত কত?",
+        "question_type": "mcq",
+        "options": [
+          "$1 : 1$",
+          "$1 : 5$",
+          "$1 : \\sqrt{3}$",
+          "$1 : 3$"
+        ],
+        "correct_answer": "$1 : 1$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $15^\\circ + 75^\\circ = 90^\\circ$ (পূরক কোণ) হওয়ায় উভয়ের পাল্লা সমান, অর্থাৎ অনুপাত $1 : 1$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "418e16ee-573a-4bdc-8766-1ccadce07e23",
+        "question_text": "একটি বস্তুকে খাড়া উপরের দিকে নিক্ষেপ করলে তার বেগ বনাম সময় ($v-t$) লেখচিত্রটি কেমন হবে?",
+        "question_type": "mcq",
+        "options": [
+          "মূলবিন্দুগামী সরলরেখা",
+          "ঋণাত্মক ঢালবিশিষ্ট সরলরেখা",
+          "পরাবৃত্ত",
+          "বৃত্ত"
+        ],
+        "correct_answer": "ঋণাত্মক ঢালবিশিষ্ট সরলরেখা",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v = u - gt$, যার ঢাল $-g$ (ঋণাত্মক) এবং এটি একটি সরলরেখা।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "437d81a4-4ed3-4f82-95a2-e76ade59cdf9",
+        "question_text": "একটি প্রাসকে $u$ বেগে এমনভাবে নিক্ষেপ করা হলো যেন এর পাল্লা সর্বাধিক উচ্চতার $4$ গুণ হয়। নিক্ষেপণ কোণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$30^\\circ$",
+          "$45^\\circ$",
+          "$60^\\circ$",
+          "$90^\\circ$"
+        ],
+        "correct_answer": "$45^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R = 4H\\cot\\alpha \\Rightarrow 4H = 4H\\cot\\alpha \\Rightarrow \\cot\\alpha = 1 \\Rightarrow \\alpha = 45^\\circ$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "45ceacb4-bb32-4567-8b20-f008897b1298",
+        "question_text": "পূর্ববর্তী প্রশ্নে ($y = x - \\frac{x^2}{20}$) প্রাসটির আনুভূমিক পাল্লা কত মিটার?",
+        "question_type": "mcq",
+        "options": [
+          "$10\\text{ m}$",
+          "$20\\text{ m}$",
+          "$40\\text{ m}$",
+          "$5\\text{ m}$"
+        ],
+        "correct_answer": "$20\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: ভূমিতে $y = 0 \\Rightarrow x\\left(1 - \\frac{x}{20}\\right) = 0 \\Rightarrow x = 20\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "472e1ebb-d96c-4ba6-a7ff-fc8fba523d35",
+        "question_text": "একটি কণার অবস্থান ভেক্টর $\\vec{r} = (3t^2\\hat{i} + 4t\\hat{j})\\text{ m}$। $t = 1\\text{ s}$ সময়ে কণাটির বেগের মান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$5\\text{ m s}^{-1}$",
+          "$2\\sqrt{13}\\text{ m s}^{-1}$",
+          "$10\\text{ m s}^{-1}$",
+          "$7\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$2\\sqrt{13}\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\vec{v} = \\frac{d\\vec{r}}{dt} = 6t\\hat{i} + 4\\hat{j}$। $t = 1$-এ $\\vec{v} = 6\\hat{i} + 4\\hat{j}$, মান $\\sqrt{36 + 16} = \\sqrt{52} = 2\\sqrt{13}\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "49a47c0f-37ec-43eb-9ce7-7bd6be0f323b",
+        "question_text": "একটি প্রাসের নিক্ষেপণ বেগ দ্বিগুণ করলে বিচরণকাল কত গুণ হবে?",
+        "question_type": "mcq",
+        "options": [
+          "২ গুণ",
+          "৪ গুণ",
+          "অর্ধেক",
+          "অপরিবর্তিত"
+        ],
+        "correct_answer": "২ গুণ",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $T = \\frac{2u\\sin\\alpha}{g} \\propto u$, তাই বেগ দ্বিগুণ করলে বিচরণকাল ২ গুণ হবে।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "514e394b-cae6-47b4-9051-b798e60d3470",
+        "question_text": "কোনো বস্তু $5\\text{ m s}^{-1}$ সমবেগে পূর্ব দিকে এবং $5\\text{ m s}^{-1}$ বেগে পশ্চিম দিকে—এভাবে দুই বস্তু চললে তাদের আপেক্ষিক বেগ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$0\\text{ m s}^{-1}$",
+          "$5\\text{ m s}^{-1}$",
+          "$10\\text{ m s}^{-1}$",
+          "$25\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$10\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: বিপরীত দিকে চললে আপেক্ষিক বেগ $= 5 + 5 = 10\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "69fc64a4-5dec-4edc-894f-f579458308f2",
+        "question_text": "একটি প্রাসের পাল্লা $R$ এবং নিক্ষেপণ কোণ $\\alpha$। $\\sin 2\\alpha$ ও $R$-এর সম্পর্ক কী?",
+        "question_type": "mcq",
+        "options": [
+          "$R \\propto \\sin\\alpha$",
+          "$R \\propto \\sin 2\\alpha$",
+          "$R \\propto \\cos 2\\alpha$",
+          "$R \\propto \\tan\\alpha$"
+        ],
+        "correct_answer": "$R \\propto \\sin 2\\alpha$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R = \\frac{u^2}{g}\\sin 2\\alpha \\propto \\sin 2\\alpha$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "6f80ebb0-a9b0-43c8-a0e4-8077bb55b5d0",
+        "question_text": "কোনো প্রাসকে $u$ বেগে অনুভূমিকের সাথে $\\alpha$ কোণে নিক্ষেপ করলে $t$ সময়ে প্রাসটির আনুভূমিক সরণ $x$ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$u\\sin\\alpha \\cdot t$",
+          "$u\\cos\\alpha \\cdot t$",
+          "$u\\cos\\alpha \\cdot t - \\frac{1}{2}gt^2$",
+          "$ut$"
+        ],
+        "correct_answer": "$u\\cos\\alpha \\cdot t$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: অনুভূমিক বেগ $u\\cos\\alpha$ ধ্রুব থাকায় $x = (u\\cos\\alpha)t$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "6febf5c5-76c8-443d-88ab-8d87d5d08724",
+        "question_text": "একটি প্রাসের সর্বাধিক উচ্চতায় ত্বরণ ও বেগের দিক যথাক্রমে কোন দিকে?",
+        "question_type": "mcq",
+        "options": [
+          "উভয়ই নিচের দিকে",
+          "ত্বরণ নিচের দিকে, বেগ অনুভূমিক",
+          "ত্বরণ অনুভূমিক, বেগ নিচের দিকে",
+          "উভয়ই শূন্য"
+        ],
+        "correct_answer": "ত্বরণ নিচের দিকে, বেগ অনুভূমিক",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সর্বাধিক উচ্চতায় অভিকর্ষজ ত্বরণ খাড়া নিচের দিকে এবং বেগ অনুভূমিক বরাবর ক্রিয়া করে।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "71452353-1ae0-4959-a278-d9cb2f66acfc",
+        "question_text": "একটি বস্তুর আদিবেগ $u$ এবং সমত্বরণ $a$। $n$-তম সেকেন্ডে এবং $(n+1)$-তম সেকেন্ডে অতিক্রান্ত দূরত্বের পার্থক্য কত?",
+        "question_type": "mcq",
+        "options": [
+          "$a$",
+          "$2a$",
+          "$\\frac{a}{2}$",
+          "$u + a$"
+        ],
+        "correct_answer": "$a$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $s_{n+1} - s_n = a$, অর্থাৎ পরপর দুটি সেকেন্ডে অতিক্রান্ত দূরত্বের পার্থক্য ত্বরণের সমান।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "82eb2d30-69a3-4ef2-990f-a48963015e94",
+        "question_text": "একটি প্রাসকে $45^\\circ$ কোণে নিক্ষেপ করলে সর্বোচ্চ উচ্চতায় এর গতিশক্তি ও বিভবশক্তির অনুপাত কত?",
+        "question_type": "mcq",
+        "options": [
+          "$1 : 1$",
+          "$1 : 2$",
+          "$2 : 1$",
+          "$1 : 4$"
+        ],
+        "correct_answer": "$1 : 1$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\cos^2 45^\\circ = \\frac{1}{2}$, অর্থাৎ মোট শক্তির অর্ধেক গতিশক্তি ও অর্ধেক বিভবশক্তি। তাই অনুপাত $1 : 1$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "85b0d0b3-5adb-444f-8c29-0ad7ee7817af",
+        "question_text": "পূর্ববর্তী প্রশ্নে $t_1 t_2$-এর মান কত? ($t_1$ ও $t_2$ সময়ে উচ্চতা $h$)",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{2h}{g}$",
+          "$\\frac{h}{g}$",
+          "$\\frac{u^2}{2g}$",
+          "$\\frac{2u}{g}$"
+        ],
+        "correct_answer": "$\\frac{2h}{g}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: দ্বিঘাত সমীকরণ $gt^2 - 2ut + 2h = 0$-এর মূলদ্বয়ের গুণফল $t_1 t_2 = \\frac{2h}{g}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "95c27f15-5370-4a9f-9ce5-bcadc63b693b",
+        "question_text": "একটি প্রাসকে $u$ বেগে আনুভূমিকের সাথে $\\alpha$ কোণে নিক্ষেপ করলে সর্বোচ্চ উচ্চতায় এর গতিশক্তি আদি গতিশক্তির কত গুণ?",
+        "question_type": "mcq",
+        "options": [
+          "$\\sin^2\\alpha$",
+          "$\\cos^2\\alpha$",
+          "$\\tan^2\\alpha$",
+          "$\\frac{1}{2}$"
+        ],
+        "correct_answer": "$\\cos^2\\alpha$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সর্বোচ্চ উচ্চতায় বেগ $u\\cos\\alpha$, তাই গতিশক্তি $= \\frac{1}{2}m(u\\cos\\alpha)^2 = E_k \\cos^2\\alpha$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "96e654ff-fb5b-4157-bafe-8d5f0b0c8ebb",
+        "question_text": "একটি কণার সরণ-সময় লেখচিত্রটি সময় অক্ষের সমান্তরাল সরলরেখা হলে কণাটির বেগ কত?",
+        "question_type": "mcq",
+        "options": [
+          "ধ্রুবক",
+          "শূন্য",
+          "অসীম",
+          "সমত্বরণ"
+        ],
+        "correct_answer": "শূন্য",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সরণের কোনো পরিবর্তন না হওয়ায় ঢাল $\\frac{ds}{dt} = 0$, অর্থাৎ বেগ শূন্য।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "9d1c5f42-8e92-4119-8abd-5dcb88ad9d88",
+        "question_text": "একটি কণা স্থিরাবস্থা থেকে সমত্বরণে যাত্রা করে $5$-তম সেকেন্ডে $18\\text{ m}$ দূরত্ব অতিক্রম করলে কণাটির ত্বরণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$2\\text{ m s}^{-2}$",
+          "$4\\text{ m s}^{-2}$",
+          "$6\\text{ m s}^{-2}$",
+          "$8\\text{ m s}^{-2}$"
+        ],
+        "correct_answer": "$4\\text{ m s}^{-2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $s_t = \\frac{1}{2}a(2t - 1) \\Rightarrow 18 = \\frac{1}{2}a(10 - 1) = 4.5a \\Rightarrow a = 4\\text{ m s}^{-2}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "a3ccbe4d-73b5-4fca-ad15-96a3d7bd9735",
+        "question_text": "একটি নদীর প্রস্থ $1\\text{ km}$। স্রোতের বেগ $3\\text{ km h}^{-1}$ এবং নৌকার বেগ $5\\text{ km h}^{-1}$। ন্যূনতম সময়ে নদী পার হতে কত সময় লাগবে?",
+        "question_type": "mcq",
+        "options": [
+          "$12\\text{ min}$",
+          "$15\\text{ min}$",
+          "$20\\text{ min}$",
+          "$10\\text{ min}$"
+        ],
+        "correct_answer": "$12\\text{ min}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: ন্যূনতম সময় $t = \\frac{d}{v} = \\frac{1}{5}\\text{ h} = 12\\text{ min}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "a8b7a38e-b470-4c5a-a2db-07061b5432f8",
+        "question_text": "কোনো কণার সরণ $x = t^3 - 6t^2 + 9t$। কণাটির ত্বরণ কখন শূন্য হবে?",
+        "question_type": "mcq",
+        "options": [
+          "$1\\text{ s}$",
+          "$2\\text{ s}$",
+          "$3\\text{ s}$",
+          "$0\\text{ s}$"
+        ],
+        "correct_answer": "$2\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v = 3t^2 - 12t + 9$ এবং $a = 6t - 12 = 0 \\Rightarrow t = 2\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "ab89dadc-4c3d-483b-8442-6bce26bbdb5d",
+        "question_text": "বৃষ্টি $30\\text{ m s}^{-1}$ বেগে খাড়া নিচের দিকে পড়ছে এবং পূর্ব থেকে পশ্চিমে $10\\sqrt{3}\\text{ m s}^{-1}$ বেগে বাতাস বইছে। বৃষ্টি থেকে বাঁচতে একজন স্থির মানুষকে উল্লম্বের সাথে কত কোণে ছাতা ধরতে হবে?",
+        "question_type": "mcq",
+        "options": [
+          "$30^\\circ$",
+          "$45^\\circ$",
+          "$60^\\circ$",
+          "$15^\\circ$"
+        ],
+        "correct_answer": "$30^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\tan\\theta = \\frac{v_{wind}}{v_{rain}} = \\frac{10\\sqrt{3}}{30} = \\frac{1}{\\sqrt{3}} \\Rightarrow \\theta = 30^\\circ$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "ad2cc6a2-3fb4-4481-9e1e-c1f708a65e72",
+        "question_text": "একটি প্রাসকে এমনভাবে নিক্ষেপ করা হলো যে এর বিচরণকাল $4\\text{ s}$ ($g = 9.8\\text{ m s}^{-2}$)। প্রাসটির সর্বাধিক উচ্চতা কত?",
+        "question_type": "mcq",
+        "options": [
+          "$9.8\\text{ m}$",
+          "$19.6\\text{ m}$",
+          "$39.2\\text{ m}$",
+          "$4.9\\text{ m}$"
+        ],
+        "correct_answer": "$19.6\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $H = \\frac{gT^2}{8} = \\frac{9.8 \\times 4^2}{8} = 9.8 \\times 2 = 19.6\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "ae9dd814-cb3c-435a-86db-18f545a5cc55",
+        "question_text": "একটি বস্তুকে $u$ বেগে খাড়া উপরে নিক্ষেপ করলে $t_1$ ও $t_2$ সময়ে বস্তুটি একই উচ্চতা $h$-এ অবস্থান করে। $t_1 + t_2$-এর মান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u}{g}$",
+          "$\\frac{2u}{g}$",
+          "$\\frac{2h}{g}$",
+          "$\\sqrt{\\frac{2h}{g}}$"
+        ],
+        "correct_answer": "$\\frac{2u}{g}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $h = ut - \\frac{1}{2}gt^2 \\Rightarrow gt^2 - 2ut + 2h = 0$। মূলদ্বয়ের যোগফল $t_1 + t_2 = \\frac{2u}{g}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "b3651589-4ec1-4eae-a48b-f801a6a0212b",
+        "question_text": "একজন ক্রিকেটার একটি বলকে সর্বোচ্চ $100\\text{ m}$ অনুভূমিক দূরত্বে ছুড়তে পারে। তিনি ঐ একই বলকে খাড়া উপরের দিকে সর্বোচ্চ কত উচ্চতায় ছুড়তে পারবেন?",
+        "question_type": "mcq",
+        "options": [
+          "$25\\text{ m}$",
+          "$50\\text{ m}$",
+          "$100\\text{ m}$",
+          "$200\\text{ m}$"
+        ],
+        "correct_answer": "$50\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R_{max} = \\frac{u^2}{g} = 100\\text{ m}$, তাই খাড়া উপরে $H_{max} = \\frac{u^2}{2g} = 50\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "b51225ac-7eb1-4917-a662-9a6ad32f51d7",
+        "question_text": "একটি বস্তু স্থিরাবস্থা থেকে $f$ সমত্বরণে চলে $s$ দূরত্ব অতিক্রম করে। যদি এর ত্বরণ $4$ গুণ করা হয়, তবে একই দূরত্ব অতিক্রম করতে সময়ের কী পরিবর্তন হবে?",
+        "question_type": "mcq",
+        "options": [
+          "দ্বিগুণ হবে",
+          "অর্ধেক হবে",
+          "চার গুণ হবে",
+          "এক-চতুর্থাংশ হবে"
+        ],
+        "correct_answer": "অর্ধেক হবে",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $s = \\frac{1}{2}ft^2 \\Rightarrow t = \\sqrt{\\frac{2s}{f}} \\propto \\frac{1}{\\sqrt{f}}$। তাই $f$ চারগুণ হলে সময় অর্ধেক হবে।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "b889ce10-c4b0-453e-ac04-770d770b978d",
+        "question_text": "একটি বাস $1\\text{ m s}^{-2}$ ত্বরণে যাত্রা শুরু করে। বাসের $12\\text{ m}$ পেছনে থাকা একজন যাত্রী কত সর্বনিম্ন সমবেগে দৌড়ালে বাসটি ধরতে পারবে?",
+        "question_type": "mcq",
+        "options": [
+          "$2\\sqrt{6}\\text{ m s}^{-1}$",
+          "$4\\sqrt{3}\\text{ m s}^{-1}$",
+          "$6\\text{ m s}^{-1}$",
+          "$12\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$2\\sqrt{6}\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $vt = 12 + \\frac{1}{2}(1)t^2 \\Rightarrow t^2 - 2vt + 24 = 0$। বাস্তব মূলের জন্য $4v^2 - 96 \\ge 0 \\Rightarrow v \\ge \\sqrt{24} = 2\\sqrt{6}\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "c61f918a-99b0-4615-b159-a5cbe8cb17cf",
+        "question_text": "পূর্ববর্তী প্রশ্নে ($d = 1\\text{ km}, u = 3\\text{ km h}^{-1}, v = 5\\text{ km h}^{-1}$) ন্যূনতম সময়ে পার হতে গিয়ে নৌকাটি স্রোতের দিকে কতটুকু ভেসে যাবে?",
+        "question_type": "mcq",
+        "options": [
+          "$0.5\\text{ km}$",
+          "$0.6\\text{ km}$",
+          "$0.8\\text{ km}$",
+          "$1\\text{ km}$"
+        ],
+        "correct_answer": "$0.6\\text{ km}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: পার্শ্ব সরণ $= u \\times t = 3 \\times \\frac{1}{5} = 0.6\\text{ km}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "c97050aa-f04a-4721-be2f-23de416b88c2",
+        "question_text": "একটি গাড়ি স্থিরাবস্থা থেকে $3\\text{ m s}^{-2}$ সমত্বরণে $10\\text{ s}$ চলে, এরপর সমবেগে $20\\text{ s}$ চলে। গাড়িটি মোট কত দূরত্ব অতিক্রম করেছে?",
+        "question_type": "mcq",
+        "options": [
+          "$600\\text{ m}$",
+          "$750\\text{ m}$",
+          "$450\\text{ m}$",
+          "$900\\text{ m}$"
+        ],
+        "correct_answer": "$750\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: প্রথম $10\\text{ s}$-এ $s_1 = \\frac{1}{2}(3)(10)^2 = 150\\text{ m}$ এবং শেষ বেগ $v = 3 \\times 10 = 30\\text{ m s}^{-1}$। পরের $20\\text{ s}$-এ $s_2 = 30 \\times 20 = 600\\text{ m}$। মোট $= 750\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "d12c7933-ad90-471b-9b93-7b3872bd30db",
+        "question_text": "কোনো প্রাসের আনুভূমিক পাল্লা $R$ এবং সর্বাধিক উচ্চতা $H$। যদি $R = 4H$ হয়, তবে কোন উক্তিটি সত্য?",
+        "question_type": "mcq",
+        "options": [
+          "পাল্লা সর্বাধিক",
+          "উচ্চতা সর্বাধিক",
+          "বিচরণকাল শূন্য",
+          "কোণ $30^\\circ$"
+        ],
+        "correct_answer": "পাল্লা সর্বাধিক",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R = 4H \\Rightarrow \\alpha = 45^\\circ$, যা সর্বাধিক পাল্লার শর্ত।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "d802899f-d4a4-490f-8126-092edbdffed9",
+        "question_text": "কোনো বস্তুর ত্বরণ $a = 2t + 3$ এবং $t = 0$ সময়ে আদিবেগ $5\\text{ m s}^{-1}$ হলে $t = 2\\text{ s}$ সময়ে বেগ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$10\\text{ m s}^{-1}$",
+          "$15\\text{ m s}^{-1}$",
+          "$12\\text{ m s}^{-1}$",
+          "$18\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$15\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v = u + \\int_0^2 (2t + 3)\\,dt = 5 + [t^2 + 3t]_0^2 = 5 + (4 + 6) = 15\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "e1b12da7-5376-46d7-97b4-5af3f1173ffa",
+        "question_text": "একটি কণার ওপর ধ্রুব ত্বরণ ক্রিয়া করলে কণাটির গতিপথ কেমন হতে পারে?",
+        "question_type": "mcq",
+        "options": [
+          "শুধু সরলরৈখিক",
+          "সরলরৈখিক অথবা পরাবৃত্তাকার",
+          "শুধু বৃত্তাকার",
+          "উপবৃত্তাকার"
+        ],
+        "correct_answer": "সরলরৈখিক অথবা পরাবৃত্তাকার",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: বেগ ও ত্বরণ একমুখী/বিপরীতমুখী হলে সরলরৈখিক, আর ভিন্ন কোণে থাকলে প্রাসের মতো পরাবৃত্তাকার হবে।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "e7024195-0fb5-4872-bfec-d337be0d086d",
+        "question_text": "একটি প্রাসের গতিপথে কোনো বিন্দুতে এর সমীকরণ $y = x - \\frac{x^2}{20}$ ($x, y$ মিটারে)। প্রাসটির নিক্ষেপণ কোণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$30^\\circ$",
+          "$45^\\circ$",
+          "$60^\\circ$",
+          "$90^\\circ$"
+        ],
+        "correct_answer": "$45^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $y = x\\tan\\alpha - \\frac{gx^2}{2u^2\\cos^2\\alpha}$-এর সাথে তুলনা করে $\\tan\\alpha = 1 \\Rightarrow \\alpha = 45^\\circ$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "e803c83c-286d-444f-bf52-021957d643fb",
+        "question_text": "একটি বস্তুকে ভূমি থেকে $30^\\circ$ কোণে $40\\text{ m s}^{-1}$ বেগে নিক্ষেপ করা হলো। কত সময় পর বস্তুটির বেগ ভূমির সমান্তরাল হবে? ($g = 10\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$1\\text{ s}$",
+          "$2\\text{ s}$",
+          "$3\\text{ s}$",
+          "$4\\text{ s}$"
+        ],
+        "correct_answer": "$2\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সর্বাধিক উচ্চতায় বেগ ভূমির সমান্তরাল হয়। $t = \\frac{u\\sin\\alpha}{g} = \\frac{40\\sin 30^\\circ}{10} = \\frac{20}{10} = 2\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "f86cc6c9-89dd-4917-bac8-94c36c286b01",
+        "question_text": "একটি প্রাসকে $u$ বেগে $\\alpha$ কোণে নিক্ষেপ করলে $t$ সময় পর বেগের উল্লম্ব উপাংশ $v_y$ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$u\\sin\\alpha + gt$",
+          "$u\\sin\\alpha - gt$",
+          "$u\\cos\\alpha - gt$",
+          "$gt - u\\sin\\alpha$"
+        ],
+        "correct_answer": "$u\\sin\\alpha - gt$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v_y = u_y - gt = u\\sin\\alpha - gt$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "fe3e4e00-d5db-4d15-bb4c-2dfee73b0acf",
+        "question_text": "দুটি ট্রেন একই দিকে যথাক্রমে $60\\text{ km h}^{-1}$ ও $40\\text{ km h}^{-1}$ বেগে চলছে। প্রথমটির সাপেক্ষে দ্বিতীয়টির আপেক্ষিক বেগের মান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$20\\text{ km h}^{-1}$",
+          "$100\\text{ km h}^{-1}$",
+          "$50\\text{ km h}^{-1}$",
+          "$10\\text{ km h}^{-1}$"
+        ],
+        "correct_answer": "$20\\text{ km h}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: একই দিকে চললে আপেক্ষিক বেগের মান $= |60 - 40| = 20\\text{ km h}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      },
+      {
+        "id": "ff887fe9-3b24-47be-99c6-35f847edf091",
+        "question_text": "একটি গাড়ি মোট সময়ের অর্ধেক সময় $40\\text{ km h}^{-1}$ বেগে এবং বাকি অর্ধেক সময় $60\\text{ km h}^{-1}$ বেগে চললে গড় দ্রুতি কত?",
+        "question_type": "mcq",
+        "options": [
+          "$48\\text{ km h}^{-1}$",
+          "$50\\text{ km h}^{-1}$",
+          "$52\\text{ km h}^{-1}$",
+          "$45\\text{ km h}^{-1}$"
+        ],
+        "correct_answer": "$50\\text{ km h}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সমান সময়ে চললে $v_{avg} = \\frac{v_1 + v_2}{2} = \\frac{40 + 60}{2} = 50\\text{ km h}^{-1}$।",
+        "created_at": "2026-12-09T13:02:13.547227+00:00"
+      }
+    ]
+  },
+  {
+    "id": "b8bc7bdc-77be-4b79-9425-157f6582d6b4",
+    "title": "সমতলে বস্তুকণার গতি সেট ০৩ - পূর্ণাঙ্গ অধ্যায় (মডেল টেস্ট ০৩)",
+    "subject": "উচ্চতর গণিত ২য় পত্র",
+    "chapter_name": "সমতলে বস্তুকণার গতি",
+    "total_marks": 50,
+    "description": "পরীক্ষার্থীদের প্রতি নির্দেশনা: ১. সকল প্রশ্নের মান সমান। প্রতিটি প্রশ্নের জন্য চারটি করে সম্ভাব্য উত্তর দেওয়া আছে। সঠিক উত্তরটি বেছে নিয়ে OMR শিটের নির্দিষ্ট বৃত্তটি ভরাট করতে হবে।",
+    "is_archived": false,
+    "created_at": "2026-12-09T13:02:50.804293+00:00",
+    "questions": [
+      {
+        "id": "014dff89-e880-43c0-9a1d-15438b2a6ccf",
+        "question_text": "একটি প্রাসকে $50\\text{ m s}^{-1}$ বেগে নিক্ষেপ করা হলে $g = 10\\text{ m s}^{-2}$ ধরলে প্রাসটি সর্বোচ্চ কত আনুভূমিক দূরত্ব অতিক্রম করতে পারবে?",
+        "question_type": "mcq",
+        "options": [
+          "$125\\text{ m}$",
+          "$250\\text{ m}$",
+          "$500\\text{ m}$",
+          "$100\\text{ m}$"
+        ],
+        "correct_answer": "$250\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R_{max} = \\frac{u^2}{g} = \\frac{50^2}{10} = 250\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "04d9c47d-2881-47e3-a65b-7294447873b3",
+        "question_text": "একটি গাড়ি $u$ বেগে চলার সময় ব্রেক কষে $d$ দূরত্বে থামে। গাড়িটির বেগ $3u$ হলে একই মন্দনে কত দূরত্বে থামবে?",
+        "question_type": "mcq",
+        "options": [
+          "$3d$",
+          "$6d$",
+          "$9d$",
+          "$12d$"
+        ],
+        "correct_answer": "$9d$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $s = \\frac{u^2}{2a} \\propto u^2$, তাই বেগ $3$ গুণ হলে দূরত্ব $3^2 = 9$ গুণ হবে।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "0892e816-7127-4c1e-ba03-240aec68ca4f",
+        "question_text": "একটি নদীর স্রোতের বেগ $u$ এবং নৌকার বেগ $v$ ($v > u$)। ন্যূনতম দূরত্বে (সোজাসুজি) নদী পার হওয়ার সময় $t_1$ এবং ন্যূনতম সময়ে পার হওয়ার সময় $t_2$ হলে $\\frac{t_1}{t_2}$ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{v}{\\sqrt{v^2 - u^2}}$",
+          "$\\frac{\\sqrt{v^2 - u^2}}{v}$",
+          "$\\frac{v}{u}$",
+          "$\\frac{u}{v}$"
+        ],
+        "correct_answer": "$\\frac{v}{\\sqrt{v^2 - u^2}}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $t_1 = \\frac{d}{\\sqrt{v^2 - u^2}}$ এবং $t_2 = \\frac{d}{v}$, তাই $\\frac{t_1}{t_2} = \\frac{v}{\\sqrt{v^2 - u^2}}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "0954461d-56e9-4f26-98e3-60b8bab2b427",
+        "question_text": "একটি বস্তু $u$ বেগে খাড়া উপরে নিক্ষিপ্ত হলো। এর সর্বাধিক উচ্চতার $\\frac{3}{4}$ অংশ উচ্চতায় বস্তুটির বেগ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u}{2}$",
+          "$\\frac{u}{4}$",
+          "$\\frac{u}{\\sqrt{2}}$",
+          "$\\frac{\\sqrt{3}u}{2}$"
+        ],
+        "correct_answer": "$\\frac{u}{2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v^2 = u^2 - 2g\\left(\\frac{3}{4} \\cdot \\frac{u^2}{2g}\\right) = u^2 - \\frac{3}{4}u^2 = \\frac{u^2}{4} \\Rightarrow v = \\frac{u}{2}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "0b9c85db-aded-421a-96be-2c2628398d2f",
+        "question_text": "একটি বস্তু $u$ বেগে যাত্রা শুরু করে সমমন্দনে থেমে যায়। থামার ঠিক আগের সেকেন্ডে বস্তুটি কত দূরত্ব অতিক্রম করে?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{f}{2}$",
+          "$f$",
+          "$\\frac{u}{2}$",
+          "$2f$"
+        ],
+        "correct_answer": "$\\frac{f}{2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: শেষ সেকেন্ডের দূরত্ব স্থিরাবস্থা থেকে ১ম সেকেন্ডে অতিক্রান্ত দূরত্বের সমান $= \\frac{1}{2}f(1)^2 = \\frac{f}{2}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "1522b161-8920-47ce-9580-0d6688a9571e",
+        "question_text": "সমত্বরণে চলমান একটি বস্তুর বেগ-সরণ ($v^2 - s$) লেখচিত্রটি কীরূপ?",
+        "question_type": "mcq",
+        "options": [
+          "পরাবৃত্ত",
+          "সরলরেখা",
+          "বৃত্ত",
+          "অধিবৃত্ত"
+        ],
+        "correct_answer": "সরলরেখা",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v^2 = u^2 + 2as$ সমীকরণটি $v^2$ এবং $s$-এর মধ্যে একটি সরলরৈখিক সম্পর্ক নির্দেশ করে।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "20331510-e9d9-48e5-b95e-fc1c0965094b",
+        "question_text": "একটি জাহাজ $10\\text{ km h}^{-1}$ বেগে উত্তর দিকে চলছে এবং অপর একটি জাহাজ $10\\text{ km h}^{-1}$ বেগে পূর্ব দিকে চলছে। প্রথম জাহাজের সাপেক্ষে দ্বিতীয় জাহাজের আপেক্ষিক বেগের দিক কোন দিকে?",
+        "question_type": "mcq",
+        "options": [
+          "দক্ষিণ-পূর্ব",
+          "উত্তর-পূর্ব",
+          "দক্ষিণ-পশ্চিম",
+          "উত্তর-পশ্চিম"
+        ],
+        "correct_answer": "দক্ষিণ-পূর্ব",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\vec{v}_{21} = \\vec{v}_2 - \\vec{v}_1 = 10\\hat{i} - 10\\hat{j}$ (পূর্ব ও দক্ষিণ বরাবর), অর্থাৎ দক্ষিণ-পূর্ব দিকে।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "27db559d-bcca-445e-b067-c43639f85cea",
+        "question_text": "দুটি বস্তু $m$ ও $2m$ ভরবিশিষ্ট, এদেরকে একই উচ্চতা থেকে বিনা বাধায় ছেড়ে দিলে ভূমিতে পৌঁছাতে এদের সময়ের অনুপাত কত?",
+        "question_type": "mcq",
+        "options": [
+          "$1 : 2$",
+          "$2 : 1$",
+          "$1 : 1$",
+          "$1 : \\sqrt{2}$"
+        ],
+        "correct_answer": "$1 : 1$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: পতনের সময় $t = \\sqrt{\\frac{2h}{g}}$ বস্তুর ভরের ওপর নির্ভর করে না, তাই অনুপাত $1 : 1$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "299abc76-f735-4740-b355-6cb23302366c",
+        "question_text": "একটি প্রাসকে অনুভূমিকের সাথে $60^\\circ$ কোণে $20\\text{ m s}^{-1}$ বেগে নিক্ষেপ করা হলে $1\\text{ s}$ পর এর বেগের উল্লম্ব উপাংশ কত? ($g = 10\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$(10\\sqrt{3} - 10)\\text{ m s}^{-1}$",
+          "$10\\sqrt{3}\\text{ m s}^{-1}$",
+          "$10\\text{ m s}^{-1}$",
+          "$0\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$(10\\sqrt{3} - 10)\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v_y = 20\\sin 60^\\circ - 10(1) = 10\\sqrt{3} - 10\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "30b72dce-ee9c-4625-8b74-1bc5e4e4de6a",
+        "question_text": "কোনো প্রাসকে $u$ বেগে আনুভূমিকের সাথে $45^\\circ$ কোণে নিক্ষেপ করলে সর্বাধিক উচ্চতায় এর গতিশক্তি আদি গতিশক্তির কত শতাংশ?",
+        "question_type": "mcq",
+        "options": [
+          "$25\\%$",
+          "$50\\%$",
+          "$75\\%$",
+          "$100\\%$"
+        ],
+        "correct_answer": "$50\\%$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\cos^2 45^\\circ = 0.5 = 50\\%$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "32ca4646-2711-4b64-abcf-b95b57c9f5bf",
+        "question_text": "কোনো কণা $u$ আদিবেগ ও $f$ সমত্বরণে সরলরেখায় চলছে। $p$-তম সেকেন্ডে অতিক্রান্ত দূরত্ব $x$ এবং $q$-তম সেকেন্ডে অতিক্রান্ত দূরত্ব $y$ হলে $f$-এর মান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{x - y}{p - q}$",
+          "$\\frac{x + y}{p + q}$",
+          "$\\frac{x - y}{p + q}$",
+          "$\\frac{p - q}{x - y}$"
+        ],
+        "correct_answer": "$\\frac{x - y}{p - q}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $x = u + \\frac{f}{2}(2p-1)$ এবং $y = u + \\frac{f}{2}(2q-1)$। বিয়োগ করে $x - y = f(p - q) \\Rightarrow f = \\frac{x - y}{p - q}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "358eca3e-abf9-4205-a8fb-23a8e7a40148",
+        "question_text": "একটি বস্তু $t$ সময়ে $s = 12t - t^3$ দূরত্ব অতিক্রম করে। থামার পূর্বে বস্তুটি কত দূরত্ব অতিক্রম করবে?",
+        "question_type": "mcq",
+        "options": [
+          "$16\\text{ m}$",
+          "$32\\text{ m}$",
+          "$8\\text{ m}$",
+          "$24\\text{ m}$"
+        ],
+        "correct_answer": "$16\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v = 12 - 3t^2 = 0 \\Rightarrow t = 2\\text{ s}$। অতএব $s(2) = 12(2) - 2^3 = 24 - 8 = 16\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "36a41672-928c-48d5-b9e6-6fe330d56f1e",
+        "question_text": "একটি প্রাসকে $u$ বেগে $\\alpha$ কোণে নিক্ষেপ করলে একই সমতলে এর পাল্লা $R$। যদি $u$ ও $R$ ধ্রুব থাকে, তবে কয়টি কোণে নিক্ষেপ করে ঐ পাল্লা পাওয়া সম্ভব (সাধারণত)?",
+        "question_type": "mcq",
+        "options": [
+          "১টি",
+          "২টি",
+          "৩টি",
+          "অসংখ্য"
+        ],
+        "correct_answer": "২টি",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\alpha \\neq 45^\\circ$ হলে দুটি পূরক কোণ $\\alpha$ ও $(90^\\circ - \\alpha)$ দ্বারা একই পাল্লা পাওয়া যায়।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "3fb11264-340a-46dc-8ddb-7cb889bb43eb",
+        "question_text": "একটি কণার সরণ $x = (4t - 2t^2)\\text{ m}$। কত সময় পর কণাটি যাত্রাবিন্দুতে ফিরে আসবে?",
+        "question_type": "mcq",
+        "options": [
+          "$1\\text{ s}$",
+          "$2\\text{ s}$",
+          "$4\\text{ s}$",
+          "$0.5\\text{ s}$"
+        ],
+        "correct_answer": "$2\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: যাত্রাবিন্দুতে $x = 0 \\Rightarrow 4t - 2t^2 = 0 \\Rightarrow 2t(2 - t) = 0 \\Rightarrow t = 2\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "41efccbf-b4ff-497d-972a-0856371e0835",
+        "question_text": "কোনো কণার বেগ শূন্য কিন্তু ত্বরণ অশূন্য হতে পারে—এর প্রকৃষ্ট উদাহরণ কোনটি?",
+        "question_type": "mcq",
+        "options": [
+          "সমবেগে চলমান গাড়ি",
+          "খাড়া উপরে নিক্ষিপ্ত বস্তুর সর্বোচ্চ বিন্দু",
+          "স্থির বস্তু",
+          "বৃত্তাকার গতি"
+        ],
+        "correct_answer": "খাড়া উপরে নিক্ষিপ্ত বস্তুর সর্বোচ্চ বিন্দু",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: খাড়া উপরে নিক্ষিপ্ত বস্তুর সর্বোচ্চ উচ্চতায় তাৎক্ষণিক বেগ শূন্য হলেও অভিকর্ষজ ত্বরণ $g$ ক্রিয়াশীল থাকে।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "4a81a221-ebad-47b2-8338-caae20f65e3f",
+        "question_text": "কোনো কণা $x = 2t^2 + 3t$ এবং $y = 4t^2 - t$ সমীকরণ অনুসারে $(x, y)$ সমতলে চলে। $t = 1\\text{ s}$ সময়ে কণাটির বেগের মান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$5\\text{ m s}^{-1}$",
+          "$7\\sqrt{2}\\text{ m s}^{-1}$",
+          "$\\sqrt{98}\\text{ m s}^{-1}$",
+          "$10\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$7\\sqrt{2}\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v_x = 4t + 3 = 7$, $v_y = 8t - 1 = 7$। অতএব $v = \\sqrt{7^2 + 7^2} = 7\\sqrt{2}\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "545c34c5-5b4a-4343-a7d1-ab1b2d82f91a",
+        "question_text": "একটি গাড়ি $20\\text{ m s}^{-1}$ সমবেগে চলছে এবং $100\\text{ m}$ সামনে থাকা অপর একটি গাড়ি স্থিরাবস্থা থেকে $2\\text{ m s}^{-2}$ ত্বরণে একই দিকে চলা শুরু করল। প্রথম গাড়িটি কত সময় পর দ্বিতীয় গাড়িটিকে ধরবে?",
+        "question_type": "mcq",
+        "options": [
+          "$10\\text{ s}$",
+          "$5\\text{ s}$",
+          "$20\\text{ s}$",
+          "ধরতে পারবে না"
+        ],
+        "correct_answer": "$10\\text{ s}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $20t = 100 + \\frac{1}{2}(2)t^2 \\Rightarrow t^2 - 20t + 100 = 0 \\Rightarrow (t - 10)^2 = 0 \\Rightarrow t = 10\\text{ s}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "5a93b7f8-2539-4c35-b4f1-a7abe4a43de3",
+        "question_text": "একটি বস্তুকে আনুভূমিকের সাথে $\\alpha$ কোণে $u$ বেগে নিক্ষেপ করা হলে সর্বাধিক উচ্চতা ও প্রাসের গতির প্রারম্ভিক বিন্দুর সংযোগ সরলরেখা আনুভূমিকের সাথে যে কোণ $\\theta$ তৈরি করে, $\\tan\\theta$ সমান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\tan\\alpha$",
+          "$\\frac{1}{2}\\tan\\alpha$",
+          "$2\\tan\\alpha$",
+          "$\\frac{1}{4}\\tan\\alpha$"
+        ],
+        "correct_answer": "$\\frac{1}{2}\\tan\\alpha$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: শীর্ষবিন্দুর স্থানাঙ্ক $(\\frac{R}{2}, H)$। $\\tan\\theta = \\frac{H}{R/2} = \\frac{2H}{R} = \\frac{2H}{4H\\cot\\alpha} = \\frac{1}{2}\\tan\\alpha$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "5c8af64f-05ea-4abd-a1ac-c4a0666a0ab9",
+        "question_text": "একটি কণার ত্বরণ-সময় ($a-t$) লেখচিত্রের ক্ষেত্রফল কী নির্দেশ করে?",
+        "question_type": "mcq",
+        "options": [
+          "সরণ",
+          "বেগের পরিবর্তন",
+          "কাজ",
+          "দূরত্ব"
+        ],
+        "correct_answer": "বেগের পরিবর্তন",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\Delta v = \\int a\\,dt$ হওয়ায় $a-t$ লেখচিত্রের ক্ষেত্রফল বেগের পরিবর্তন নির্দেশ করে।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "5e22dfec-0ef8-458b-b497-470c2e917d85",
+        "question_text": "একটি বস্তুকে $h$ উচ্চতা থেকে মুক্তভাবে ছেড়ে দিলে ভূমিতে পৌঁছানোর ঠিক পূর্ব মুহূর্তে এর বেগ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\sqrt{gh}$",
+          "$\\sqrt{2gh}$",
+          "$2gh$",
+          "$2\\sqrt{gh}$"
+        ],
+        "correct_answer": "$\\sqrt{2gh}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v^2 = 0 + 2gh \\Rightarrow v = \\sqrt{2gh}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "66ffc821-494e-4742-98a6-3777a1fdc848",
+        "question_text": "একটি ট্রেনের গতিবেগ $10\\text{ s}$-এ $36\\text{ km h}^{-1}$ থেকে বৃদ্ধি পেয়ে $72\\text{ km h}^{-1}$ হলো। ট্রেনটির ত্বরণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$1\\text{ m s}^{-2}$",
+          "$2\\text{ m s}^{-2}$",
+          "$3.6\\text{ m s}^{-2}$",
+          "$0.5\\text{ m s}^{-2}$"
+        ],
+        "correct_answer": "$1\\text{ m s}^{-2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $u = 10\\text{ m s}^{-1}, v = 20\\text{ m s}^{-1}$। ত্বরণ $a = \\frac{20 - 10}{10} = 1\\text{ m s}^{-2}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "6b33df0a-87de-4513-944a-3ec2a205c4d2",
+        "question_text": "একটি বস্তু স্থিরাবস্থা থেকে $4\\text{ m s}^{-2}$ সমত্বরণে চললে $3$-তম সেকেন্ডে অতিক্রান্ত দূরত্ব কত?",
+        "question_type": "mcq",
+        "options": [
+          "$10\\text{ m}$",
+          "$12\\text{ m}$",
+          "$18\\text{ m}$",
+          "$6\\text{ m}$"
+        ],
+        "correct_answer": "$10\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $s_3 = \\frac{1}{2} \\times 4 \\times (2 \\times 3 - 1) = 2 \\times 5 = 10\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "796035f1-a90b-48b6-b851-df9eb4563b88",
+        "question_text": "একটি বস্তুকে খাড়া উপরের দিকে নিক্ষেপ করলে $t_1$ সময়ে সর্বোচ্চ উচ্চতায় উঠে। ওই উচ্চতা থেকে নামতে সময় লাগে $t_2$। বায়ুর বাধা থাকলে কোনটি সঠিক?",
+        "question_type": "mcq",
+        "options": [
+          "$t_1 = t_2$",
+          "$t_1 < t_2$",
+          "$t_1 > t_2$",
+          "$t_1 = 2t_2$"
+        ],
+        "correct_answer": "$t_1 < t_2$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: বায়ুর বাধা থাকলে ওঠার সময় ত্বরণ $(g + a)$ এবং নামার সময় ত্বরণ $(g - a)$ হয়, তাই নামতে বেশি সময় লাগে ($t_1 < t_2$)।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "829c13cf-c0da-4ad6-b4c7-0bad15c44a87",
+        "question_text": "একটি প্রাসের পাল্লা $R$ এবং যেকোনো সময়ে উচ্চতা $y$ ও অনুভূমিক দূরত্ব $x$ হলে সঞ্চারপথের সমীকরণকে $R$-এর মাধ্যমে কীভাবে লেখা যায়?",
+        "question_type": "mcq",
+        "options": [
+          "$y = x\\tan\\alpha\\left(1 - \\frac{x}{R}\\right)$",
+          "$y = x\\tan\\alpha\\left(1 + \\frac{x}{R}\\right)$",
+          "$y = x\\left(1 - \\frac{x}{R}\\right)$",
+          "$y = R\\tan\\alpha\\left(1 - \\frac{x}{R}\\right)$"
+        ],
+        "correct_answer": "$y = x\\tan\\alpha\\left(1 - \\frac{x}{R}\\right)$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: প্রাসের সমীকরণের আদর্শ বিকল্প রূপ হলো $y = x\\tan\\alpha\\left(1 - \\frac{x}{R}\\right)$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "93189041-da0c-4813-8fa6-6520cd258a52",
+        "question_text": "একটি বস্তু $u$ আদিবেগে ও $f$ সমত্বরণে চলে $t$ সময়ে $v$ বেগ অর্জন করে এবং $s$ দূরত্ব অতিক্রম করে। নিচের কোন সমীকরণটি সঠিক?",
+        "question_type": "mcq",
+        "options": [
+          "$v^2 = u^2 + 2fs$",
+          "$v = u + fs$",
+          "$s = vt + \\frac{1}{2}ft^2$",
+          "$s = ut + ft^2$"
+        ],
+        "correct_answer": "$v^2 = u^2 + 2fs$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সমত্বরণে গতির সমীকরণ $v^2 = u^2 + 2fs$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "931dee2a-e386-48ec-b7d9-c8bd2537efff",
+        "question_text": "একটি প্রাসকে অনুভূমিকের সাথে $\\alpha$ কোণে এবং $u$ বেগে নিক্ষেপ করা হলে $t$ সময় পর এর বেগ নিক্ষেপণ বেগের সাথে লম্ব হলে $t$-এর মান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u}{g\\sin\\alpha}$",
+          "$\\frac{u\\sin\\alpha}{g}$",
+          "$\\frac{u}{g\\cos\\alpha}$",
+          "$\\frac{u\\cos\\alpha}{g}$"
+        ],
+        "correct_answer": "$\\frac{u}{g\\sin\\alpha}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\vec{u} \\cdot \\vec{v} = 0 \\Rightarrow u\\cos\\alpha(u\\cos\\alpha) + u\\sin\\alpha(u\\sin\\alpha - gt) = 0 \\Rightarrow u^2 = ugt\\sin\\alpha \\Rightarrow t = \\frac{u}{g\\sin\\alpha}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "94c88700-910a-420a-b0a0-ad71b2c618df",
+        "question_text": "পূর্ববর্তী প্রশ্নে টাওয়ারের উচ্চতা $h$ কত? ($t_1$ ও $t_2$ সময়ে যথাক্রমে নিচে ও উপরে নিক্ষেপ)",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{1}{2}g t_1 t_2$",
+          "$g t_1 t_2$",
+          "$\\frac{1}{2}g(t_1 + t_2)^2$",
+          "$\\frac{1}{4}g t_1 t_2$"
+        ],
+        "correct_answer": "$\\frac{1}{2}g t_1 t_2$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $t = \\sqrt{t_1 t_2}$ হওয়ায় $h = \\frac{1}{2}gt^2 = \\frac{1}{2}g t_1 t_2$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "97344102-8bbe-4420-9563-ba6f5d243856",
+        "question_text": "একটি প্রাস $(3, 4)$ বিন্দু দিয়ে অতিক্রম করে এবং এর আনুভূমিক পাল্লা $12\\text{ m}$ হলে নিক্ষেপণ কোণ $\\alpha$ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\tan^{-1}(\\frac{16}{9})$",
+          "$\\tan^{-1}(\\frac{9}{16})$",
+          "$\\tan^{-1}(\\frac{4}{3})$",
+          "$\\tan^{-1}(\\frac{3}{4})$"
+        ],
+        "correct_answer": "$\\tan^{-1}(\\frac{16}{9})$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $y = x\\tan\\alpha\\left(1 - \\frac{x}{R}\\right) \\Rightarrow 4 = 3\\tan\\alpha\\left(1 - \\frac{3}{12}\\right) = 3\\tan\\alpha\\left(\\frac{3}{4}\\right) \\Rightarrow \\tan\\alpha = \\frac{16}{9}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "9b6e4e19-222e-4df4-b48d-ffe28c998271",
+        "question_text": "একটি প্রাসকে অনুভূমিকের সাথে $\\alpha$ কোণে নিক্ষেপ করলে এর গতিপথে কোনো বিন্দুতে বেগ $v$ এবং তা অনুভূমিকের সাথে $\\theta$ কোণ উৎপন্ন করলে কোনটি সঠিক?",
+        "question_type": "mcq",
+        "options": [
+          "$v\\sin\\theta = u\\sin\\alpha$",
+          "$v\\cos\\theta = u\\cos\\alpha$",
+          "$v = u$",
+          "$v\\tan\\theta = u\\tan\\alpha$"
+        ],
+        "correct_answer": "$v\\cos\\theta = u\\cos\\alpha$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: প্রাসের অনুভূমিক বেগ সর্বদা ধ্রুব থাকে, তাই $v\\cos\\theta = u\\cos\\alpha$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "a4592300-26ff-4e51-a70e-0c8a9df5df7a",
+        "question_text": "একটি প্রাসকে $u$ বেগে এমনভাবে নিক্ষেপ করা হলো যাতে সর্বাধিক উচ্চতা $H$ ও আনুভূমিক পাল্লা $R$ হয়। যদি $R = 2H$ হয়, তবে নিক্ষেপণ কোণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\tan^{-1}(1)$",
+          "$\\tan^{-1}(2)$",
+          "$\\tan^{-1}(4)$",
+          "$\\tan^{-1}(\\frac{1}{2})$"
+        ],
+        "correct_answer": "$\\tan^{-1}(2)$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $R = 4H\\cot\\alpha \\Rightarrow 2H = 4H\\cot\\alpha \\Rightarrow \\tan\\alpha = 2 \\Rightarrow \\alpha = \\tan^{-1}(2)$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "a50af22c-4205-4139-b0e4-0f1c8c025685",
+        "question_text": "একটি কণার বেগ $v = \\sqrt{16 + 4x}$ হলে কণাটির ত্বরণ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$1\\text{ m s}^{-2}$",
+          "$2\\text{ m s}^{-2}$",
+          "$4\\text{ m s}^{-2}$",
+          "$8\\text{ m s}^{-2}$"
+        ],
+        "correct_answer": "$2\\text{ m s}^{-2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v^2 = 16 + 4x$-কে $v^2 = u^2 + 2ax$-এর সাথে তুলনা করে $2a = 4 \\Rightarrow a = 2\\text{ m s}^{-2}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "a72fe313-2104-42d1-8fdc-98a20e4138af",
+        "question_text": "একটি প্রাসকে $u$ বেগে এমনভাবে নিক্ষেপ করা হলো যে এর পাল্লা $R$, সর্বাধিক উচ্চতা $H$ এবং বিচরণকাল $T$। $\\frac{gT^2}{R}$-এর মান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$2\\tan\\alpha$",
+          "$2\\cot\\alpha$",
+          "$\\tan\\alpha$",
+          "$4\\tan\\alpha$"
+        ],
+        "correct_answer": "$2\\tan\\alpha$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $T = \\frac{2u\\sin\\alpha}{g}, R = \\frac{u^2\\sin 2\\alpha}{g}$। অতএব $\\frac{gT^2}{R} = \\frac{4u^2\\sin^2\\alpha / g}{2u^2\\sin\\alpha\\cos\\alpha / g} = 2\\tan\\alpha$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "a9f6d3cb-e627-4795-96d1-1570c2fcc667",
+        "question_text": "একটি বস্তু স্থিরাবস্থা থেকে সমত্বরণে যাত্রা করে $t_1, t_2, t_3$ সময়ে যথাক্রমে সমান তিনটি দূরত্ব অতিক্রম করলে $t_1 : t_2 : t_3$ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$1 : \\sqrt{2} : \\sqrt{3}$",
+          "$1 : (\\sqrt{2} - 1) : (\\sqrt{3} - \\sqrt{2})$",
+          "$1 : 2 : 3$",
+          "$1 : 3 : 5$"
+        ],
+        "correct_answer": "$1 : (\\sqrt{2} - 1) : (\\sqrt{3} - \\sqrt{2})$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: প্রথম $d, 2d, 3d$ দূরত্ব অতিক্রমে মোট সময় $\\propto 1, \\sqrt{2}, \\sqrt{3}$, তাই প্রতিটি সমান অংশের সময়ের অনুপাত $1 : (\\sqrt{2}-1) : (\\sqrt{3}-\\sqrt{2})$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "ad7f43cf-4448-4315-8182-5993aec345e8",
+        "question_text": "একটি খাড়া টাওয়ারের শীর্ষ থেকে একটি পাথরকে খাড়া নিচে $u$ বেগে নিক্ষেপ করলে তা $t_1$ সময়ে ভূমিতে পড়ে। একই বেগে খাড়া উপরে নিক্ষেপ করলে $t_2$ সময়ে ভূমিতে পড়ে। পাথরটিকে স্থিরাবস্থা থেকে ছেড়ে দিলে কত সময়ে ভূমিতে পড়বে?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{t_1 + t_2}{2}$",
+          "$\\sqrt{t_1 t_2}$",
+          "$\\frac{2t_1 t_2}{t_1 + t_2}$",
+          "$t_2 - t_1$"
+        ],
+        "correct_answer": "$\\sqrt{t_1 t_2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $h = ut_1 + \\frac{1}{2}gt_1^2$ এবং $h = -ut_2 + \\frac{1}{2}gt_2^2$। সমাধান করলে $h = \\frac{1}{2}gt_1 t_2 \\Rightarrow t = \\sqrt{t_1 t_2}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "b5603400-bfb7-4636-a025-6e3766d32563",
+        "question_text": "একটি পাথর $5\\text{ s}$-এ ভূমিতে পড়ে। পাথরটি প্রথম $2\\text{ s}$-এ যে দূরত্ব অতিক্রম করে, বাকি $3\\text{ s}$-এ কত গুণ দূরত্ব অতিক্রম করবে?",
+        "question_type": "mcq",
+        "options": [
+          "$5.25$ গুণ",
+          "$4.25$ গুণ",
+          "$6.25$ গুণ",
+          "$3.25$ গুণ"
+        ],
+        "correct_answer": "$5.25$ গুণ",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $h_1 = 2^2 = 4$ একক এবং $h_2 = 5^2 - 2^2 = 21$ একক। অনুপাত $\\frac{21}{4} = 5.25$ গুণ।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "b8b4d3dc-b979-4cc7-9ec7-2868065ae020",
+        "question_text": "একটি প্রাসের সর্বাধিক উচ্চতা $H_1$ ও $H_2$ যদি পূরক কোণের ($\\alpha$ ও $90^\\circ - \\alpha$) জন্য হয়, তবে পাল্লা $R$ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\sqrt{H_1 H_2}$",
+          "$2\\sqrt{H_1 H_2}$",
+          "$4\\sqrt{H_1 H_2}$",
+          "$H_1 + H_2$"
+        ],
+        "correct_answer": "$4\\sqrt{H_1 H_2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $H_1 H_2 = \\frac{u^4\\sin^2\\alpha\\cos^2\\alpha}{4g^2} = \\frac{R^2}{16} \\Rightarrow R = 4\\sqrt{H_1 H_2}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "b9ecd1a1-2c0f-4f3f-a22c-30ba350c1b5c",
+        "question_text": "পূরক কোণে নিক্ষিপ্ত একই বেগের দুটি প্রাসের সর্বাধিক উচ্চতা $H_1$ ও $H_2$ হলে $H_1 + H_2$ সমান কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u^2}{g}$",
+          "$\\frac{u^2}{2g}$",
+          "$\\frac{2u^2}{g}$",
+          "$\\frac{u^2}{4g}$"
+        ],
+        "correct_answer": "$\\frac{u^2}{2g}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $H_1 + H_2 = \\frac{u^2}{2g}(\\sin^2\\alpha + \\cos^2\\alpha) = \\frac{u^2}{2g}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "c183329e-080d-469a-aef9-dfe72e1f4fba",
+        "question_text": "একটি বস্তু $u$ বেগে অনুভূমিকের সাথে $\\alpha$ কোণে নিক্ষিপ্ত হলে এর গতিপথের শীর্ষবিন্দুতে বক্রতার ব্যাসার্ধ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{u^2}{g}$",
+          "$\\frac{u^2\\cos^2\\alpha}{g}$",
+          "$\\frac{u^2\\sin^2\\alpha}{g}$",
+          "$\\frac{u^2\\cos\\alpha}{g}$"
+        ],
+        "correct_answer": "$\\frac{u^2\\cos^2\\alpha}{g}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: শীর্ষবিন্দুতে বেগ $v = u\\cos\\alpha$ এবং অভিলম্ব ত্বরণ $g$, তাই বক্রতার ব্যাসার্ধ $r = \\frac{v^2}{g} = \\frac{u^2\\cos^2\\alpha}{g}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "dc34fbe1-aba3-4977-9598-44772b5bc49e",
+        "question_text": "দুটি কণা একই স্থান থেকে একই সময়ে একই বেগে যথাক্রমে $x$-অক্ষ ও $y$-অক্ষ বরাবর যাত্রা করে। $t$ সময় পর এদের মধ্যবর্তী দূরত্ব কত?",
+        "question_type": "mcq",
+        "options": [
+          "$ut$",
+          "$\\sqrt{2}ut$",
+          "$2ut$",
+          "$\\frac{u}{\\sqrt{2}}t$"
+        ],
+        "correct_answer": "$\\sqrt{2}ut$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $x = ut$ এবং $y = ut$ হওয়ায় দূরত্ব $= \\sqrt{(ut)^2 + (ut)^2} = \\sqrt{2}ut$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "de01daa3-72db-4379-b1f9-bab315e8aca2",
+        "question_text": "পূর্ববর্তী প্রশ্নে $T_1^2 + T_2^2$ সমান কত? ($T_1, T_2$ পূরক কোণের বিচরণকাল)",
+        "question_type": "mcq",
+        "options": [
+          "$\\frac{4u^2}{g^2}$",
+          "$\\frac{2u^2}{g^2}$",
+          "$\\frac{u^2}{g^2}$",
+          "$\\frac{8u^2}{g^2}$"
+        ],
+        "correct_answer": "$\\frac{4u^2}{g^2}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $T_1^2 + T_2^2 = \\frac{4u^2}{g^2}(\\sin^2\\alpha + \\cos^2\\alpha) = \\frac{4u^2}{g^2}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "de246637-01c6-47a0-ac46-cfa679e53d46",
+        "question_text": "কোনো বিন্দুতে একটি বস্তুর বেগ $(3\\hat{i} + 4\\hat{j})\\text{ m s}^{-1}$ এবং ত্বরণ $(0.4\\hat{i} + 0.3\\hat{j})\\text{ m s}^{-2}$ হলে $10\\text{ s}$ পর বস্তুটির দ্রুতি কত?",
+        "question_type": "mcq",
+        "options": [
+          "$7\\sqrt{2}\\text{ m s}^{-1}$",
+          "$10\\text{ m s}^{-1}$",
+          "$5\\sqrt{2}\\text{ m s}^{-1}$",
+          "$14\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$7\\sqrt{2}\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\vec{v} = \\vec{u} + \\vec{a}t = (3 + 4)\\hat{i} + (4 + 3)\\hat{j} = 7\\hat{i} + 7\\hat{j}$, তাই দ্রুতি $= 7\\sqrt{2}\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "dea10830-bf76-4867-b433-cfc9ddbe86bd",
+        "question_text": "একজন লোক $4\\text{ km h}^{-1}$ বেগে সোজা পথে হাঁটছে এবং বৃষ্টি খাড়া নিচের দিকে $4\\sqrt{3}\\text{ km h}^{-1}$ বেগে পড়ছে। বৃষ্টির ফোঁটা লোকটির গায়ে কত কোণে আঘাত করবে (উল্লম্বের সাথে)?",
+        "question_type": "mcq",
+        "options": [
+          "$30^\\circ$",
+          "$45^\\circ$",
+          "$60^\\circ$",
+          "$15^\\circ$"
+        ],
+        "correct_answer": "$30^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\tan\\theta = \\frac{4}{4\\sqrt{3}} = \\frac{1}{\\sqrt{3}} \\Rightarrow \\theta = 30^\\circ$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "e1b16ea8-a1f0-433b-8081-ed289e4c20a1",
+        "question_text": "একটি ট্রেন স্থিরাবস্থা থেকে $2\\text{ m s}^{-2}$ ত্বরণে যাত্রা শুরু করে এবং $10\\text{ s}$ পর ত্বরণ বন্ধ করে আরও $10\\text{ s}$ সমবেগে চলে। ট্রেনটির গড় বেগ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$10\\text{ m s}^{-1}$",
+          "$15\\text{ m s}^{-1}$",
+          "$20\\text{ m s}^{-1}$",
+          "$12\\text{ m s}^{-1}$"
+        ],
+        "correct_answer": "$15\\text{ m s}^{-1}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $s_1 = \\frac{1}{2}(2)(10)^2 = 100\\text{ m}$, $v = 20\\text{ m s}^{-1}$, $s_2 = 20 \\times 10 = 200\\text{ m}$। গড় বেগ $= \\frac{300}{20} = 15\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "e9586cc0-c92c-4784-97e0-dca69b653fec",
+        "question_text": "স্রোতের বেগ $u$ এবং নৌকার বেগ $v$। নদী সোজাসুজি পার হওয়ার জন্য কোন শর্তটি আবশ্যক?",
+        "question_type": "mcq",
+        "options": [
+          "$u > v$",
+          "$v > u$",
+          "$u = v$",
+          "$v = 0$"
+        ],
+        "correct_answer": "$v > u$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\cos\\alpha = -\\frac{u}{v}$-এর বাস্তব মানের জন্য অবশ্যই নৌকার বেগ স্রোতের বেগের চেয়ে বেশি ($v > u$) হতে হবে।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "ea6c12d4-ca00-4164-b331-4778332e7fc5",
+        "question_text": "একটি পাথরকে $u$ বেগে $\\alpha$ কোণে নিক্ষেপ করা হলো। নিক্ষেপণের $t$ সেকেন্ড পর বেগ ভূমির সাথে $\\theta$ কোণ উৎপন্ন করলে কোনটি সঠিক?",
+        "question_type": "mcq",
+        "options": [
+          "$\\tan\\theta = \\frac{u\\sin\\alpha - gt}{u\\cos\\alpha}$",
+          "$\\tan\\theta = \\frac{u\\cos\\alpha}{u\\sin\\alpha - gt}$",
+          "$\\tan\\theta = \\frac{u\\sin\\alpha + gt}{u\\cos\\alpha}$",
+          "$\\tan\\theta = \\frac{gt}{u\\cos\\alpha}$"
+        ],
+        "correct_answer": "$\\tan\\theta = \\frac{u\\sin\\alpha - gt}{u\\cos\\alpha}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $\\tan\\theta = \\frac{v_y}{v_x} = \\frac{u\\sin\\alpha - gt}{u\\cos\\alpha}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "f12be743-ed42-4367-b3a6-1254aeb2c017",
+        "question_text": "একটি বন্দুক থেকে অনুভূমিকভাবে $500\\text{ m s}^{-1}$ বেগে একটি গুলি ছোঁড়া হলো। $100\\text{ m}$ দূরে অবস্থিত লক্ষ্যে আঘাত করতে বন্দুকটিকে লক্ষ্যবস্তু থেকে কত উপরে তাক করতে হবে? ($g = 10\\text{ m s}^{-2}$)",
+        "question_type": "mcq",
+        "options": [
+          "$0.1\\text{ m}$",
+          "$0.2\\text{ m}$",
+          "$0.5\\text{ m}$",
+          "$1\\text{ m}$"
+        ],
+        "correct_answer": "$0.2\\text{ m}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: সময় $t = \\frac{100}{500} = 0.2\\text{ s}$। পতন $h = \\frac{1}{2}(10)(0.2)^2 = 0.2\\text{ m}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "f66756b6-630f-450d-9884-2167ac3b8251",
+        "question_text": "একটি প্রাসের গতিপথের সমীকরণ $y = \\sqrt{3}x - \\frac{g}{2}x^2$। প্রাসটির নিক্ষেপণ বেগ ও কোণ যথাক্রমে কত?",
+        "question_type": "mcq",
+        "options": [
+          "$2\\text{ m s}^{-1}, 60^\\circ$",
+          "$1\\text{ m s}^{-1}, 30^\\circ$",
+          "$4\\text{ m s}^{-1}, 60^\\circ$",
+          "$2\\text{ m s}^{-1}, 30^\\circ$"
+        ],
+        "correct_answer": "$2\\text{ m s}^{-1}, 60^\\circ$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $y = x\\tan\\alpha - \\frac{gx^2}{2u^2\\cos^2\\alpha}$-এর সাথে তুলনা করে $\\tan\\alpha = \\sqrt{3} \\Rightarrow \\alpha = 60^\\circ$ এবং $u^2\\cos^2 60^\\circ = 1 \\Rightarrow u(0.5) = 1 \\Rightarrow u = 2\\text{ m s}^{-1}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "f79265f8-0eb4-409a-9ea2-3ad6b749a537",
+        "question_text": "একটি বস্তু $u$ বেগে অনুভূমিকভাবে $h$ উচ্চতা থেকে নিক্ষিপ্ত হলে ভূমিতে আঘাত করার মুহূর্তে এর বেগ কত?",
+        "question_type": "mcq",
+        "options": [
+          "$\\sqrt{u^2 + 2gh}$",
+          "$u + \\sqrt{2gh}$",
+          "$\\sqrt{u^2 - 2gh}$",
+          "$u$"
+        ],
+        "correct_answer": "$\\sqrt{u^2 + 2gh}$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v_x = u$ এবং $v_y = \\sqrt{2gh}$, তাই মোট বেগ $v = \\sqrt{u^2 + 2gh}$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "f8540210-e97e-4891-b832-df664ccd9587",
+        "question_text": "একটি কণা $x = 4\\cos 2t$ এবং $y = 4\\sin 2t$ সমীকরণ অনুসারে চললে কণাটির দ্রুতি কত?",
+        "question_type": "mcq",
+        "options": [
+          "$2$ একক",
+          "$4$ একক",
+          "$8$ একক",
+          "$16$ একক"
+        ],
+        "correct_answer": "$8$ একক",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $v_x = -8\\sin 2t, v_y = 8\\cos 2t \\Rightarrow v = \\sqrt{v_x^2 + v_y^2} = 8$ একক।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
+      },
+      {
+        "id": "fb073df9-5f29-41b6-b1ba-6e84ad105d39",
+        "question_text": "দুটি প্রাসের নিক্ষেপণ বেগ সমান এবং কোণ যথাক্রমে $\\alpha$ ও $(90^\\circ - \\alpha)$। এদের বিচরণকাল $T_1$ ও $T_2$ হলে $T_1 T_2$ কিসের সমানুপাতিক?",
+        "question_type": "mcq",
+        "options": [
+          "$H$",
+          "$R$",
+          "$R^2$",
+          "$u$"
+        ],
+        "correct_answer": "$R$",
+        "marks": 1,
+        "explanation": "ব্যাখ্যা: $T_1 T_2 = \\frac{2u\\sin\\alpha}{g} \\cdot \\frac{2u\\cos\\alpha}{g} = \\frac{2}{g}\\left(\\frac{u^2\\sin 2\\alpha}{g}\\right) = \\frac{2R}{g} \\propto R$।",
+        "created_at": "2026-12-09T13:02:50.804293+00:00"
       }
     ]
   }
