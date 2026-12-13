@@ -22,6 +22,292 @@ const MathText = ({ text = "" }) => {
 
 const Icon = ({ children }) => <span className="nav-icon">{children}</span>;
 
+/* ── Default HSC Science Syllabus & Chapter Progress Helpers ───── */
+const SYLLABUS_STORAGE_KEY = "msa_syllabus_v1";
+
+const DEFAULT_SYLLABUS = [
+  {
+    id: "phy-1",
+    subject: "পদার্থবিজ্ঞান ১ম পত্র",
+    aliases: ["physics 1st paper", "physics 1st"],
+    chapters: [
+      { name: "ভৌত জগৎ ও পরিমাপ" },
+      { name: "ভেক্টর" },
+      { name: "গতিবিদ্যা" },
+      { name: "নিউটনিয়ান বলবিদ্যা" },
+      { name: "কাজ, শক্তি ও ক্ষমতা" },
+      { name: "মহাকর্ষ ও অভিকর্ষ" },
+      { name: "পদার্থের গাঠনিক ধর্ম" },
+      { name: "পর্যায়বৃত্ত গতি" },
+      { name: "তরঙ্গ" },
+      { name: "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব" }
+    ]
+  },
+  {
+    id: "phy-2",
+    subject: "পদার্থবিজ্ঞান ২য় পত্র",
+    aliases: ["physics 2nd paper", "physics 2nd"],
+    chapters: [
+      { name: "তাপগতিবিদ্যা" },
+      { name: "স্থির তড়িৎ" },
+      { name: "চল তড়িৎ" },
+      { name: "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব" },
+      { name: "তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ" },
+      { name: "জ্যামিতিক আলোকবিজ্ঞান" },
+      { name: "ভৌত আলোকবিজ্ঞান" },
+      { name: "আধুনিক পদার্থবিজ্ঞানের সূচনা" },
+      { name: "পরমাণুর মডেল এবং নিউক্লিয়ার পদার্থবিজ্ঞান" },
+      { name: "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স" },
+      { name: "জ্যোতির্বিজ্ঞান" }
+    ]
+  },
+  {
+    id: "hm-1",
+    subject: "উচ্চতর গণিত ১ম পত্র",
+    aliases: ["গণিত ১ম পত্র", "higher math 1st paper", "higher math 1st"],
+    chapters: [
+      { name: "ম্যাট্রিক্স ও নির্ণায়ক", keywords: ["ম্যাট্রিক্স", "নির্ণায়ক"] },
+      { name: "ভেক্টর" },
+      { name: "সরলরেখা" },
+      { name: "বৃত্ত" },
+      { name: "বিন্যাস ও সমাবেশ" },
+      { name: "ত্রিকোণমিতিক অনুপাত" },
+      { name: "সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত" },
+      { name: "ফাংশন ও ফাংশনের লেখচিত্র" },
+      { name: "অন্তরীকরণ" },
+      { name: "যোগজীকরণ" }
+    ]
+  },
+  {
+    id: "hm-2",
+    subject: "উচ্চতর গণিত ২য় পত্র",
+    aliases: ["গণিত ২য় পত্র", "higher math 2nd paper", "higher math 2nd"],
+    chapters: [
+      { name: "বাস্তব সংখ্যা ও অসমতা" },
+      { name: "যোগাশ্রয়ী প্রোগ্রাম" },
+      { name: "জটিল সংখ্যা" },
+      { name: "বহুপদী ও বহুপদী সমীকরণ" },
+      { name: "দ্বিপদী বিস্তৃতি" },
+      { name: "কনিকস" },
+      { name: "বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ" },
+      { name: "স্থিতিবিদ্যা" },
+      { name: "সমতলে বস্তুকণার গতি" },
+      { name: "বিস্তার পরিমাপ ও সম্ভাবনা" }
+    ]
+  },
+  {
+    id: "chem-1",
+    subject: "রসায়ন ১ম পত্র",
+    aliases: ["chemistry 1st paper", "chemistry 1st"],
+    chapters: [
+      { name: "ল্যাবরেটরির নিরাপদ ব্যবহার" },
+      { name: "গুণগত রসায়ন" },
+      { name: "মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন" },
+      { name: "রাসায়নিক পরিবর্তন" },
+      { name: "কর্মমুখী রসায়ন" }
+    ]
+  },
+  {
+    id: "chem-2",
+    subject: "রসায়ন ২য় পত্র",
+    aliases: ["chemistry 2nd paper", "chemistry 2nd"],
+    chapters: [
+      { name: "পরিবেশ রসায়ন" },
+      { name: "জৈব রসায়ন" },
+      { name: "পরিমাণগত রসায়ন" },
+      { name: "তড়িৎ রসায়ন" },
+      { name: "অর্থনৈতিক রসায়ন" }
+    ]
+  },
+  {
+    id: "ict",
+    subject: "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
+    aliases: ["ict", "তথ্য ও যোগাযোগ প্রযুক্তি"],
+    chapters: [
+      { name: "তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত" },
+      { name: "কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং" },
+      { name: "সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস" },
+      { name: "ওয়েব ডিজাইন পরিচিতি এবং HTML" },
+      { name: "প্রোগ্রামিং ভাষা" },
+      { name: "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম" }
+    ]
+  }
+];
+
+function loadStoredSyllabus() {
+  try {
+    const raw = localStorage.getItem(SYLLABUS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {}
+  return DEFAULT_SYLLABUS;
+}
+
+function normalizeSyllabusText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/অধ্যায়\s*[০-৯0-9a-zA-Z()]*\s*[:\-–.]*/g, "")
+    .replace(/chapter\s*[0-9a-zA-Z()]*\s*[:\-–.]*/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function subjectMatchesSyllabus(templateSubject, syllabusItem) {
+  const ts = String(templateSubject || "").trim().toLowerCase();
+  if (!ts) return false;
+  if (ts === syllabusItem.subject.trim().toLowerCase()) return true;
+  return (syllabusItem.aliases || []).some(a => ts === a.trim().toLowerCase());
+}
+
+function chapterMatchesSyllabus(templateChapter, chapterObj) {
+  const tcNorm = normalizeSyllabusText(templateChapter);
+  const chNorm = normalizeSyllabusText(chapterObj.name);
+  if (!tcNorm || !chNorm) return false;
+  if (tcNorm === chNorm || tcNorm.includes(chNorm) || chNorm.includes(tcNorm)) return true;
+  if (Array.isArray(chapterObj.keywords)) {
+    return chapterObj.keywords.some(kw => {
+      const kwNorm = normalizeSyllabusText(kw);
+      return kwNorm && tcNorm.includes(kwNorm);
+    });
+  }
+  return false;
+}
+
+function buildChapterProgressReport(syllabus, templates, includeArchived) {
+  const pool = (templates || []).filter(t => includeArchived || !t.is_archived);
+  const usedTemplateIds = new Set();
+
+  const subjects = syllabus.map(sub => {
+    const subjectTemplates = pool.filter(t => subjectMatchesSyllabus(t.subject, sub));
+    const chapters = (sub.chapters || []).map((ch, idx) => {
+      const matched = subjectTemplates.filter(t => chapterMatchesSyllabus(t.chapter_name, ch));
+      matched.forEach(t => usedTemplateIds.add(t.id));
+      const questionCount = matched.reduce((sum, t) => sum + Number(t.question_count || 0), 0);
+      const totalMarks = matched.reduce((sum, t) => sum + Number(t.question_marks || 0), 0);
+      return {
+        index: idx + 1,
+        name: ch.name,
+        isExtra: false,
+        questionCount,
+        totalMarks,
+        sets: matched,
+        isDone: questionCount > 0
+      };
+    });
+
+    // Include any templates in this subject that didn't match a predefined chapter
+    const extraTemplates = subjectTemplates.filter(t => !usedTemplateIds.has(t.id));
+    const extraByChapter = new Map();
+    extraTemplates.forEach(t => {
+      usedTemplateIds.add(t.id);
+      const chName = (t.chapter_name || "অন্যান্য").trim();
+      if (!extraByChapter.has(chName)) extraByChapter.set(chName, []);
+      extraByChapter.get(chName).push(t);
+    });
+    for (const [chName, sets] of extraByChapter.entries()) {
+      const questionCount = sets.reduce((sum, t) => sum + Number(t.question_count || 0), 0);
+      const totalMarks = sets.reduce((sum, t) => sum + Number(t.question_marks || 0), 0);
+      chapters.push({
+        index: chapters.length + 1,
+        name: chName,
+        isExtra: true,
+        questionCount,
+        totalMarks,
+        sets,
+        isDone: questionCount > 0
+      });
+    }
+
+    const totalChapters = chapters.length;
+    const completedChapters = chapters.filter(c => c.isDone).length;
+    const remainingChapters = totalChapters - completedChapters;
+    const totalQuestions = chapters.reduce((sum, c) => sum + c.questionCount, 0);
+    const totalSets = chapters.reduce((sum, c) => sum + c.sets.length, 0);
+    const progressPct = totalChapters > 0 ? Math.round((completedChapters / totalChapters) * 100) : 0;
+
+    return {
+      id: sub.id,
+      subject: sub.subject,
+      inSyllabus: true,
+      chapters,
+      totalChapters,
+      completedChapters,
+      remainingChapters,
+      totalQuestions,
+      totalSets,
+      progressPct
+    };
+  });
+
+  // Collect any templates whose subject is not in the syllabus at all
+  const unmatchedTemplates = pool.filter(t => !usedTemplateIds.has(t.id));
+  const unmatchedBySubject = new Map();
+  unmatchedTemplates.forEach(t => {
+    const subj = (t.subject || "অন্যান্য বিষয়").trim();
+    if (!unmatchedBySubject.has(subj)) unmatchedBySubject.set(subj, []);
+    unmatchedBySubject.get(subj).push(t);
+  });
+
+  for (const [subjName, subTemplates] of unmatchedBySubject.entries()) {
+    const byChapter = new Map();
+    subTemplates.forEach(t => {
+      const chName = (t.chapter_name || "অন্যান্য").trim();
+      if (!byChapter.has(chName)) byChapter.set(chName, []);
+      byChapter.get(chName).push(t);
+    });
+    const chapters = [];
+    let idx = 1;
+    for (const [chName, sets] of byChapter.entries()) {
+      const questionCount = sets.reduce((sum, t) => sum + Number(t.question_count || 0), 0);
+      const totalMarks = sets.reduce((sum, t) => sum + Number(t.question_marks || 0), 0);
+      chapters.push({
+        index: idx++,
+        name: chName,
+        isExtra: true,
+        questionCount,
+        totalMarks,
+        sets,
+        isDone: questionCount > 0
+      });
+    }
+    const totalChapters = chapters.length;
+    const completedChapters = chapters.filter(c => c.isDone).length;
+    subjects.push({
+      id: `other-${subjName}`,
+      subject: subjName,
+      inSyllabus: false,
+      chapters,
+      totalChapters,
+      completedChapters,
+      remainingChapters: totalChapters - completedChapters,
+      totalQuestions: chapters.reduce((sum, c) => sum + c.questionCount, 0),
+      totalSets: subTemplates.length,
+      progressPct: totalChapters > 0 ? Math.round((completedChapters / totalChapters) * 100) : 0
+    });
+  }
+
+  const totalSubjects = subjects.length;
+  const totalChapters = subjects.reduce((s, sub) => s + sub.totalChapters, 0);
+  const completedChapters = subjects.reduce((s, sub) => s + sub.completedChapters, 0);
+  const remainingChapters = subjects.reduce((s, sub) => s + sub.remainingChapters, 0);
+  const totalQuestions = subjects.reduce((s, sub) => s + sub.totalQuestions, 0);
+  const overallPct = totalChapters > 0 ? Math.round((completedChapters / totalChapters) * 100) : 0;
+
+  return {
+    subjects,
+    summary: {
+      totalSubjects,
+      totalChapters,
+      completedChapters,
+      remainingChapters,
+      totalQuestions,
+      overallPct
+    }
+  };
+}
+
 /* ── Live Examination Timer Component ───────────────────────────── */
 function ExamCountdownTimer({ startsAt, durationMinutes, onTimeUp }) {
   const durationMs = Number(durationMinutes || 30) * 60 * 1000;
@@ -275,6 +561,79 @@ function App() {
   const [templateChapterFilter, setTemplateChapterFilter] = useState("");
   const [showArchivedTemplates, setShowArchivedTemplates] = useState(false);
   const [templateFileUrls, setTemplateFileUrls] = useState({});
+
+  // Chapter Progress & Syllabus Tracker States
+  const [syllabus, setSyllabus] = useState(() => loadStoredSyllabus());
+  const [trackerSearch, setTrackerSearch] = useState("");
+  const [trackerSubjectFilter, setTrackerSubjectFilter] = useState("");
+  const [trackerStatusFilter, setTrackerStatusFilter] = useState("all"); // 'all' | 'completed' | 'remaining'
+  const [trackerIncludeArchived, setTrackerIncludeArchived] = useState(false);
+  const [trackerCollapsedSubjects, setTrackerCollapsedSubjects] = useState({});
+  const [showSyllabusModal, setShowSyllabusModal] = useState(false);
+  const [syllabusFormSubject, setSyllabusFormSubject] = useState("");
+  const [syllabusFormChapters, setSyllabusFormChapters] = useState("");
+
+  function updateSyllabus(next) {
+    setSyllabus(next);
+    try {
+      localStorage.setItem(SYLLABUS_STORAGE_KEY, JSON.stringify(next));
+    } catch {}
+  }
+
+  function handleSaveSyllabusEntry(e) {
+    e.preventDefault();
+    const subjName = syllabusFormSubject.trim();
+    const chLines = syllabusFormChapters
+      .split(/\n|,/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    if (!subjName || chLines.length === 0) return;
+
+    const existingIdx = syllabus.findIndex(s => s.subject.trim().toLowerCase() === subjName.toLowerCase());
+    let next;
+    if (existingIdx >= 0) {
+      next = syllabus.map((s, idx) => {
+        if (idx !== existingIdx) return s;
+        const existingNames = new Set(s.chapters.map(c => c.name.trim().toLowerCase()));
+        const added = chLines.filter(c => !existingNames.has(c.toLowerCase())).map(name => ({ name }));
+        return { ...s, chapters: [...s.chapters, ...added] };
+      });
+    } else {
+      next = [
+        ...syllabus,
+        {
+          id: `custom-${Date.now()}`,
+          subject: subjName,
+          aliases: [],
+          chapters: chLines.map(name => ({ name }))
+        }
+      ];
+    }
+    updateSyllabus(next);
+    setSyllabusFormSubject("");
+    setSyllabusFormChapters("");
+    setShowSyllabusModal(false);
+    notify("সিলেবাসে বিষয় ও অধ্যায় যুক্ত হয়েছে।");
+  }
+
+  function removeSyllabusSubject(subId) {
+    if (!confirm("এই বিষয়টি সিলেবাস ট্র্যাকার থেকে সরাতে চান? (প্রশ্ন ব্যাংকের সেট ডিলিট হবে না)")) return;
+    updateSyllabus(syllabus.filter(s => s.id !== subId));
+  }
+
+  function removeSyllabusChapter(subId, chapterName) {
+    updateSyllabus(
+      syllabus.map(s =>
+        s.id === subId ? { ...s, chapters: s.chapters.filter(c => c.name !== chapterName) } : s
+      )
+    );
+  }
+
+  function resetDefaultSyllabus() {
+    if (!confirm("ডিফল্ট HSC বিজ্ঞান সিলেবাস পুনরুদ্ধার করতে চান?")) return;
+    updateSyllabus(DEFAULT_SYLLABUS);
+    notify("ডিফল্ট সিলেবাস পুনরুদ্ধার হয়েছে।");
+  }
 
   // Question Paper PDF States
   const [paperHeading, setPaperHeading] = useState("MR. SIMPLE ACADEMY");
@@ -1112,6 +1471,7 @@ function App() {
     { id: "tuition", icon: "📅", label: "Tuition Tracker", bangla: "টিউশন হাজিরা" },
     { id: "payments", icon: "💰", label: "Tuition Fees", bangla: "বেতন ও আয়" },
     { id: "question-bank", icon: "📚", label: "Question Bank", bangla: "প্রশ্ন ব্যাংক", badge: templates.filter(t => !t.is_archived).length },
+    { id: "chapter-tracker", icon: "🎯", label: "Chapter Progress", bangla: "অধ্যায় ও প্রশ্ন ট্র্যাকার" },
     { id: "paper-pdf", icon: "🖨️", label: "Question Paper PDF", bangla: "প্রশ্নপত্র ও PDF" },
     { id: "schedule", icon: "⏰", label: "Schedule Exam", bangla: "পরীক্ষা শিডিউল" },
     { id: "scheduled", icon: "📋", label: "Scheduled Exams", bangla: "নির্ধারিত পরীক্ষা", badge: scheduled.length },
@@ -1999,6 +2359,13 @@ function App() {
                   <div>
                     <b>প্রশ্ন ব্যাংক</b>
                     <small>{templates.filter(t => !t.is_archived).length} টি সেট</small>
+                  </div>
+                </button>
+                <button className="quick-action-pill" onClick={() => setPage("chapter-tracker")}>
+                  <span>🎯</span>
+                  <div>
+                    <b>অধ্যায় ট্র্যাকার</b>
+                    <small>কোন অধ্যায় বাকি দেখুন</small>
                   </div>
                 </button>
                 <button className="quick-action-pill" onClick={() => setPage("paper-pdf")}>
@@ -2905,6 +3272,406 @@ function App() {
                     <div className="empty-state" style={{ marginTop: "12px" }}>এখনো কোনো বেতন রেকর্ড করা হয়নি।</div>
                   )}
                 </section>
+              </>
+            );
+          })()}
+
+          {/* ── CHAPTER PROGRESS & SYLLABUS TRACKER PAGE ── */}
+          {page === "chapter-tracker" && (() => {
+            const report = buildChapterProgressReport(syllabus, templates, trackerIncludeArchived);
+            const q = trackerSearch.trim().toLowerCase();
+
+            const filteredSubjects = report.subjects
+              .filter(sub => !trackerSubjectFilter || sub.subject === trackerSubjectFilter)
+              .map(sub => {
+                const subMatches = !q || sub.subject.toLowerCase().includes(q);
+                const visibleChapters = sub.chapters.filter(ch => {
+                  const matchesSearch = subMatches || ch.name.toLowerCase().includes(q);
+                  const matchesStatus =
+                    trackerStatusFilter === "all" ||
+                    (trackerStatusFilter === "completed" && ch.isDone) ||
+                    (trackerStatusFilter === "remaining" && !ch.isDone);
+                  return matchesSearch && matchesStatus;
+                });
+                return { ...sub, visibleChapters };
+              })
+              .filter(sub => sub.visibleChapters.length > 0);
+
+            const toggleSubjectCollapse = id => {
+              setTrackerCollapsedSubjects(prev => ({ ...prev, [id]: !prev[id] }));
+            };
+
+            const jumpToCreateForChapter = (subjectName, chapterName) => {
+              setTemplate({
+                title: `${subjectName} - ${chapterName}`,
+                subject: subjectName,
+                chapter_name: chapterName,
+                description: "",
+                total_marks: 10
+              });
+              setPage("question-bank");
+              notify(`"${subjectName} · ${chapterName}" এর জন্য নতুন সেট ফর্ম প্রস্তুত করা হয়েছে।`);
+            };
+
+            const jumpToOpenSet = templateId => {
+              openTemplate(templateId);
+              setPage("question-bank");
+            };
+
+            return (
+              <>
+                <div className="page-heading">
+                  <div>
+                    <h1>Chapter & Question Progress Tracker (অধ্যায় ও প্রশ্ন ট্র্যাকার)</h1>
+                    <p>কোন বিষয়ের কোন অধ্যায়ের কতগুলো প্রশ্ন তৈরি হয়েছে এবং কোন অধ্যায়গুলো এখনো বাকি আছে তা এক নজরে দেখুন।</p>
+                  </div>
+                  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                    <button
+                      type="button"
+                      className="btn outline small"
+                      onClick={resetDefaultSyllabus}
+                      title="ডিফল্ট HSC বিজ্ঞান সিলেবাস পুনরুদ্ধার করুন"
+                    >
+                      ↺ ডিফল্ট সিলেবাস
+                    </button>
+                    <button
+                      type="button"
+                      className="btn primary"
+                      onClick={() => {
+                        setSyllabusFormSubject("");
+                        setSyllabusFormChapters("");
+                        setShowSyllabusModal(true);
+                      }}
+                    >
+                      ＋ Subject / Chapter যোগ করুন
+                    </button>
+                  </div>
+                </div>
+
+                {/* Summary KPI Cards */}
+                <div className="tracker-kpi-grid">
+                  <div className="tracker-kpi-card">
+                    <span className="kpi-icon kpi-blue">📘</span>
+                    <div>
+                      <small>মোট বিষয় (Subjects)</small>
+                      <strong>{report.summary.totalSubjects} টি</strong>
+                    </div>
+                  </div>
+                  <div className="tracker-kpi-card">
+                    <span className="kpi-icon kpi-slate">📑</span>
+                    <div>
+                      <small>মোট অধ্যায় (Chapters)</small>
+                      <strong>{report.summary.totalChapters} টি</strong>
+                    </div>
+                  </div>
+                  <div className="tracker-kpi-card">
+                    <span className="kpi-icon kpi-green">✅</span>
+                    <div>
+                      <small>প্রশ্ন তৈরি হয়েছে</small>
+                      <strong style={{ color: "#15803d" }}>{report.summary.completedChapters} টি অধ্যায়</strong>
+                    </div>
+                  </div>
+                  <div className="tracker-kpi-card">
+                    <span className="kpi-icon kpi-amber">⏳</span>
+                    <div>
+                      <small>অধ্যায় বাকি আছে</small>
+                      <strong style={{ color: "#b45309" }}>{report.summary.remainingChapters} টি অধ্যায়</strong>
+                    </div>
+                  </div>
+                  <div className="tracker-kpi-card">
+                    <span className="kpi-icon kpi-purple">❓</span>
+                    <div>
+                      <small>মোট তৈরি প্রশ্ন</small>
+                      <strong style={{ color: "#4338ca" }}>{report.summary.totalQuestions} টি</strong>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Overall Progress Bar */}
+                <section className="card tracker-overall-card">
+                  <div className="tracker-overall-head">
+                    <div>
+                      <b>সামগ্রিক সিলেবাস অগ্রগতি (Overall Syllabus Coverage)</b>
+                      <small>
+                        {report.summary.totalChapters}টি অধ্যায়ের মধ্যে {report.summary.completedChapters}টি অধ্যায়ে প্রশ্ন তৈরি সম্পন্ন হয়েছে ({report.summary.remainingChapters}টি বাকি)
+                      </small>
+                    </div>
+                    <span className="tracker-pct-badge">{report.summary.overallPct}%</span>
+                  </div>
+                  <div className="tracker-progress-track">
+                    <div
+                      className="tracker-progress-fill"
+                      style={{ width: `${report.summary.overallPct}%` }}
+                    />
+                  </div>
+                </section>
+
+                {/* Filter & Search Toolbar */}
+                <section className="card tracker-toolbar-card">
+                  <div className="tracker-toolbar">
+                    <input
+                      type="text"
+                      className="tracker-search-input"
+                      value={trackerSearch}
+                      onChange={e => setTrackerSearch(e.target.value)}
+                      placeholder="🔍 বিষয় বা অধ্যায়ের নাম দিয়ে খুঁজুন..."
+                    />
+                    <select
+                      className="tracker-subject-select"
+                      value={trackerSubjectFilter}
+                      onChange={e => setTrackerSubjectFilter(e.target.value)}
+                    >
+                      <option value="">সকল বিষয় (All Subjects)</option>
+                      {report.subjects.map(s => (
+                        <option key={s.id} value={s.subject}>{s.subject}</option>
+                      ))}
+                    </select>
+                    <div className="tracker-status-tabs">
+                      <button
+                        type="button"
+                        className={`tab-btn ${trackerStatusFilter === "all" ? "active" : ""}`}
+                        onClick={() => setTrackerStatusFilter("all")}
+                      >
+                        সকল ({report.summary.totalChapters})
+                      </button>
+                      <button
+                        type="button"
+                        className={`tab-btn ${trackerStatusFilter === "completed" ? "active" : ""}`}
+                        onClick={() => setTrackerStatusFilter("completed")}
+                      >
+                        ✅ তৈরি হয়েছে ({report.summary.completedChapters})
+                      </button>
+                      <button
+                        type="button"
+                        className={`tab-btn ${trackerStatusFilter === "remaining" ? "active" : ""}`}
+                        onClick={() => setTrackerStatusFilter("remaining")}
+                      >
+                        ⏳ বাকি আছে ({report.summary.remainingChapters})
+                      </button>
+                    </div>
+                    <label className="tracker-archived-check">
+                      <input
+                        type="checkbox"
+                        checked={trackerIncludeArchived}
+                        onChange={e => setTrackerIncludeArchived(e.target.checked)}
+                      />
+                      Archived সেটসহ
+                    </label>
+                  </div>
+                </section>
+
+                {/* Subject-wise Chapter Breakdown */}
+                <div className="tracker-subject-list">
+                  {filteredSubjects.map(sub => {
+                    const isCollapsed = !!trackerCollapsedSubjects[sub.id];
+                    return (
+                      <section className="card tracker-subject-card" key={sub.id}>
+                        <div className="tracker-subject-header">
+                          <div
+                            className="tracker-subject-title-area"
+                            onClick={() => toggleSubjectCollapse(sub.id)}
+                          >
+                            <span className="tracker-collapse-caret">{isCollapsed ? "▶" : "▼"}</span>
+                            <div>
+                              <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                                <h2>{sub.subject}</h2>
+                                {!sub.inSyllabus && (
+                                  <span className="tracker-extra-badge">প্রশ্ন ব্যাংক থেকে প্রাপ্ত</span>
+                                )}
+                              </div>
+                              <small>
+                                মোট {sub.totalChapters}টি অধ্যায় · ✅ তৈরি: {sub.completedChapters} · ⏳ বাকি: {sub.remainingChapters} · ❓ মোট প্রশ্ন: {sub.totalQuestions}টি
+                              </small>
+                            </div>
+                          </div>
+
+                          <div className="tracker-subject-right">
+                            <div className="tracker-mini-progress">
+                              <div className="tracker-mini-labels">
+                                <span>{sub.completedChapters}/{sub.totalChapters} অধ্যায়</span>
+                                <b>{sub.progressPct}%</b>
+                              </div>
+                              <div className="tracker-progress-track small">
+                                <div
+                                  className={`tracker-progress-fill ${sub.progressPct === 100 ? "complete" : ""}`}
+                                  style={{ width: `${sub.progressPct}%` }}
+                                />
+                              </div>
+                            </div>
+                            {sub.inSyllabus && (
+                              <div className="tracker-subject-actions">
+                                <button
+                                  type="button"
+                                  className="btn outline small"
+                                  title="এই বিষয়ে নতুন অধ্যায় যোগ করুন"
+                                  onClick={() => {
+                                    setSyllabusFormSubject(sub.subject);
+                                    setSyllabusFormChapters("");
+                                    setShowSyllabusModal(true);
+                                  }}
+                                >
+                                  ＋ অধ্যায়
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn ghost small"
+                                  title="ট্র্যাকার থেকে বিষয়টি সরান"
+                                  onClick={() => removeSyllabusSubject(sub.id)}
+                                >
+                                  🗑️
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {!isCollapsed && (
+                          <div className="table-scroll" style={{ marginTop: "14px" }}>
+                            <table className="admin-table tracker-table">
+                              <thead>
+                                <tr>
+                                  <th style={{ width: "48px" }}>#</th>
+                                  <th>অধ্যায়ের নাম (Chapter)</th>
+                                  <th style={{ width: "135px" }}>স্ট্যাটাস</th>
+                                  <th style={{ width: "140px" }}>প্রশ্ন সংখ্যা</th>
+                                  <th>তৈরিকৃত সেটসমূহ (Question Sets)</th>
+                                  <th style={{ width: "155px", textAlign: "right" }}>অ্যাকশন</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {sub.visibleChapters.map(ch => (
+                                  <tr key={`${sub.id}-${ch.name}`} className={ch.isDone ? "tracker-row-done" : "tracker-row-pending"}>
+                                    <td style={{ color: "#64748b", fontWeight: 700 }}>{ch.index}</td>
+                                    <td>
+                                      <b style={{ fontSize: "13px", color: "#1e293b" }}>{ch.name}</b>
+                                      {ch.isExtra && (
+                                        <small style={{ color: "#64748b" }}>প্রশ্ন ব্যাংকে যুক্ত অতিরিক্ত অধ্যায়</small>
+                                      )}
+                                    </td>
+                                    <td>
+                                      {ch.isDone ? (
+                                        <span className="tracker-status-pill done">✅ তৈরি হয়েছে</span>
+                                      ) : (
+                                        <span className="tracker-status-pill pending">⏳ বাকি আছে</span>
+                                      )}
+                                    </td>
+                                    <td>
+                                      {ch.isDone ? (
+                                        <div>
+                                          <b style={{ color: "#15803d", fontSize: "14px" }}>{ch.questionCount} টি প্রশ্ন</b>
+                                          <small>{ch.sets.length}টি সেট · {ch.totalMarks} নম্বর</small>
+                                        </div>
+                                      ) : (
+                                        <span style={{ color: "#94a3b8", fontSize: "12px" }}>০ টি প্রশ্ন</span>
+                                      )}
+                                    </td>
+                                    <td>
+                                      {ch.sets.length > 0 ? (
+                                        <div className="tracker-set-chips">
+                                          {ch.sets.map(st => (
+                                            <button
+                                              type="button"
+                                              key={st.id}
+                                              className="tracker-set-chip"
+                                              title="প্রশ্ন এডিট করতে ক্লিক করুন"
+                                              onClick={() => jumpToOpenSet(st.id)}
+                                            >
+                                              <span>{st.title}</span>
+                                              <b>{st.question_count || 0}</b>
+                                            </button>
+                                          ))}
+                                        </div>
+                                      ) : (
+                                        <span style={{ color: "#cbd5e1", fontSize: "12px" }}>— এখনো কোনো সেট নেই —</span>
+                                      )}
+                                    </td>
+                                    <td style={{ textAlign: "right" }}>
+                                      <div style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}>
+                                        <button
+                                          type="button"
+                                          className={`btn small ${ch.isDone ? "outline" : "primary"}`}
+                                          onClick={() => jumpToCreateForChapter(sub.subject, ch.name)}
+                                        >
+                                          {ch.isDone ? "＋ আরও সেট" : "＋ প্রশ্ন তৈরি করুন"}
+                                        </button>
+                                        {sub.inSyllabus && !ch.isExtra && (
+                                          <button
+                                            type="button"
+                                            className="btn ghost small"
+                                            title="অধ্যায়টি তালিকা থেকে সরান"
+                                            onClick={() => removeSyllabusChapter(sub.id, ch.name)}
+                                          >
+                                            ✕
+                                          </button>
+                                        )}
+                                      </div>
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+                      </section>
+                    );
+                  })}
+
+                  {filteredSubjects.length === 0 && (
+                    <div className="card empty-state">
+                      কোনো বিষয় বা অধ্যায় পাওয়া যায়নি। ফিল্টার পরিবর্তন করে দেখুন অথবা নতুন Subject / Chapter যোগ করুন।
+                    </div>
+                  )}
+                </div>
+
+                {/* Add Subject / Chapter Modal */}
+                {showSyllabusModal && (
+                  <div className="modal-overlay">
+                    <div className="modal-card">
+                      <div className="section-head">
+                        <div>
+                          <h2>সিলেবাসে Subject / Chapter যোগ করুন</h2>
+                          <p>নতুন বিষয় তৈরি করুন অথবা বিদ্যমান বিষয়ে একাধিক অধ্যায় যোগ করুন।</p>
+                        </div>
+                        <button className="text-btn" onClick={() => setShowSyllabusModal(false)}>✕</button>
+                      </div>
+                      <form className="form-stack" onSubmit={handleSaveSyllabusEntry}>
+                        <label>বিষয়ের নাম (Subject Name) *</label>
+                        <input
+                          required
+                          list="tracker-existing-subjects"
+                          value={syllabusFormSubject}
+                          onChange={e => setSyllabusFormSubject(e.target.value)}
+                          placeholder="যেমন: জীববিজ্ঞান ১ম পত্র বা Physics 1st Paper"
+                        />
+                        <datalist id="tracker-existing-subjects">
+                          {syllabus.map(s => (
+                            <option key={s.id} value={s.subject} />
+                          ))}
+                        </datalist>
+
+                        <label style={{ marginTop: "8px" }}>
+                          অধ্যায়ের তালিকা (প্রতি লাইনে বা কমা দিয়ে আলাদা করে লিখুন) *
+                        </label>
+                        <textarea
+                          required
+                          rows="5"
+                          value={syllabusFormChapters}
+                          onChange={e => setSyllabusFormChapters(e.target.value)}
+                          placeholder={"যেমন:\nকোষ ও এর গঠন\nকোষ বিভাজন\nঅণুজীব"}
+                        />
+                        <small style={{ color: "#64748b", fontSize: "11px" }}>
+                          টিপস: প্রশ্ন ব্যাংকের সেটে যে Subject ও Chapter নাম ব্যবহার করেন, এখানেও একই নাম দিলে স্বয়ংক্রিয়ভাবে ম্যাচ হয়ে যাবে।
+                        </small>
+                        <div style={{ display: "flex", gap: "10px", marginTop: "14px" }}>
+                          <button className="btn primary full">সংরক্ষণ করুন</button>
+                          <button type="button" className="btn ghost" onClick={() => setShowSyllabusModal(false)}>
+                            বাতিল
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                )}
               </>
             );
           })()}
