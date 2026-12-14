@@ -746,3 +746,10 @@
 .practice-correct-line .math-text{margin:0}
 .practice-explanation-line{margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;color:#334155}
 .practice-explanation-line .math-text{margin:4px 0 0}
+
+/* ── Scrollable Admin Sidebar ───────────────────────────────────── */
+.sidebar{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3b5580 transparent}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:#3b5580;border-radius:999px}
+.sidebar .side-bottom{padding-top:14px}
