@@ -545,6 +545,21 @@ function App() {
   const [paymentMonthFilter, setPaymentMonthFilter] = useState(() => new Date().toISOString().slice(0, 7));
   const [paymentStudentFilter, setPaymentStudentFilter] = useState("");
 
+  // Admin Practice Access Control States
+  const [practiceAccessList, setPracticeAccessList] = useState([]);
+  const [practiceStudentId, setPracticeStudentId] = useState("");
+  const [practiceSelectedTemplateIds, setPracticeSelectedTemplateIds] = useState([]);
+  const [practiceSubjectFilter, setPracticeSubjectFilter] = useState("");
+  const [practiceChapterFilter, setPracticeChapterFilter] = useState("");
+  const [practiceSaving, setPracticeSaving] = useState(false);
+
+  // Student Practice MCQ States
+  const [practiceSets, setPracticeSets] = useState([]);
+  const [practiceFilterSubject, setPracticeFilterSubject] = useState("");
+  const [practiceActiveSet, setPracticeActiveSet] = useState(null);
+  const [practiceAnswers, setPracticeAnswers] = useState({});
+  const [practiceLoading, setPracticeLoading] = useState(false);
+
   // Question Bank States
   const [template, setTemplate] = useState({ title: "", subject: "", chapter_name: "", description: "", total_marks: 10 });
   const [activeTemplate, setActiveTemplate] = useState(null);
@@ -759,12 +774,16 @@ function App() {
       setStudent({ ...d.student, exams: d.exams || [] });
       setSubmittingExams(d.submitting_exams || []);
       setStudentCode(cleanCode);
-      const [resList, tsList] = await Promise.all([
+      const [resList, tsList, prList] = await Promise.all([
         rpc("student_my_results", { p_code: cleanCode }),
-        rpc("student_my_tuition_sessions", { p_code: cleanCode }).catch(() => [])
+        rpc("student_my_tuition_sessions", { p_code: cleanCode }).catch(() => []),
+        rpc("student_list_practice_sets", { p_code: cleanCode }).catch(() => [])
       ]);
       setResults(resList || []);
       setTuitionSessions(tsList || []);
+      setPracticeSets(prList || []);
+      setPracticeActiveSet(null);
+      setPracticeAnswers({});
       if (!rememberCode) setCode("");
     } catch (x) {
       setError(x.message);
@@ -794,13 +813,14 @@ function App() {
 
   async function loadAdmin() {
     try {
-      const [s, t, e, a, ts, tp] = await Promise.all([
+      const [s, t, e, a, ts, tp, pa] = await Promise.all([
         rpc("admin_list_students"),
         rpc("admin_list_templates"),
         rpc("admin_list_exams"),
         rpc("admin_list_attempts"),
         rpc("admin_list_tuition_sessions").catch(() => []),
-        rpc("admin_list_tuition_payments").catch(() => [])
+        rpc("admin_list_tuition_payments").catch(() => []),
+        rpc("admin_list_practice_access").catch(() => [])
       ]);
       setStudents(s || []);
       setTemplates(t || []);
@@ -808,6 +828,7 @@ function App() {
       setAttempts(a || []);
       setAdminTuitionSessions(ts || []);
       setAdminPayments(tp || []);
+      setPracticeAccessList(pa || []);
     } catch (x) {
       setError(x.message);
     }
@@ -831,13 +852,90 @@ function App() {
         setStudent({ ...d.student, exams: d.exams || [] });
         setSubmittingExams(d.submitting_exams || []);
       }
-      const [resList, tsList] = await Promise.all([
+      const [resList, tsList, prList] = await Promise.all([
         rpc("student_my_results", { p_code: studentCode }),
-        rpc("student_my_tuition_sessions", { p_code: studentCode }).catch(() => [])
+        rpc("student_my_tuition_sessions", { p_code: studentCode }).catch(() => []),
+        rpc("student_list_practice_sets", { p_code: studentCode }).catch(() => [])
       ]);
       setResults(resList || []);
       setTuitionSessions(tsList || []);
+      setPracticeSets(prList || []);
     } catch {}
+  }
+
+  // ── Admin: Practice MCQ Access Control Handlers ──
+  function selectPracticeStudent(sid) {
+    setPracticeStudentId(sid);
+    if (!sid) {
+      setPracticeSelectedTemplateIds([]);
+      return;
+    }
+    const assigned = practiceAccessList.filter(x => x.student_id === sid).map(x => x.template_id);
+    setPracticeSelectedTemplateIds(assigned);
+  }
+
+  function togglePracticeTemplate(tid) {
+    setPracticeSelectedTemplateIds(prev =>
+      prev.includes(tid) ? prev.filter(id => id !== tid) : [...prev, tid]
+    );
+  }
+
+  async function saveStudentPracticeAccess() {
+    if (!practiceStudentId) return;
+    setPracticeSaving(true);
+    setError("");
+    try {
+      await rpc("admin_set_student_practice_access", {
+        p_student_id: practiceStudentId,
+        p_template_ids: practiceSelectedTemplateIds
+      });
+      await loadAdmin();
+      notify("শিক্ষার্থীর Practice MCQ অনুমতি সংরক্ষণ করা হয়েছে!");
+    } catch (x) {
+      setError(x.message);
+    } finally {
+      setPracticeSaving(false);
+    }
+  }
+
+  async function bulkGrantPracticeToAll(templateIds) {
+    if (!students.length || !templateIds.length) return;
+    setPracticeSaving(true);
+    setError("");
+    try {
+      await rpc("admin_bulk_grant_practice_access", {
+        p_student_ids: students.map(s => s.id),
+        p_template_ids: templateIds
+      });
+      await loadAdmin();
+      if (practiceStudentId) {
+        setPracticeSelectedTemplateIds(prev => [...new Set([...prev, ...templateIds])]);
+      }
+      notify(`সকল শিক্ষার্থীকে (${students.length} জন) প্র্যাকটিস অনুমতি দেওয়া হয়েছে!`);
+    } catch (x) {
+      setError(x.message);
+    } finally {
+      setPracticeSaving(false);
+    }
+  }
+
+  // ── Student: Practice MCQ Runner Handlers ──
+  async function startPracticeSet(templateId) {
+    setPracticeLoading(true);
+    setError("");
+    try {
+      const d = await rpc("student_get_practice_questions", {
+        p_code: studentCode,
+        p_template_id: templateId
+      });
+      if (!d?.success) throw Error("প্রশ্ন লোড করা যায়নি");
+      setPracticeActiveSet({ template: d.template, questions: d.questions || [] });
+      setPracticeAnswers({});
+    } catch (x) {
+      setError(x.message);
+    } finally {
+      setPracticeLoading(false);
+    }
   }
 
   // ── Admin: Tuition Tracker Handlers ──
@@ -1472,6 +1570,7 @@ function App() {
     { id: "payments", icon: "💰", label: "Tuition Fees", bangla: "বেতন ও আয়" },
     { id: "question-bank", icon: "📚", label: "Question Bank", bangla: "প্রশ্ন ব্যাংক", badge: templates.filter(t => !t.is_archived).length },
     { id: "chapter-tracker", icon: "🎯", label: "Chapter Progress", bangla: "অধ্যায় ও প্রশ্ন ট্র্যাকার" },
+    { id: "practice-access", icon: "🧠", label: "Practice Control", bangla: "প্র্যাকটিস কন্ট্রোল" },
     { id: "paper-pdf", icon: "🖨️", label: "Question Paper PDF", bangla: "প্রশ্নপত্র ও PDF" },
     { id: "schedule", icon: "⏰", label: "Schedule Exam", bangla: "পরীক্ষা শিডিউল" },
     { id: "scheduled", icon: "📋", label: "Scheduled Exams", bangla: "নির্ধারিত পরীক্ষা", badge: scheduled.length },
@@ -1749,6 +1848,10 @@ function App() {
                 <small>📖 Tuition Class</small>
                 <b>{thisMonthCount} / {monthlyTarget} দিন</b>
               </div>
+              <div className={`quick-stat-box stat-indigo ${studentTab === "practice" ? "active" : ""}`} onClick={() => setStudentTab("practice")}>
+                <small>🧠 Practice MCQ</small>
+                <b>{practiceSets.length} টি সেট</b>
+              </div>
             </div>
           </div>
 
@@ -1764,6 +1867,9 @@ function App() {
             </button>
             <button className={`tab-btn ${studentTab === "tuition" ? "active" : ""}`} onClick={() => setStudentTab("tuition")}>
               📖 Tuition Class <span className="tab-badge">{thisMonthCount}/{monthlyTarget}</span>
+            </button>
+            <button className={`tab-btn ${studentTab === "practice" ? "active" : ""}`} onClick={() => setStudentTab("practice")}>
+              🧠 Practice MCQ <span className="tab-badge">{practiceSets.length}</span>
             </button>
           </div>
 
@@ -2024,6 +2130,194 @@ function App() {
               </div>
             </div>
           )}
+
+          {/* ── Section 5: Practice MCQ ── */}
+          {studentTab === "practice" && (() => {
+            const practiceSubjects = [...new Set(practiceSets.map(s => s.subject).filter(Boolean))].sort();
+            const visiblePracticeSets = practiceSets.filter(
+              s => !practiceFilterSubject || s.subject === practiceFilterSubject
+            );
+
+            if (practiceActiveSet) {
+              const qs = practiceActiveSet.questions || [];
+              const answeredIds = Object.keys(practiceAnswers);
+              const correctCount = qs.filter(
+                q => practiceAnswers[q.id] && practiceAnswers[q.id] === q.correct_answer
+              ).length;
+              const wrongCount = answeredIds.length - correctCount;
+
+              return (
+                <div>
+                  <div className="practice-runner-bar card">
+                    <div>
+                      <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "4px" }}>
+                        <span className="subject-tag">{practiceActiveSet.template.subject}</span>
+                        <span className="chapter-tag">{practiceActiveSet.template.chapter_name}</span>
+                      </div>
+                      <h2 style={{ margin: 0, fontSize: "18px", color: "#19365f" }}>
+                        {practiceActiveSet.template.title}
+                      </h2>
+                    </div>
+                    <div className="practice-runner-stats">
+                      <span className="practice-stat-pill green">✓ সঠিক: {correctCount}</span>
+                      <span className="practice-stat-pill red">✕ ভুল: {wrongCount}</span>
+                      <span className="practice-stat-pill blue">
+                        উত্তর: {answeredIds.length} / {qs.length}
+                      </span>
+                    </div>
+                    <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                      <button
+                        type="button"
+                        className="btn outline small"
+                        onClick={() => setPracticeAnswers({})}
+                      >
+                        🔄 আবার শুরু (Reset)
+                      </button>
+                      <button
+                        type="button"
+                        className="btn ghost small"
+                        onClick={() => {
+                          setPracticeActiveSet(null);
+                          setPracticeAnswers({});
+                        }}
+                      >
+                        ← সেট তালিকায় ফিরুন
+                      </button>
+                    </div>
+                  </div>
+
+                  {qs.length === 0 ? (
+                    <div className="empty-state">এই সেটে কোনো MCQ প্রশ্ন নেই।</div>
+                  ) : (
+                    <div className="practice-q-list">
+                      {qs.map((q, idx) => {
+                        const picked = practiceAnswers[q.id];
+                        const isAnswered = picked !== undefined;
+                        const isCorrect = picked === q.correct_answer;
+
+                        return (
+                          <section className="card practice-q-card" key={q.id}>
+                            <div className="practice-q-top">
+                              <small>QUESTION {idx + 1} OF {qs.length}</small>
+                              {isAnswered && (
+                                <span className={`tracker-status-pill ${isCorrect ? "done" : "pending"}`}>
+                                  {isCorrect ? "✓ সঠিক উত্তর!" : "✕ ভুল উত্তর"}
+                                </span>
+                              )}
+                            </div>
+                            <MathText text={q.question_text} />
+
+                            <div className="practice-options">
+                              {(q.options || []).map((opt, oi) => {
+                                const isThisPicked = picked === opt;
+                                const isThisCorrect = opt === q.correct_answer;
+                                let cls = "practice-option-btn";
+                                if (isAnswered) {
+                                  if (isThisCorrect) cls += " correct";
+                                  else if (isThisPicked) cls += " wrong";
+                                  else cls += " dimmed";
+                                }
+                                return (
+                                  <button
+                                    type="button"
+                                    key={oi}
+                                    disabled={isAnswered}
+                                    className={cls}
+                                    onClick={() =>
+                                      setPracticeAnswers(prev => ({ ...prev, [q.id]: opt }))
+                                    }
+                                  >
+                                    <span className="opt-letter">{String.fromCharCode(65 + oi)}</span>
+                                    <span className="opt-content">
+                                      <MathText text={opt} />
+                                    </span>
+                                    {isAnswered && isThisCorrect && <span className="opt-mark">✓</span>}
+                                    {isAnswered && isThisPicked && !isThisCorrect && <span className="opt-mark">✕</span>}
+                                  </button>
+                                );
+                              })}
+                            </div>
+
+                            {isAnswered && (
+                              <div className="practice-feedback-box">
+                                <div className="practice-correct-line">
+                                  <b>সঠিক উত্তর:</b> <MathText text={q.correct_answer || "—"} />
+                                </div>
+                                {q.explanation && (
+                                  <div className="practice-explanation-line">
+                                    <b>💡 ব্যাখ্যা:</b>
+                                    <MathText text={q.explanation} />
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </section>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return (
+              <div>
+                <div className="student-section-heading">
+                  <div>
+                    <h2>Practice MCQ (নিজে নিজে অনুশীলন)</h2>
+                    <p>বিষয় ও অধ্যায় বেছে নিয়ে MCQ প্র্যাকটিস করো — উত্তর দেওয়ার সাথে সাথেই সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবে।</p>
+                  </div>
+                  {practiceSubjects.length > 0 && (
+                    <select
+                      value={practiceFilterSubject}
+                      onChange={e => setPracticeFilterSubject(e.target.value)}
+                      style={{ width: "auto", minWidth: "200px", padding: "8px 12px", fontSize: "13px" }}
+                    >
+                      <option value="">সকল বিষয় (All Subjects)</option>
+                      {practiceSubjects.map(sub => (
+                        <option key={sub} value={sub}>{sub}</option>
+                      ))}
+                    </select>
+                  )}
+                </div>
+
+                {practiceSets.length === 0 ? (
+                  <div className="empty-state">
+                    তোমার জন্য এখনো কোনো Practice MCQ অধ্যায় অনুমোদিত হয়নি। শিক্ষক অনুমোদন দিলে এখানে দেখতে পাবে।
+                  </div>
+                ) : visiblePracticeSets.length === 0 ? (
+                  <div className="empty-state">এই বিষয়ে কোনো Practice MCQ সেট পাওয়া যায়নি।</div>
+                ) : (
+                  <div className="card-grid">
+                    {visiblePracticeSets.map(ps => (
+                      <article className="modern-exam-card" key={ps.id}>
+                        <div>
+                          <div className="exam-card-header">
+                            <span className="subject-tag">{ps.subject}</span>
+                            <span className="chapter-tag">{ps.chapter_name}</span>
+                          </div>
+                          <h3 style={{ margin: "10px 0 6px", fontSize: "16px", color: "#19365f" }}>
+                            {ps.title}
+                          </h3>
+                          <p style={{ margin: "0 0 12px", color: "#687a93", fontSize: "13px" }}>
+                            মোট {ps.mcq_count} টি MCQ প্রশ্ন {ps.description ? `· ${ps.description}` : ""}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn primary full"
+                          disabled={practiceLoading}
+                          onClick={() => startPracticeSet(ps.id)}
+                        >
+                          {practiceLoading ? "লোড হচ্ছে..." : "🧠 প্র্যাকটিস শুরু করো →"}
+                        </button>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {error && (
             <div className="error-banner" style={{ marginTop: "20px" }}>
@@ -3653,6 +3947,235 @@ function App() {
                     </div>
                   </div>
                 )}
+              </>
+            );
+          })()}
+
+          {/* ── PRACTICE MCQ ACCESS CONTROL PAGE ── */}
+          {page === "practice-access" && (() => {
+            const activeSets = templates.filter(t => !t.is_archived);
+            const subjects = [...new Set(activeSets.map(t => t.subject).filter(Boolean))].sort();
+            const chapters = [...new Set(
+              activeSets
+                .filter(t => !practiceSubjectFilter || t.subject === practiceSubjectFilter)
+                .map(t => t.chapter_name || "অন্যান্য")
+            )].sort();
+
+            const filteredSets = activeSets.filter(t =>
+              (!practiceSubjectFilter || t.subject === practiceSubjectFilter) &&
+              (!practiceChapterFilter || (t.chapter_name || "অন্যান্য") === practiceChapterFilter)
+            );
+
+            // Group filtered sets by Subject -> Chapter
+            const groupedByChapter = new Map();
+            filteredSets.forEach(t => {
+              const key = `${t.subject || "সাধারণ"}|||${t.chapter_name || "অন্যান্য"}`;
+              if (!groupedByChapter.has(key)) groupedByChapter.set(key, []);
+              groupedByChapter.get(key).push(t);
+            });
+
+            const selectedStudent = students.find(s => s.id === practiceStudentId);
+
+            return (
+              <>
+                <div className="page-heading">
+                  <div>
+                    <h1>Practice MCQ Control (প্র্যাকটিস কন্ট্রোল)</h1>
+                    <p>কোন শিক্ষার্থী কোন বিষয় ও অধ্যায়ের MCQ নিজে নিজে প্র্যাকটিস করতে পারবে তা এখান থেকে নিয়ন্ত্রণ করুন।</p>
+                  </div>
+                  <div className="stat-counter-badge">
+                    মোট অনুমোদিত সেট: <b>{practiceAccessList.length} টি</b>
+                  </div>
+                </div>
+
+                <div className="dashboard-columns">
+                  {/* Left: Student Selector */}
+                  <section className="card">
+                    <div className="section-head">
+                      <div>
+                        <h2>১. শিক্ষার্থী নির্বাচন করুন</h2>
+                        <p>যার প্র্যাকটিস অনুমতি পরিবর্তন করতে চান তাকে সিলেক্ট করুন</p>
+                      </div>
+                      <span className="count-pill">{students.length} জন</span>
+                    </div>
+
+                    <div className="student-scroll-list" style={{ maxHeight: "520px" }}>
+                      {students.map(s => {
+                        const allowedCount = practiceAccessList.filter(x => x.student_id === s.id).length;
+                        const isSelected = practiceStudentId === s.id;
+                        return (
+                          <div
+                            key={s.id}
+                            className={`student-item-card practice-student-row ${isSelected ? "selected" : ""}`}
+                            onClick={() => selectPracticeStudent(s.id)}
+                          >
+                            <div className="avatar">{(s.name || "S")[0]}</div>
+                            <div className="student-card-details">
+                              <b>{s.name}</b>
+                              <small>
+                                {s.class_name || "সাধারণ"} · Roll: {s.roll_no || "—"}
+                              </small>
+                            </div>
+                            <span className={`count-pill ${allowedCount > 0 ? "active-pill" : ""}`}>
+                              {allowedCount} টি সেট
+                            </span>
+                          </div>
+                        );
+                      })}
+                      {students.length === 0 && (
+                        <div className="empty-state">কোনো শিক্ষার্থী পাওয়া যায়নি।</div>
+                      )}
+                    </div>
+                  </section>
+
+                  {/* Right: Chapter & Set Permissions */}
+                  <section className="card">
+                    <div className="section-head">
+                      <div>
+                        <h2>
+                          ২. অধ্যায় ও সেট অনুমতি {selectedStudent ? `— ${selectedStudent.name}` : ""}
+                        </h2>
+                        <p>
+                          {selectedStudent
+                            ? "নিচ থেকে অধ্যায় বা সেটগুলোতে টিক দিয়ে সংরক্ষণ করুন"
+                            : "বাম পাশ থেকে প্রথমে একজন শিক্ষার্থী নির্বাচন করুন"}
+                        </p>
+                      </div>
+                      {selectedStudent && (
+                        <button
+                          type="button"
+                          className="btn primary small"
+                          disabled={practiceSaving}
+                          onClick={saveStudentPracticeAccess}
+                        >
+                          {practiceSaving ? "সংরক্ষণ হচ্ছে..." : "💾 সংরক্ষণ করুন"}
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Subject & Chapter Filters */}
+                    <div className="admin-filter-bar" style={{ marginBottom: "14px" }}>
+                      <select
+                        value={practiceSubjectFilter}
+                        onChange={e => {
+                          setPracticeSubjectFilter(e.target.value);
+                          setPracticeChapterFilter("");
+                        }}
+                      >
+                        <option value="">সকল Subject</option>
+                        {subjects.map(sub => (
+                          <option key={sub} value={sub}>{sub}</option>
+                        ))}
+                      </select>
+                      <select
+                        value={practiceChapterFilter}
+                        onChange={e => setPracticeChapterFilter(e.target.value)}
+                      >
+                        <option value="">সকল Chapter</option>
+                        {chapters.map(ch => (
+                          <option key={ch} value={ch}>{ch}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {selectedStudent && filteredSets.length > 0 && (
+                      <div className="practice-bulk-bar">
+                        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                          <button
+                            type="button"
+                            className="btn outline small"
+                            onClick={() =>
+                              setPracticeSelectedTemplateIds(prev => [
+                                ...new Set([...prev, ...filteredSets.map(t => t.id)])
+                              ])
+                            }
+                          >
+                            ☑ ফিল্টারকৃত সব সিলেক্ট
+                          </button>
+                          <button
+                            type="button"
+                            className="btn ghost small"
+                            onClick={() => {
+                              const ids = new Set(filteredSets.map(t => t.id));
+                              setPracticeSelectedTemplateIds(prev => prev.filter(id => !ids.has(id)));
+                            }}
+                          >
+                            ☐ ফিল্টারকৃত সব বাতিল
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn outline small"
+                          disabled={practiceSaving}
+                          onClick={() => bulkGrantPracticeToAll(filteredSets.map(t => t.id))}
+                          title="ফিল্টারকৃত সেটগুলো সকল শিক্ষার্থীকে অনুমোদন দিন"
+                        >
+                          👥 সকল শিক্ষার্থীকে দিন
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="practice-chapter-list">
+                      {[...groupedByChapter.entries()].map(([key, sets]) => {
+                        const [subName, chName] = key.split("|||");
+                        const allChecked = sets.every(st => practiceSelectedTemplateIds.includes(st.id));
+                        return (
+                          <div className="practice-chapter-box" key={key}>
+                            <div className="practice-chapter-head">
+                              <div>
+                                <span className="subject-tag">{subName}</span>
+                                <b style={{ marginLeft: "8px", fontSize: "13px", color: "#1e293b" }}>{chName}</b>
+                              </div>
+                              {selectedStudent && (
+                                <button
+                                  type="button"
+                                  className="text-btn"
+                                  style={{ padding: "2px 6px", fontSize: "11px" }}
+                                  onClick={() => {
+                                    const ids = sets.map(st => st.id);
+                                    if (allChecked) {
+                                      setPracticeSelectedTemplateIds(prev => prev.filter(id => !ids.includes(id)));
+                                    } else {
+                                      setPracticeSelectedTemplateIds(prev => [...new Set([...prev, ...ids])]);
+                                    }
+                                  }}
+                                >
+                                  {allChecked ? "অধ্যায় বাতিল" : "পুরো অধ্যায় দিন"}
+                                </button>
+                              )}
+                            </div>
+
+                            <div className="practice-set-checks">
+                              {sets.map(st => {
+                                const checked = practiceSelectedTemplateIds.includes(st.id);
+                                return (
+                                  <label
+                                    key={st.id}
+                                    className={`practice-set-check ${checked ? "checked" : ""}`}
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      disabled={!selectedStudent}
+                                      checked={checked}
+                                      onChange={() => togglePracticeTemplate(st.id)}
+                                    />
+                                    <div style={{ flex: 1, minWidth: 0 }}>
+                                      <b>{st.title}</b>
+                                      <small>{st.question_count || 0}টি প্রশ্ন</small>
+                                    </div>
+                                  </label>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        );
+                      })}
+                      {filteredSets.length === 0 && (
+                        <div className="empty-state">এই ফিল্টারে কোনো প্রশ্ন সেট পাওয়া যায়নি।</div>
+                      )}
+                    </div>
+                  </section>
+                </div>
               </>
             );
           })()}

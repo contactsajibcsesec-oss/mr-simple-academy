@@ -688,3 +688,61 @@
   .minimal-intro h1{font-size:21px}
   .portal-card.minimal-card{padding:22px 18px}
 }
+
+/* ── Practice MCQ & Admin Practice Control ──────────────────────── */
+.quick-stat-box.stat-indigo{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+.quick-stat-box.stat-indigo.active{box-shadow:0 0 0 2px #4f46e5}
+
+.practice-student-row{cursor:pointer;transition:.15s}
+.practice-student-row:hover{border-color:#93c5fd;background:#f8faff}
+.practice-student-row.selected{border-color:#294a82;background:#eff6ff;box-shadow:0 0 0 2px rgba(41,74,130,.15)}
+.count-pill.active-pill{background:#dcfce7;color:#166534;font-weight:700}
+
+.practice-bulk-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}
+.practice-chapter-list{display:grid;gap:12px;max-height:520px;overflow:auto;padding-right:3px}
+.practice-chapter-box{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#ffffff}
+.practice-chapter-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #f1f5f9}
+.practice-set-checks{display:grid;gap:8px}
+.practice-set-check{display:flex;align-items:center;gap:10px;border:1px solid #e2e8f0;border-radius:9px;padding:9px 12px;margin:0;cursor:pointer;transition:.15s}
+.practice-set-check:hover{background:#f8fafc}
+.practice-set-check.checked{border-color:#86efac;background:#f0fdf4}
+.practice-set-check input{width:auto}
+.practice-set-check b{display:block;font-size:13px;color:#1e293b}
+.practice-set-check small{display:block;font-size:11px;color:#64748b;margin-top:2px}
+
+.practice-runner-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;position:sticky;top:10px;z-index:5}
+.practice-runner-stats{display:flex;gap:8px;flex-wrap:wrap}
+.practice-stat-pill{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.practice-stat-pill.green{background:#dcfce7;color:#166534}
+.practice-stat-pill.red{background:#fee2e2;color:#991b1b}
+.practice-stat-pill.blue{background:#eff6ff;color:#1e40af}
+
+.practice-q-list{display:grid;gap:16px}
+.practice-q-card{padding:20px}
+.practice-q-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.practice-q-top small{color:#a17a2a;font-weight:700;letter-spacing:.5px}
+
+.practice-options{display:grid;gap:9px;margin:14px 0 4px}
+.practice-option-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#ffffff;border:1.5px solid #e2e8f0;border-radius:11px;padding:11px 14px;transition:.15s;color:#1e293b}
+.practice-option-btn:not(:disabled):hover{border-color:#93c5fd;background:#f8faff}
+.practice-option-btn:disabled{cursor:default}
+.practice-option-btn .opt-letter{width:26px;height:26px;border-radius:50%;background:#f1f5f9;color:#475569;display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0}
+.practice-option-btn .opt-content{flex:1;min-width:0}
+.practice-option-btn .opt-content .math-text{margin:0}
+.practice-option-btn .opt-mark{font-weight:900;font-size:15px}
+
+.practice-option-btn.correct{border-color:#22c55e;background:#f0fdf4;color:#14532d}
+.practice-option-btn.correct .opt-letter{background:#22c55e;color:#ffffff}
+.practice-option-btn.correct .opt-mark{color:#16a34a}
+
+.practice-option-btn.wrong{border-color:#ef4444;background:#fef2f2;color:#7f1d1d}
+.practice-option-btn.wrong .opt-letter{background:#ef4444;color:#ffffff}
+.practice-option-btn.wrong .opt-mark{color:#dc2626}
+
+.practice-option-btn.dimmed{opacity:.65}
+
+.practice-feedback-box{margin-top:14px;padding:12px 14px;background:#f8fafc;border-left:3px solid #294a82;border-radius:0 10px 10px 0;font-size:13px}
+.practice-correct-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:#166534}
+.practice-correct-line .math-text{margin:0}
+.practice-explanation-line{margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;color:#334155}
+.practice-explanation-line .math-text{margin:4px 0 0}
