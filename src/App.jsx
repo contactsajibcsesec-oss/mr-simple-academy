@@ -1487,142 +1487,123 @@ function App() {
     );
   }
 
-  // ── Modern Public Homepage & Student Portal ──
+  // ── Minimal Public Homepage & Login Portal ──
   if (!student && !admin) {
     return (
-      <div className="home-wrapper">
-        {/* Navigation Bar */}
-        <header className="home-nav">
+      <div className="home-wrapper minimal-home">
+        {/* Minimal Top Navigation */}
+        <header className="home-nav minimal-nav">
           <div className="nav-container">
             <div className="home-logo">
               <span className="logo-icon">🎓</span>
-              <div>
-                <b>MR. SIMPLE ACADEMY</b>
-                <small>Online Examination & Assessment Portal</small>
-              </div>
+              <b>MR. SIMPLE ACADEMY</b>
             </div>
-            <div className="nav-actions">
-              <button 
-                className={adminMode ? "btn primary small" : "btn ghost small"} 
-                onClick={() => { setAdminMode(!adminMode); setError(""); }}
-              >
-                {adminMode ? "👨‍🎓 শিক্ষার্থী পোর্টাল" : "👨‍🏫 শিক্ষক লগইন (Admin)"}
-              </button>
-            </div>
+            <button
+              type="button"
+              className="btn ghost small"
+              onClick={() => { setAdminMode(!adminMode); setError(""); }}
+            >
+              {adminMode ? "Student Login" : "Admin Login"}
+            </button>
           </div>
         </header>
 
-        {/* Hero Section */}
-        <section className="home-hero">
-          <div className="hero-container">
-            {/* Left Column: Clean Academy Presentation */}
-            <div className="hero-content">
-              <div className="hero-badge">🎓 Mr. Simple Academy</div>
-              <h1>সহজ ও সুন্দর অনলাইন পরীক্ষা পোর্টাল</h1>
-              <p className="hero-subtext">
-                অ্যাক্সেস কোড দিয়ে প্রবেশ করো, পরীক্ষা দাও এবং ফলাফল ও টিউশন হিসাব দেখো।
-              </p>
+        {/* Centered Minimal Login Area */}
+        <main className="minimal-main">
+          <div className="minimal-intro">
+            <h1>অনলাইন পরীক্ষা পোর্টাল</h1>
+            <p>অ্যাক্সেস কোড দিয়ে পরীক্ষা দিন ও ফলাফল দেখুন</p>
+          </div>
 
-              <div className="hero-pills">
-                <span className="hero-pill">⚡ সহজ লগইন</span>
-                <span className="hero-pill">⏱️ লাইভ টাইমার</span>
-                <span className="hero-pill">✍️ খাতা মূল্যায়ন</span>
-              </div>
+          <div className="portal-card minimal-card">
+            <div className="minimal-card-head">
+              <h2>{adminMode ? "Admin Sign In" : "Student Login"}</h2>
+              <p>{adminMode ? "শিক্ষক অ্যাকাউন্টে প্রবেশ করুন" : "তোমার অ্যাক্সেস কোড দিয়ে প্রবেশ করো"}</p>
             </div>
 
-            {/* Right Column: Portal Login Card */}
-            <div className="hero-card-col">
-              <div className="portal-card">
-                <div className="portal-card-header">
-                  <div className="portal-icon">{adminMode ? "🔐" : "👨‍🎓"}</div>
-                  <div>
-                    <h2>{adminMode ? "Admin Portal" : "Student Login"}</h2>
-                    <p>{adminMode ? "শিক্ষক অ্যাকাউন্টে প্রবেশ করুন" : "তোমার অ্যাক্সেস কোড দাও"}</p>
+            <form onSubmit={adminMode ? adminLogin : studentLogin} className="portal-form">
+              {adminMode ? (
+                <>
+                  <label>Admin Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    placeholder="admin@mrsimple.com"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    required
+                  />
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    name="password"
+                    autoComplete="current-password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    required
+                  />
+                </>
+              ) : (
+                <>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <label style={{ margin: 0 }}>Access Code</label>
+                    {code && (
+                      <button
+                        type="button"
+                        className="text-btn"
+                        style={{ padding: "2px 4px", fontSize: "11px", color: "#8b97a9" }}
+                        onClick={() => { setCode(""); localStorage.removeItem("msa_saved_code"); }}
+                      >
+                        ✕ মুছুন
+                      </button>
+                    )}
                   </div>
-                </div>
+                  <input
+                    value={code}
+                    onChange={e => setCode(e.target.value)}
+                    placeholder="MSA-123456"
+                    required
+                  />
+                  <label className="remember-code-label">
+                    <input
+                      type="checkbox"
+                      checked={rememberCode}
+                      onChange={e => {
+                        setRememberCode(e.target.checked);
+                        if (!e.target.checked) localStorage.removeItem("msa_saved_code");
+                      }}
+                    />
+                    <span>Access Code মনে রাখো</span>
+                  </label>
+                </>
+              )}
 
-                <form onSubmit={adminMode ? adminLogin : studentLogin} className="portal-form">
-                  {adminMode ? (
-                    <>
-                      <label>Admin Email</label>
-                      <input 
-                        type="email"
-                        name="email"
-                        autoComplete="email"
-                        placeholder="admin@mrsimple.com" 
-                        value={email} 
-                        onChange={e => setEmail(e.target.value)} 
-                        required 
-                      />
-                      <label>Password</label>
-                      <input 
-                        type="password"
-                        name="password"
-                        autoComplete="current-password"
-                        placeholder="••••••••" 
-                        value={password} 
-                        onChange={e => setPassword(e.target.value)} 
-                        required 
-                      />
-                    </>
-                  ) : (
-                    <>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <label style={{ margin: 0 }}>Access Code</label>
-                        {code && (
-                          <button 
-                            type="button" 
-                            className="text-btn" 
-                            style={{ padding: "2px 4px", fontSize: "11px", color: "#8b97a9" }}
-                            onClick={() => { setCode(""); localStorage.removeItem("msa_saved_code"); }}
-                          >
-                            ✕ মুছুন
-                          </button>
-                        )}
-                      </div>
-                      <input 
-                        value={code} 
-                        onChange={e => setCode(e.target.value)} 
-                        placeholder="যেমন: MSA-123456" 
-                        required 
-                      />
-                      <label className="remember-code-label">
-                        <input 
-                          type="checkbox" 
-                          checked={rememberCode} 
-                          onChange={e => {
-                            setRememberCode(e.target.checked);
-                            if (!e.target.checked) localStorage.removeItem("msa_saved_code");
-                          }} 
-                        />
-                        <span>Access Code মনে রাখো</span>
-                      </label>
-                    </>
-                  )}
+              <button className="btn primary full portal-submit-btn" disabled={busy}>
+                {busy ? "যাচাই করা হচ্ছে..." : (adminMode ? "Sign In" : "প্রবেশ করো →")}
+              </button>
+            </form>
 
-                  <button className="btn primary full portal-submit-btn" disabled={busy}>
-                    {busy ? "যাচাই করা হচ্ছে..." : (adminMode ? "Sign In" : "প্রবেশ করো →")}
-                  </button>
-                </form>
+            {error && <div className="error" style={{ marginTop: "14px" }}>{error}</div>}
 
-                {error && <div className="error" style={{ marginTop: "14px" }}>{error}</div>}
-
-                <div className="portal-footer">
-                  <button 
-                    type="button" 
-                    className="text-btn" 
-                    onClick={() => { setAdminMode(!adminMode); setError(""); }}
-                  >
-                    {adminMode ? "← Student Login" : "শিক্ষক লগইন (Admin) →"}
-                  </button>
-                </div>
-              </div>
+            <div className="portal-footer">
+              <button
+                type="button"
+                className="text-btn"
+                onClick={() => { setAdminMode(!adminMode); setError(""); }}
+              >
+                {adminMode ? "← Student Login" : "শিক্ষক লগইন (Admin) →"}
+              </button>
             </div>
           </div>
-        </section>
+        </main>
 
-        {/* Home Footer with Teacher & Contact Details */}
-        <AcademyFooter />
+        {/* Minimal Single-Line Footer */}
+        <footer className="minimal-footer">
+          <span>© {new Date().getFullYear()} Mr. Simple Academy · Hasnat Sajib (CSE, SEC)</span>
+          <a href="tel:01897410417">📞 01897410417</a>
+        </footer>
       </div>
     );
   }
